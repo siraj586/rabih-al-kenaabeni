@@ -28,7 +28,7 @@ function generateCandles({ count, width, gap, startX }) {
 
     const bodyTop = Math.min(yOpen, yClose);
     const bodyHeight = Math.max(6, Math.abs(yClose - yOpen));
-    const color = close >= open ? '#26a69a' : '#ef5350';
+    const color = close >= open ? '#d4af37' : '#ffffff';
 
     candles.push({ id: i, x, yHigh, yLow, bodyTop, bodyHeight, color, width });
   }

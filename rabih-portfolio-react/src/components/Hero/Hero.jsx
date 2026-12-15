@@ -10,10 +10,10 @@ ensureGsap();
 
 const WORDS = [
   { text: 'Trade', br: false },
-  { text: 'with', br: true },
-  { text: 'knowledge,', br: true },
-  { text: 'not', br: false },
-  { text: 'luck', br: false }
+  { text: 'smart', br: true },
+  { text: 'Trade', br: false },
+  { text: 'with', br: false },
+  { text: 'Rabih', br: false }
 ];
 
 export default function Hero() {
@@ -25,6 +25,7 @@ export default function Hero() {
     if (prefersReduced) return;
 
     const wordEls = scope.current.querySelectorAll('.word-inner');
+    const videoPlaceholder = scope.current.querySelector('.hero-video-placeholder');
     const pEl = scope.current.querySelector('.hero p');
     const btnEls = scope.current.querySelectorAll('.hero-buttons .btn');
 
@@ -41,6 +42,14 @@ export default function Hero() {
       opacity: 0,
       duration: 0.8,
       delay: 0.6,
+      ease: 'power2.out'
+    });
+
+    gsap.from(videoPlaceholder, {
+      y: 24,
+      opacity: 0,
+      duration: 0.8,
+      delay: 0.5,
       ease: 'power2.out'
     });
 
@@ -68,10 +77,16 @@ export default function Hero() {
             </span>
           ))}
         </h1>
+        <div className="hero-video-placeholder" role="img" aria-label="Video coming soon">
+          <div className="hero-video-grid" aria-hidden="true" />
+          <div className="hero-video-play" aria-hidden="true">
+            <span />
+          </div>
+          <div className="hero-video-label">Your video will appear here</div>
+        </div>
         <p>{SITE.tagline}</p>
         <div className="hero-buttons">
           <a href="/#contact" className="btn btn-primary">Start here</a>
-          <a href="/#about" className="btn btn-outline">About me</a>
         </div>
       </div>
     </section>
