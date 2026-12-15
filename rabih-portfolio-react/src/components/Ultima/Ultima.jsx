@@ -77,11 +77,6 @@ export default function Ultima() {
           </div>
         </div>
 
-        <div className="ultima-actions">
-          <a className="btn btn-outline" {...linkProps(SITE.links.ultimaGuide)}>How to create and verify my account</a>
-          <a className="btn btn-outline" {...linkProps(SITE.links.ultimaWebsite)}>Visit the official website ↗</a>
-        </div>
-
         <p className="warning">{SITE.warningUltima}</p>
       </div>
     </section>

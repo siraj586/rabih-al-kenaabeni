@@ -109,18 +109,6 @@ export default function HeroChart() {
       });
     }
 
-    if (!isMobile) {
-      gsap.to(scope.current, {
-        yPercent: 18,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '#hero',
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true
-        }
-      });
-    }
   }, { scope, dependencies: [candles, isMobile, isTouch, prefersReduced] });
 
   return (

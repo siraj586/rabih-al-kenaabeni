@@ -6,10 +6,9 @@ import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 ensureGsap();
 
 const SERVICES = [
-  { id: 1, number: '01', title: 'Trading courses', description: 'From the basics to reading charts.', side: 'left' },
-  { id: 2, number: '02', title: 'Risk management', description: 'Position size and stop loss.', side: 'right' },
-  { id: 3, number: '03', title: 'One-on-one support', description: 'Sessions for questions and reviewing mistakes.', side: 'left' },
-  { id: 4, number: '04', title: 'TTMM Indicator - Paid', description: 'Our own indicator to help you read the chart.', side: 'right' }
+  { id: 1, number: '01', title: 'Risk management', description: 'Position size and stop loss.', side: 'right' },
+  { id: 2, number: '02', title: 'One-on-one support', description: 'Sessions for questions and reviewing mistakes.', side: 'left' },
+  { id: 3, number: '03', title: 'TTMM Indicator - Paid', description: 'Our own indicator to help you read the chart.', side: 'right' }
 ];
 
 export default function Services() {

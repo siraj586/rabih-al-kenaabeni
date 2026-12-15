@@ -3,7 +3,6 @@ import { useGSAP } from '@gsap/react';
 import { gsap, ensureGsap } from '../../lib/gsapSetup';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
-import HeroChart from '../HeroChart/HeroChart';
 import { SITE, HERO_CHIPS } from '../../data/site';
 import { useLenisRef } from '../../contexts/LenisContext';
 import { scrollToHash } from '../../lib/scroll';
@@ -37,7 +36,6 @@ export default function Hero() {
     const wordEls = scope.current.querySelectorAll('.word-inner');
     const videoPlaceholder = scope.current.querySelector('.hero-video-placeholder');
     const pEl = scope.current.querySelector('.hero p');
-    const btnEls = scope.current.querySelectorAll('.hero-buttons .btn');
 
     gsap.from(wordEls, {
       yPercent: 110,
@@ -72,19 +70,10 @@ export default function Hero() {
       ease: 'power2.out'
     });
 
-    gsap.from(btnEls, {
-      y: 24,
-      opacity: 0,
-      duration: 0.6,
-      stagger: 0.12,
-      delay: 0.8,
-      ease: 'power2.out'
-    });
   }, { scope, dependencies: [prefersReduced, isMobile] });
 
   return (
     <section id="hero" className="hero" ref={scope}>
-      <HeroChart />
       <div className="container hero-content">
         <h1>
           {WORDS.map((w, i) => (
@@ -121,9 +110,6 @@ export default function Hero() {
           ))}
         </ul>
         <p>{SITE.tagline}</p>
-        <div className="hero-buttons">
-          <a href="/#contact" className="btn btn-primary">Start here</a>
-        </div>
       </div>
     </section>
   );

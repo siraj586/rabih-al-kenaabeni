@@ -15,9 +15,7 @@ export const SITE = {
     instagram: '#',
     facebook: '#',
     ttmmBuy: '#',
-    ultimaRegister: '#',
-    ultimaGuide: '#',
-    ultimaWebsite: '#'
+    ultimaRegister: '#'
   },
 
   // PLACEHOLDER price, replace with the real one.

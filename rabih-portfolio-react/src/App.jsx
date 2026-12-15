@@ -3,6 +3,7 @@ import { Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar/Navbar';
 import Footer from './components/Footer/Footer';
 import ScrollToTop from './components/ScrollToTop';
+import HeroChart from './components/HeroChart/HeroChart';
 import Home from './pages/Home';
 import Christmas from './components/Christmas/Christmas';
 
@@ -18,19 +19,24 @@ function PageFallback() {
 
 export default function App() {
   return (
-    <>
-      <ScrollToTop />
-      <Christmas />
-      <Navbar />
-      <main>
-        <Suspense fallback={<PageFallback />}>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/videos" element={<Videos />} />
-          </Routes>
-        </Suspense>
-      </main>
-      <Footer />
-    </>
+    <div className="site-shell">
+      <div className="site-chart-background">
+        <HeroChart />
+      </div>
+      <div className="site-content">
+        <ScrollToTop />
+        <Christmas />
+        <Navbar />
+        <main>
+          <Suspense fallback={<PageFallback />}>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/videos" element={<Videos />} />
+            </Routes>
+          </Suspense>
+        </main>
+        <Footer />
+      </div>
+    </div>
   );
 }
