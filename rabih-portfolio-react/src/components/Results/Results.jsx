@@ -1,0 +1,114 @@
+import { useEffect, useRef, useState } from 'react';
+import { useGSAP } from '@gsap/react';
+import { gsap, ensureGsap } from '../../lib/gsapSetup';
+import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
+import { STATS, TRADE_IMAGES } from '../../data/results';
+import { SITE } from '../../data/site';
+
+ensureGsap();
+
+const fmt = (n, d = 0) => n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+export default function Results() {
+  const scope = useRef(null);
+  const prefersReduced = usePrefersReducedMotion();
+  const [active, setActive] = useState(null);
+
+  useGSAP(() => {
+    const root = scope.current;
+    const nums = root.querySelectorAll('.stat-number');
+
+    if (prefersReduced) {
+      nums.forEach((el) => { el.textContent = fmt(Number(el.dataset.value), Number(el.dataset.decimals)); });
+      return;
+    }
+
+    nums.forEach((el) => {
+      const target = Number(el.dataset.value);
+      const counter = { v: 0 };
+      const decimals = Number(el.dataset.decimals);
+      gsap.to(counter, {
+        v: target,
+        duration: 2,
+        ease: 'power2.out',
+        onUpdate: () => { el.textContent = fmt(counter.v, decimals); },
+        scrollTrigger: { trigger: el, start: 'top 85%', once: true }
+      });
+    });
+
+    gsap.from(root.querySelectorAll('.stat-card'), {
+      y: 30, opacity: 0, duration: 0.7, stagger: 0.1, ease: 'power3.out',
+      scrollTrigger: { trigger: root.querySelector('.stats-grid'), start: 'top 85%', once: true }
+    });
+
+    gsap.from(root.querySelectorAll('.trade-thumb'), {
+      y: 36, opacity: 0, duration: 0.7, stagger: 0.08, ease: 'power3.out',
+      scrollTrigger: { trigger: root.querySelector('.trade-grid'), start: 'top 85%', once: true }
+    });
+  }, { scope, dependencies: [prefersReduced] });
+
+  // Lightbox: close with Escape, lock page scroll while open.
+  useEffect(() => {
+    if (!active) return undefined;
+    const onKey = (e) => { if (e.key === 'Escape') setActive(null); };
+    document.addEventListener('keydown', onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = prev;
+    };
+  }, [active]);
+
+  return (
+    <section id="results" className="section results-section" ref={scope}>
+      <div className="container">
+        <h2 className="section-title">Results</h2>
+        <p className="section-subtitle">Numbers from our community and real trades taken with the team.</p>
+
+        <div className="stats-grid">
+          {STATS.map((s) => (
+            <div className="stat-card" key={s.id}>
+              <div className="stat-value">
+                {s.prefix}
+                <span className="stat-number" data-value={s.value} data-decimals={s.decimals || 0}>0</span>
+                {s.suffix}
+              </div>
+              <div className="stat-label">{s.label}</div>
+            </div>
+          ))}
+        </div>
+
+        <h3 className="results-subtitle">Trades from the community</h3>
+        <div className="trade-grid">
+          {TRADE_IMAGES.map((img) => (
+            <button
+              type="button"
+              className="trade-thumb"
+              key={img.id}
+              onClick={() => setActive(img)}
+              aria-label={`Open ${img.alt}`}
+            >
+              <img src={img.src} alt={img.alt} loading="lazy" />
+            </button>
+          ))}
+        </div>
+
+        <p className="results-warning">{SITE.riskWarning} Past results do not guarantee future results.</p>
+      </div>
+
+      {active && (
+        <div
+          className="lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label={active.alt}
+          onClick={() => setActive(null)}
+        >
+          <button type="button" className="lightbox-close" aria-label="Close" onClick={() => setActive(null)}>×</button>
+          <img src={active.src} alt={active.alt} onClick={(e) => e.stopPropagation()} />
+        </div>
+      )}
+    </section>
+  );
+}

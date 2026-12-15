@@ -3,6 +3,7 @@ import { useGSAP } from '@gsap/react';
 import { gsap, ensureGsap } from '../../lib/gsapSetup';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 import { SITE } from '../../data/site';
+import { linkProps } from '../../lib/links';
 
 ensureGsap();
 
@@ -34,6 +35,14 @@ export default function Ultima() {
       }
     });
 
+    gsap.from(section.querySelector('.bonus-card'), {
+      y: 30, opacity: 0, scale: 0.97, duration: 0.8, ease: 'power3.out',
+      scrollTrigger: {
+        trigger: section.querySelector('.bonus-card'), start: 'top 85%',
+        toggleActions: 'play none none reverse'
+      }
+    });
+
     gsap.from(section.querySelector('.warning'), {
       opacity: 0, duration: 0.8, delay: 0.2,
       scrollTrigger: {
@@ -57,12 +66,20 @@ export default function Ultima() {
           <span>Ultima Markets</span>
         </div>
 
-        <div className="ultima-actions">
-          <a href="#" className="btn btn-primary" onClick={(e) => e.preventDefault()}>How to create and verify my account</a>
+        <div className="bonus-card">
+          <span className="bonus-ribbon">Special offer</span>
+          <div className="bonus-amount">{SITE.bonus.amount}</div>
+          <div className="bonus-body">
+            <h3>{SITE.bonus.title}</h3>
+            <p>{SITE.bonus.text}</p>
+            <a className="btn btn-primary" {...linkProps(SITE.links.ultimaRegister)}>Register and claim the bonus</a>
+            <small>{SITE.bonus.terms}</small>
+          </div>
         </div>
 
-        <div style={{ marginBottom: 24 }}>
-          <a href="#" className="btn btn-outline" onClick={(e) => e.preventDefault()}>Visit the official website ↗</a>
+        <div className="ultima-actions">
+          <a className="btn btn-outline" {...linkProps(SITE.links.ultimaGuide)}>How to create and verify my account</a>
+          <a className="btn btn-outline" {...linkProps(SITE.links.ultimaWebsite)}>Visit the official website ↗</a>
         </div>
 
         <p className="warning">{SITE.warningUltima}</p>

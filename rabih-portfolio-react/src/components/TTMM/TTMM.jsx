@@ -3,6 +3,10 @@ import { useGSAP } from '@gsap/react';
 import { gsap, ensureGsap } from '../../lib/gsapSetup';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 
+import { SITE } from '../../data/site';
+import { linkProps } from '../../lib/links';
+import SocialIcon from '../SocialIcon';
+
 ensureGsap();
 
 export default function TTMM() {
@@ -35,7 +39,7 @@ export default function TTMM() {
   }, { scope, dependencies: [prefersReduced] });
 
   return (
-    <section className="section ttmm-section" ref={scope}>
+    <section id="ttmm" className="section ttmm-section" ref={scope}>
       <div className="container ttmm-grid">
         <div className="ttmm-text">
           <h2 className="section-title">TTMM indicator and community</h2>
@@ -43,12 +47,25 @@ export default function TTMM() {
             Our own indicator, with TTMM communities for discussion and learning.
             Indicator access is paid. It is a support tool and does not guarantee any profit.
           </p>
-          <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
-            <a href="#" className="btn btn-primary" onClick={(e) => e.preventDefault()}>Get the indicator</a>
-            <a href="#" className="btn btn-outline" onClick={(e) => e.preventDefault()}>Join the community</a>
+          <div className="ttmm-actions">
+            <a className="btn btn-primary" {...linkProps(SITE.links.ttmmBuy)}>Get the indicator</a>
+          </div>
+          <p className="ttmm-community-label">Join the TTMM community</p>
+          <div className="ttmm-actions">
+            <a className="btn btn-outline btn-icon" {...linkProps(SITE.links.telegram)}>
+              <SocialIcon name="telegram" /> Telegram
+            </a>
+            <a className="btn btn-outline btn-icon" {...linkProps(SITE.links.whatsapp)}>
+              <SocialIcon name="whatsapp" /> WhatsApp
+            </a>
           </div>
         </div>
-        <div className="ttmm-box">TTMM</div>
+        <div className="ttmm-box">
+          <span>TTMM</span>
+          <span className="ttmm-price">
+            {SITE.ttmm.price} <small>{SITE.ttmm.period}</small>
+          </span>
+        </div>
       </div>
     </section>
   );

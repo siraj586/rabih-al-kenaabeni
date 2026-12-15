@@ -7,6 +7,8 @@ import { SITE } from '../../data/site';
 const SECTION_LINKS = [
   { label: 'Home', hash: '#hero' },
   { label: 'Services', hash: '#services' },
+  { label: 'Watch & Learn', hash: '#watch' },
+  { label: 'Results', hash: '#results' },
   { label: 'Ultima Markets', hash: '#ultima' },
   { label: 'Contact us', hash: '#contact' }
 ];

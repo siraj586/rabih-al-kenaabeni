@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 
-export default function VideoPlayer({ src, poster, title, onComplete }) {
+export default function VideoPlayer({ src, poster, title, onComplete, preload = 'metadata' }) {
   const videoRef = useRef(null);
   const [status, setStatus] = useState('loading');
 
@@ -47,7 +47,7 @@ export default function VideoPlayer({ src, poster, title, onComplete }) {
           poster={poster}
           controls
           playsInline
-          preload="metadata"
+          preload={preload}
           aria-label={title || 'Video'}
           onLoadedData={handleLoadedData}
           onPlay={handlePlay}

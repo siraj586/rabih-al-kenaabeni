@@ -4,6 +4,7 @@ import Navbar from './components/Navbar/Navbar';
 import Footer from './components/Footer/Footer';
 import ScrollToTop from './components/ScrollToTop';
 import Home from './pages/Home';
+import Christmas from './components/Christmas/Christmas';
 
 const Videos = lazy(() => import('./pages/Videos'));
 
@@ -19,6 +20,7 @@ export default function App() {
   return (
     <>
       <ScrollToTop />
+      <Christmas />
       <Navbar />
       <main>
         <Suspense fallback={<PageFallback />}>

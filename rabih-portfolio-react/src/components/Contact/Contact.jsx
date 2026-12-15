@@ -2,7 +2,9 @@ import { useRef, useState } from 'react';
 import { useGSAP } from '@gsap/react';
 import { gsap, ensureGsap } from '../../lib/gsapSetup';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
-import { SITE } from '../../data/site';
+import { SITE, SOCIAL } from '../../data/site';
+import { linkProps } from '../../lib/links';
+import SocialIcon from '../SocialIcon';
 
 ensureGsap();
 
@@ -158,14 +160,13 @@ export default function Contact() {
           </div>
 
           <div className="social-list">
-            {SITE.social.map((s) => (
+            {SOCIAL.map((s) => (
               <a
-                key={s.label}
-                href={s.href}
+                key={s.key}
                 className="social-link"
-                onClick={(e) => { if (s.href === '#') e.preventDefault(); }}
+                {...linkProps(s.href)}
               >
-                <span>{s.icon} {s.label}</span>
+                <span className="social-label"><SocialIcon name={s.key} /> {s.label}</span>
                 <span className="arrow" aria-hidden="true">→</span>
               </a>
             ))}
