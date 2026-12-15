@@ -41,8 +41,8 @@ export default function Results() {
       scrollTrigger: { trigger: root.querySelector('.stats-grid'), start: 'top 85%', once: true }
     });
 
-    gsap.from(root.querySelectorAll('.trade-thumb'), {
-      y: 36, opacity: 0, duration: 0.7, stagger: 0.08, ease: 'power3.out',
+    gsap.from(root.querySelectorAll('.trade-item'), {
+      y: 60, scale: 0.88, opacity: 0, duration: 0.9, stagger: 0.12, ease: 'back.out(1.4)',
       scrollTrigger: { trigger: root.querySelector('.trade-grid'), start: 'top 85%', once: true }
     });
   }, { scope, dependencies: [prefersReduced] });
@@ -81,16 +81,18 @@ export default function Results() {
 
         <h3 className="results-subtitle">Trades from the community</h3>
         <div className="trade-grid">
-          {TRADE_IMAGES.map((img) => (
-            <button
-              type="button"
-              className="trade-thumb"
-              key={img.id}
-              onClick={() => setActive(img)}
-              aria-label={`Open ${img.alt}`}
-            >
-              <img src={img.src} alt={img.alt} loading="lazy" />
-            </button>
+          {TRADE_IMAGES.map((img, i) => (
+            <div className={`trade-item trade-${img.size}`} key={img.id}>
+              <button
+                type="button"
+                className="trade-thumb"
+                style={{ '--float-delay': `${-i * 1.3}s`, '--float-time': `${5 + (i % 3)}s` }}
+                onClick={() => setActive(img)}
+                aria-label={`Open ${img.alt}`}
+              >
+                <img src={img.src} alt={img.alt} loading="lazy" />
+              </button>
+            </div>
           ))}
         </div>
 

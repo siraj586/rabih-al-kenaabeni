@@ -10,8 +10,12 @@ export const STATS = [
 // /public/results/ and change `src` per item (e.g. '/results/trade-1.jpg').
 const SAMPLE = '/placeholder-trade.svg';
 
-export const TRADE_IMAGES = Array.from({ length: 6 }, (_, i) => ({
+// size: 'lg' | 'md' | 'sm' controls how big each image shows in the grid.
+const SIZES = ['lg', 'sm', 'md', 'md', 'lg', 'sm'];
+
+export const TRADE_IMAGES = SIZES.map((size, i) => ({
   id: i + 1,
   src: SAMPLE,
+  size,
   alt: `Winning trade example ${i + 1}`
 }));

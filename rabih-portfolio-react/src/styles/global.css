@@ -545,3 +545,25 @@ button { font: inherit; cursor: pointer; }
 .xmas .bonus-ribbon { background: #ef5350; color: #fff; }
 .xmas .section-title::after { content: ' ❄'; font-size: .6em; opacity: .55; }
 @media (prefers-reduced-motion: reduce) { .snow { display: none; } }
+
+/* ===== Results: mixed-size animated gallery ===== */
+.trade-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 28px 24px; align-items: center; }
+.trade-item.trade-lg { grid-column: span 5; }
+.trade-item.trade-md { grid-column: span 4; }
+.trade-item.trade-sm { grid-column: span 3; }
+.trade-thumb { display: block; width: 100%; animation: trade-float var(--float-time, 6s) ease-in-out var(--float-delay, 0s) infinite; }
+.trade-thumb img { transition: transform .6s ease; }
+.trade-thumb:hover, .trade-thumb:focus-visible { animation-play-state: paused; transform: none; box-shadow: 0 22px 50px rgba(212,175,55,.18); }
+.trade-thumb:hover img, .trade-thumb:focus-visible img { transform: scale(1.06); }
+@keyframes trade-float {
+  0%, 100% { transform: translateY(0) rotate(-.4deg); }
+  50% { transform: translateY(-12px) rotate(.4deg); }
+}
+@media (max-width: 900px) {
+  .trade-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; }
+  .trade-item.trade-lg { grid-column: span 2; }
+  .trade-item.trade-md, .trade-item.trade-sm { grid-column: span 1; }
+}
+@media (max-width: 900px) {
+  .trade-item:nth-child(4), .trade-item:last-child { grid-column: span 2; }
+}
