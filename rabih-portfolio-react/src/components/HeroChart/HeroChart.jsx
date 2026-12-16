@@ -28,7 +28,7 @@ function generateCandles({ count, width, gap, startX }) {
 
     const bodyTop = Math.min(yOpen, yClose);
     const bodyHeight = Math.max(6, Math.abs(yClose - yOpen));
-    const color = close >= open ? '#d4af37' : '#ffffff';
+    const color = close >= open ? '#d4af37' : '#0a0a0a';
 
     candles.push({ id: i, x, yHigh, yLow, bodyTop, bodyHeight, color, width });
   }
@@ -116,7 +116,7 @@ export default function HeroChart() {
       <svg
         viewBox="0 0 1200 600"
         preserveAspectRatio="xMidYMid slice"
-        style={{ width: '100%', height: '100%' }}
+        style={{ width: '100%', height: '125%', transform: 'translateY(-10%)' }}
       >
         {candles.map((c) => (
           <g key={c.id} className="candle">
@@ -125,8 +125,8 @@ export default function HeroChart() {
               x2={c.x + c.width / 2}
               y1={c.yHigh}
               y2={c.yLow}
-              stroke={c.color}
-              strokeWidth={2.5}
+              stroke="#d4af37"
+              strokeWidth={2}
               strokeLinecap="round"
             />
             <rect
@@ -136,6 +136,8 @@ export default function HeroChart() {
               width={c.width}
               height={c.bodyHeight}
               fill={c.color}
+              stroke="#d4af37"
+              strokeWidth={1.5}
               rx={2}
             />
           </g>

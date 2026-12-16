@@ -5,7 +5,6 @@ import { SITE } from '../../data/site';
 
 const FLAKES = 36;
 
-// Seasonal layer: top banner + falling snow. Renders nothing after SITE.christmas.until.
 export default function Christmas() {
   const active = isChristmasActive();
   const prefersReduced = usePrefersReducedMotion();
@@ -34,7 +33,6 @@ export default function Christmas() {
   return (
     <>
       <div className="xmas-banner" role="note">
-        <span aria-hidden="true">🎄</span>
         <span>
           Merry Christmas! Register under Rabih&apos;s name and get a <strong>{SITE.bonus.amount} bonus</strong>.
         </span>

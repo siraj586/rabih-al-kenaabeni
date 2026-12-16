@@ -1,7 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 export default function VideoPlayer({ src, poster, title, onComplete, preload = 'metadata' }) {
-  const videoRef = useRef(null);
   const [status, setStatus] = useState('loading');
 
   useEffect(() => {
@@ -42,7 +41,6 @@ export default function VideoPlayer({ src, poster, title, onComplete, preload = 
 
       {src && (
         <video
-          ref={videoRef}
           src={src}
           poster={poster}
           controls

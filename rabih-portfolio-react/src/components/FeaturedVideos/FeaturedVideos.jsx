@@ -1,14 +1,8 @@
-import { useEffect, useRef } from 'react';
-import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
+import { useEffect, useRef, useState } from 'react';
 import VideoPlayer from '../VideoPlayer/VideoPlayer';
 import { VIDEOS } from '../../data/videos';
 
-// Each group shows the videos twice so it is always wider than the screen.
-// The track holds two identical groups and slides one group's width, then
-// restarts, which gives a seamless left-to-right loop.
-const REPEAT = 2;
-
-function VideoCard({ video, preload }) {
+function VideoCard({ video }) {
   return (
     <article className="featured-video-card">
       {video.url ? (
@@ -16,7 +10,7 @@ function VideoCard({ video, preload }) {
           src={video.url}
           poster={video.poster}
           title={video.title}
-          preload={preload}
+          preload="metadata"
         />
       ) : (
         <div className="hero-video-placeholder featured-video-placeholder" role="img" aria-label="Video coming soon">
@@ -37,36 +31,53 @@ function VideoCard({ video, preload }) {
 }
 
 export default function FeaturedVideos() {
-  const marqueeRef = useRef(null);
-  const prefersReduced = usePrefersReducedMotion();
+  const carouselRef = useRef(null);
+  const viewportRef = useRef(null);
+  const [activeIndex, setActiveIndex] = useState(0);
 
-  // Duplicated cards are hidden from keyboard and screen readers.
   useEffect(() => {
-    const root = marqueeRef.current;
+    const root = carouselRef.current;
     if (!root) return;
-    root.querySelectorAll('[data-dup="true"]').forEach((el) => el.setAttribute('inert', ''));
-  }, [prefersReduced]);
+    root.querySelectorAll('video').forEach((video) => video.pause());
+  }, [activeIndex]);
 
-  // Stop the slide while any video is playing (works on touch screens too).
   useEffect(() => {
-    const root = marqueeRef.current;
-    if (!root) return;
-    const onPlay = () => root.classList.add('is-playing');
-    const onStop = () => {
-      const anyPlaying = [...root.querySelectorAll('video')].some((v) => !v.paused && !v.ended);
-      if (!anyPlaying) root.classList.remove('is-playing');
+    const viewport = viewportRef.current;
+    if (!viewport) return;
+
+    let frame = 0;
+    const updateActiveSlide = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const viewportLeft = viewport.getBoundingClientRect().left;
+        const slides = [...viewport.querySelectorAll('.wl-slide')];
+        let closestIndex = 0;
+        let closestDistance = Infinity;
+
+        slides.forEach((slide, index) => {
+          const distance = Math.abs(slide.getBoundingClientRect().left - viewportLeft);
+          if (distance < closestDistance) {
+            closestDistance = distance;
+            closestIndex = index;
+          }
+        });
+
+        setActiveIndex(closestIndex);
+      });
     };
-    root.addEventListener('play', onPlay, true);
-    root.addEventListener('pause', onStop, true);
-    root.addEventListener('ended', onStop, true);
+
+    viewport.addEventListener('scroll', updateActiveSlide, { passive: true });
     return () => {
-      root.removeEventListener('play', onPlay, true);
-      root.removeEventListener('pause', onStop, true);
-      root.removeEventListener('ended', onStop, true);
+      cancelAnimationFrame(frame);
+      viewport.removeEventListener('scroll', updateActiveSlide);
     };
   }, []);
 
-  const groups = prefersReduced ? [0] : [0, 1];
+  const goToSlide = (index) => {
+    const slide = viewportRef.current?.querySelectorAll('.wl-slide')[index];
+    slide?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+    setActiveIndex(index);
+  };
 
   return (
     <section id="watch" className="section featured-videos-section">
@@ -76,25 +87,57 @@ export default function FeaturedVideos() {
       </div>
 
       <div
-        className={`wl-marquee${prefersReduced ? ' wl-static' : ''}`}
-        ref={marqueeRef}
+        className="wl-carousel"
+        ref={carouselRef}
         role="region"
         aria-label="Lesson videos"
       >
-        <div className="wl-track">
-          {groups.map((g) => (
-            <div className="wl-group" key={g} data-dup={g === 1 ? 'true' : undefined} aria-hidden={g === 1 ? 'true' : undefined}>
-              {Array.from({ length: prefersReduced ? 1 : REPEAT }).flatMap((_, copy) =>
-                VIDEOS.map((video) => (
-                  <VideoCard
-                    key={`${video.id}-${copy}`}
-                    video={video}
-                    preload={g === 0 && copy === 0 ? 'metadata' : 'none'}
-                  />
-                ))
-              )}
-            </div>
-          ))}
+        <div className="wl-viewport" ref={viewportRef}>
+          <div className="wl-track">
+            {VIDEOS.map((video, index) => (
+              <div
+                className="wl-slide"
+                key={video.id}
+                role="group"
+                aria-roledescription="slide"
+                aria-label={`${index + 1} of ${VIDEOS.length}`}
+              >
+                <VideoCard video={video} />
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="wl-controls">
+          <button
+            className="wl-arrow"
+            type="button"
+            aria-label="Previous lesson"
+            disabled={activeIndex === 0}
+            onClick={() => goToSlide(Math.max(0, activeIndex - 1))}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+          </button>
+          <div className="wl-dots" role="group" aria-label="Choose a lesson">
+            {VIDEOS.map((video, index) => (
+              <button
+                className={`wl-dot${index === activeIndex ? ' is-active' : ''}`}
+                key={video.id}
+                type="button"
+                aria-label={`Show lesson ${index + 1}: ${video.title}`}
+                aria-current={index === activeIndex ? 'true' : undefined}
+                onClick={() => goToSlide(index)}
+              />
+            ))}
+          </div>
+          <button
+            className="wl-arrow"
+            type="button"
+            aria-label="Next lesson"
+            disabled={activeIndex === VIDEOS.length - 1}
+            onClick={() => goToSlide(Math.min(VIDEOS.length - 1, activeIndex + 1))}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+          </button>
         </div>
       </div>
     </section>

@@ -91,7 +91,7 @@ export default function Contact() {
       if (!res.ok) throw new Error(`Request failed: ${res.status}`);
       setStatus({ type: 'success', message: 'Thanks! Your message has been sent.' });
       setForm({ name: '', email: '', message: '' });
-    } catch (err) {
+    } catch {
       setStatus({
         type: 'error',
         message: 'Something went wrong. Please try again in a moment.'
@@ -166,7 +166,10 @@ export default function Contact() {
                 className="social-link"
                 {...linkProps(s.href)}
               >
-                <span className="social-label"><SocialIcon name={s.key} /> {s.label}</span>
+                <span className="social-icon-box" aria-hidden="true">
+                  <SocialIcon name={s.key} />
+                </span>
+                <span className="social-name">{s.label}</span>
                 <span className="arrow" aria-hidden="true">→</span>
               </a>
             ))}

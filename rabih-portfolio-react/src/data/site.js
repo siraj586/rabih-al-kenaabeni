@@ -18,8 +18,7 @@ export const SITE = {
     ultimaRegister: '#'
   },
 
-  // PLACEHOLDER price, replace with the real one.
-  ttmm: { price: '$49', period: '/ month' },
+  ttmm: { originalPrice: '$100', price: '$49', period: '/ month' },
 
   // PLACEHOLDER bonus text, check the real terms with Ultima Markets before publishing.
   bonus: {
@@ -29,7 +28,7 @@ export const SITE = {
     terms: 'Terms and conditions apply. Check the official bonus terms (minimum deposit, withdrawal conditions) with Ultima Markets before depositing.'
   },
 
-  // Seasonal Christmas layer (snow + banner). Switches itself off after `until`.
+  // Seasonal layer (snow + banner). Switches itself off after `until`.
   christmas: { enabled: true, until: '2027-01-06' },
 
   footer: {

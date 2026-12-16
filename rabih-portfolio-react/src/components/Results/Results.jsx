@@ -29,7 +29,7 @@ export default function Results() {
       const decimals = Number(el.dataset.decimals);
       gsap.to(counter, {
         v: target,
-        duration: 2,
+        duration: 3.5,
         ease: 'power2.out',
         onUpdate: () => { el.textContent = fmt(counter.v, decimals); },
         scrollTrigger: { trigger: el, start: 'top 85%', once: true }
@@ -42,7 +42,7 @@ export default function Results() {
     });
 
     gsap.from(root.querySelectorAll('.trade-item'), {
-      y: 60, scale: 0.88, opacity: 0, duration: 0.9, stagger: 0.12, ease: 'back.out(1.4)',
+      y: 60, opacity: 0, duration: 0.9, stagger: 0.12, ease: 'power3.out',
       scrollTrigger: { trigger: root.querySelector('.trade-grid'), start: 'top 85%', once: true }
     });
   }, { scope, dependencies: [prefersReduced] });

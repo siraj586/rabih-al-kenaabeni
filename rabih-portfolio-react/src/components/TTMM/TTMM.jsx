@@ -50,21 +50,20 @@ export default function TTMM() {
           <div className="ttmm-actions">
             <a className="btn btn-primary" {...linkProps(SITE.links.ttmmBuy)}>Get the indicator</a>
           </div>
-          <p className="ttmm-community-label">Join the TTMM community</p>
+          <p className="ttmm-community-label">TTMM indicator support</p>
           <div className="ttmm-actions">
-            <a className="btn btn-outline btn-icon" {...linkProps(SITE.links.telegram)}>
-              <SocialIcon name="telegram" /> Telegram
-            </a>
-            <a className="btn btn-outline btn-icon" {...linkProps(SITE.links.whatsapp)}>
-              <SocialIcon name="whatsapp" /> WhatsApp
+            <a className="btn btn-outline btn-icon ttmm-support-btn" {...linkProps(SITE.links.telegram)}>
+              <SocialIcon name="telegram" /> Telegram Support
             </a>
           </div>
         </div>
         <div className="ttmm-box">
           <span>TTMM</span>
           <span className="ttmm-price">
-            {SITE.ttmm.price} <small>{SITE.ttmm.period}</small>
+            <del>{SITE.ttmm.originalPrice}</del>
+            <strong>{SITE.ttmm.price} <small>{SITE.ttmm.period}</small></strong>
           </span>
+          <span className="ttmm-discount">Discounted price</span>
         </div>
       </div>
     </section>

@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
 import Hero from '../components/Hero/Hero';
-import Services from '../components/Services/Services';
 import FeaturedVideos from '../components/FeaturedVideos/FeaturedVideos';
 import Results from '../components/Results/Results';
 import TTMM from '../components/TTMM/TTMM';
@@ -15,7 +14,6 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <Services />
       <FeaturedVideos />
       <Results />
       <TTMM />
