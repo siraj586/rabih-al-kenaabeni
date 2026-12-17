@@ -2,7 +2,8 @@ import { useRef, useState } from 'react';
 import { useGSAP } from '@gsap/react';
 import { gsap, ensureGsap } from '../../lib/gsapSetup';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
-import { SITE, SOCIAL } from '../../data/site';
+import { SOCIAL } from '../../data/site';
+import { useLanguage } from '../../contexts/LanguageContext';
 import { linkProps } from '../../lib/links';
 import SocialIcon from '../SocialIcon';
 
@@ -13,9 +14,10 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export default function Contact() {
   const scope = useRef(null);
   const prefersReduced = usePrefersReducedMotion();
+  const { dir, t } = useLanguage();
 
   const [form, setForm] = useState({ name: '', email: '', message: '' });
-  const [status, setStatus] = useState({ type: 'idle', message: '' });
+  const [status, setStatus] = useState({ type: 'idle', key: '' });
   const [submitting, setSubmitting] = useState(false);
 
   useGSAP(() => {
@@ -23,7 +25,7 @@ export default function Contact() {
     const section = scope.current;
 
     gsap.from(section.querySelector('.contact-form-card'), {
-      x: -60, opacity: 0, duration: 0.9, ease: 'power3.out',
+      x: dir === 'rtl' ? 60 : -60, opacity: 0, duration: 0.9, ease: 'power3.out',
       scrollTrigger: {
         trigger: section, start: 'top 75%',
         toggleActions: 'play none none reverse'
@@ -37,7 +39,7 @@ export default function Contact() {
         toggleActions: 'play none none reverse'
       }
     });
-  }, { scope, dependencies: [prefersReduced] });
+  }, { scope, dependencies: [prefersReduced, dir] });
 
   const onChange = (e) => {
     const { name, value } = e.target;
@@ -46,13 +48,13 @@ export default function Contact() {
 
   const validate = () => {
     if (!form.name.trim() || form.name.trim().length < 2) {
-      return 'Please enter your name.';
+      return 'contact.errName';
     }
     if (!EMAIL_RE.test(form.email.trim())) {
-      return 'Please enter a valid email address.';
+      return 'contact.errEmail';
     }
     if (!form.message.trim() || form.message.trim().length < 10) {
-      return 'Please enter a message (at least 10 characters).';
+      return 'contact.errMessage';
     }
     return null;
   };
@@ -61,21 +63,19 @@ export default function Contact() {
     e.preventDefault();
     const err = validate();
     if (err) {
-      setStatus({ type: 'error', message: err });
+      setStatus({ type: 'error', key: err });
       return;
     }
 
     const endpoint = import.meta.env.VITE_FORM_ENDPOINT;
     if (!endpoint) {
-      setStatus({
-        type: 'error',
-        message: 'Contact form is not configured. Set VITE_FORM_ENDPOINT in your environment to enable submissions.'
-      });
+      // Developer note: set VITE_FORM_ENDPOINT in .env to enable submissions.
+      setStatus({ type: 'error', key: 'contact.notConfigured' });
       return;
     }
 
     setSubmitting(true);
-    setStatus({ type: 'idle', message: '' });
+    setStatus({ type: 'idle', key: '' });
 
     try {
       const res = await fetch(endpoint, {
@@ -89,13 +89,10 @@ export default function Contact() {
       });
 
       if (!res.ok) throw new Error(`Request failed: ${res.status}`);
-      setStatus({ type: 'success', message: 'Thanks! Your message has been sent.' });
+      setStatus({ type: 'success', key: 'contact.success' });
       setForm({ name: '', email: '', message: '' });
     } catch {
-      setStatus({
-        type: 'error',
-        message: 'Something went wrong. Please try again in a moment.'
-      });
+      setStatus({ type: 'error', key: 'contact.failed' });
     } finally {
       setSubmitting(false);
     }
@@ -104,9 +101,9 @@ export default function Contact() {
   return (
     <section id="contact" className="section contact-section" ref={scope}>
       <div className="container">
-        <h2 className="section-title">Contact us</h2>
+        <h2 className="section-title">{t('contact.title')}</h2>
         <p className="section-subtitle" style={{ marginBottom: 40 }}>
-          Follow us or send us an email
+          {t('contact.subtitle')}
         </p>
 
         <div className="contact-grid">
@@ -115,8 +112,8 @@ export default function Contact() {
               <input
                 type="text"
                 name="name"
-                placeholder="Name"
-                aria-label="Name"
+                placeholder={t('contact.name')}
+                aria-label={t('contact.name')}
                 value={form.name}
                 onChange={onChange}
                 autoComplete="name"
@@ -126,8 +123,8 @@ export default function Contact() {
               <input
                 type="email"
                 name="email"
-                placeholder="Email"
-                aria-label="Email"
+                placeholder={t('contact.email')}
+                aria-label={t('contact.email')}
                 value={form.email}
                 onChange={onChange}
                 autoComplete="email"
@@ -137,16 +134,16 @@ export default function Contact() {
               <textarea
                 name="message"
                 rows={4}
-                placeholder="Your message"
-                aria-label="Message"
+                placeholder={t('contact.message')}
+                aria-label={t('contact.messageAria')}
                 value={form.message}
                 onChange={onChange}
                 maxLength={5000}
                 required
               />
-              {status.message && (
+              {status.key && (
                 <p className={`form-status ${status.type}`} role="status" aria-live="polite">
-                  {status.message}
+                  {t(status.key)}
                 </p>
               )}
               <button
@@ -154,7 +151,7 @@ export default function Contact() {
                 className="btn btn-primary"
                 disabled={submitting}
               >
-                {submitting ? 'Sending…' : 'Send'}
+                {submitting ? t('contact.sending') : t('contact.send')}
               </button>
             </form>
           </div>
@@ -169,8 +166,8 @@ export default function Contact() {
                 <span className="social-icon-box" aria-hidden="true">
                   <SocialIcon name={s.key} />
                 </span>
-                <span className="social-name">{s.label}</span>
-                <span className="arrow" aria-hidden="true">→</span>
+                <span className="social-name">{t(`social.${s.key}`)}</span>
+                <span className="arrow" aria-hidden="true">{dir === 'rtl' ? '←' : '→'}</span>
               </a>
             ))}
           </div>

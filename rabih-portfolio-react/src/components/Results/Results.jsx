@@ -3,7 +3,7 @@ import { useGSAP } from '@gsap/react';
 import { gsap, ensureGsap } from '../../lib/gsapSetup';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 import { STATS, TRADE_IMAGES } from '../../data/results';
-import { SITE } from '../../data/site';
+import { useLanguage } from '../../contexts/LanguageContext';
 
 ensureGsap();
 
@@ -13,6 +13,8 @@ export default function Results() {
   const scope = useRef(null);
   const prefersReduced = usePrefersReducedMotion();
   const [active, setActive] = useState(null);
+  const { t } = useLanguage();
+  const altFor = (img) => t('results.tradeAlt', { n: img.id });
 
   useGSAP(() => {
     const root = scope.current;
@@ -63,8 +65,8 @@ export default function Results() {
   return (
     <section id="results" className="section results-section" ref={scope}>
       <div className="container">
-        <h2 className="section-title">Results</h2>
-        <p className="section-subtitle">Numbers from our community and real trades taken with the team.</p>
+        <h2 className="section-title">{t('results.title')}</h2>
+        <p className="section-subtitle">{t('results.subtitle')}</p>
 
         <div className="stats-grid">
           {STATS.map((s) => (
@@ -74,12 +76,12 @@ export default function Results() {
                 <span className="stat-number" data-value={s.value} data-decimals={s.decimals || 0}>0</span>
                 {s.suffix}
               </div>
-              <div className="stat-label">{s.label}</div>
+              <div className="stat-label">{t(`stats.${s.id}`)}</div>
             </div>
           ))}
         </div>
 
-        <h3 className="results-subtitle">Trades from the community</h3>
+        <h3 className="results-subtitle">{t('results.trades')}</h3>
         <div className="trade-grid">
           {TRADE_IMAGES.map((img, i) => (
             <div className={`trade-item trade-${img.size}`} key={img.id}>
@@ -88,15 +90,15 @@ export default function Results() {
                 className="trade-thumb"
                 style={{ '--float-delay': `${-i * 1.3}s`, '--float-time': `${5 + (i % 3)}s` }}
                 onClick={() => setActive(img)}
-                aria-label={`Open ${img.alt}`}
+                aria-label={t('results.open', { alt: altFor(img) })}
               >
-                <img src={img.src} alt={img.alt} loading="lazy" />
+                <img src={img.src} alt={altFor(img)} loading="lazy" />
               </button>
             </div>
           ))}
         </div>
 
-        <p className="results-warning">{SITE.riskWarning} Past results do not guarantee future results.</p>
+        <p className="results-warning">{t('common.riskWarning')} {t('results.past')}</p>
       </div>
 
       {active && (
@@ -104,11 +106,11 @@ export default function Results() {
           className="lightbox"
           role="dialog"
           aria-modal="true"
-          aria-label={active.alt}
+          aria-label={altFor(active)}
           onClick={() => setActive(null)}
         >
-          <button type="button" className="lightbox-close" aria-label="Close" onClick={() => setActive(null)}>×</button>
-          <img src={active.src} alt={active.alt} onClick={(e) => e.stopPropagation()} />
+          <button type="button" className="lightbox-close" aria-label={t('results.close')} onClick={() => setActive(null)}>×</button>
+          <img src={active.src} alt={altFor(active)} onClick={(e) => e.stopPropagation()} />
         </div>
       )}
     </section>

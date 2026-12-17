@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
+import { useLanguage } from '../../contexts/LanguageContext';
 
 export default function VideoPlayer({ src, poster, title, onComplete, preload = 'metadata' }) {
   const [status, setStatus] = useState('loading');
+  const { t } = useLanguage();
 
   useEffect(() => {
     if (!src) {
@@ -26,17 +28,16 @@ export default function VideoPlayer({ src, poster, title, onComplete, preload = 
     <div className="video-player">
       {status === 'missing' && (
         <div className="video-overlay">
-          This video is not configured yet. Set the corresponding VITE_VIDEO_*_URL
-          environment variable.
+          {t('video.missing')}
         </div>
       )}
       {status === 'error' && (
         <div className="video-overlay error" role="alert">
-          Failed to load video. Please check your connection and try again.
+          {t('video.error')}
         </div>
       )}
       {status === 'loading' && (
-        <div className="video-overlay" aria-live="polite">Loading video…</div>
+        <div className="video-overlay" aria-live="polite">{t('video.loading')}</div>
       )}
 
       {src && (
@@ -46,7 +47,7 @@ export default function VideoPlayer({ src, poster, title, onComplete, preload = 
           controls
           playsInline
           preload={preload}
-          aria-label={title || 'Video'}
+          aria-label={title || t('video.fallbackLabel')}
           onLoadedData={handleLoadedData}
           onPlay={handlePlay}
           onPause={handlePause}

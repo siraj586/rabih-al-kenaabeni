@@ -81,10 +81,10 @@ button { font: inherit; cursor: pointer; }
 
 .hero {
   position: relative; min-height: 100vh; min-height: 100svh;
-  display: flex; align-items: center; overflow: hidden;
+  display: flex; align-items: flex-start; overflow: hidden;
 }
 .hero-chart { position: absolute; inset: 0; z-index: 1; opacity: .45; pointer-events: none; }
-.hero-content { position: relative; z-index: 2; max-width: 760px; padding: 120px 0; }
+.hero-content { position: relative; z-index: 2; max-width: 760px; padding: 40px 24px 100px; }
 .hero h1 {
   font-size: clamp(40px, 7vw, 88px); line-height: 1.05; font-weight: 800;
   letter-spacing: -.03em; margin-bottom: 24px;
@@ -94,7 +94,7 @@ button { font: inherit; cursor: pointer; }
 .word-inner { display: inline-block; will-change: transform; }
 .hero-video-placeholder {
   position: relative;
-  width: min(520px, 100%);
+  width: min(600px, 100%);
   aspect-ratio: 16 / 9;
   margin: 0 0 28px;
   overflow: hidden;
@@ -141,7 +141,7 @@ button { font: inherit; cursor: pointer; }
 }
 .hero-video-label {
   position: absolute;
-  left: 18px;
+  inset-inline-start: 18px;
   bottom: 16px;
   color: var(--text-muted);
   font-size: 13px;
@@ -257,7 +257,7 @@ button { font: inherit; cursor: pointer; }
 }
 .progress-step.completed { background: var(--gold); }
 .progress-step.current { background: linear-gradient(90deg, var(--gold) 50%, var(--border) 50%); }
-.progress-label { font-size: 13px; color: var(--text-muted); text-align: right; }
+.progress-label { font-size: 13px; color: var(--text-muted); text-align: end; }
 .video-nav { max-width: 960px; margin: 24px auto 0; display: flex; justify-content: space-between; gap: 16px; }
 
 .featured-videos-section {
@@ -342,7 +342,7 @@ button { font: inherit; cursor: pointer; }
   .section-title { font-size: 28px; }
   .hero h1 { font-size: 42px; }
   .hero p { font-size: 16px; }
-  .hero-content { padding: 100px 0; }
+  .hero-content { padding: 28px 18px 80px; }
   .btn { min-height: 48px; padding: 14px 22px; font-size: 15px; }
   .contact-form-card { padding: 24px; }
   .ttmm-box { padding: 40px 20px; }
@@ -701,7 +701,7 @@ button { font: inherit; cursor: pointer; }
 }
 .lightbox img { max-width: min(1000px, 100%); max-height: 86vh; width: auto; border-radius: 12px; cursor: default; }
 .lightbox-close {
-  position: absolute; top: 16px; right: 20px; width: 44px; height: 44px; border-radius: 50%;
+  position: absolute; top: 16px; inset-inline-end: 20px; width: 44px; height: 44px; border-radius: 50%;
   background: rgba(255,255,255,.1); color: #fff; border: 1px solid var(--border); font-size: 28px; line-height: 1;
 }
 .lightbox-close:hover { border-color: var(--gold); color: var(--gold); }
@@ -726,13 +726,13 @@ button { font: inherit; cursor: pointer; }
 /* ===== Ultima bonus card ===== */
 .bonus-card {
   position: relative; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 32px;
-  max-width: 780px; margin: 0 auto 36px; padding: 40px 36px; text-align: left;
+  max-width: 780px; margin: 0 auto 36px; padding: 40px 36px; text-align: start;
   border: 1px solid rgba(139,195,74,.45); border-radius: 20px; overflow: hidden;
   background: radial-gradient(circle at 12% 20%, rgba(139,195,74,.18), transparent 45%), var(--bg-elevated);
   box-shadow: 0 24px 60px rgba(0,0,0,.3);
 }
 .bonus-ribbon {
-  position: absolute; top: 16px; right: 16px; padding: 4px 12px; border-radius: 999px;
+  position: absolute; top: 16px; inset-inline-end: 16px; padding: 4px 12px; border-radius: 999px;
   background: var(--ultima-green); color: #111; font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
 }
 .bonus-amount { font-size: clamp(64px, 10vw, 104px); font-weight: 900; line-height: 1; color: var(--ultima-green); letter-spacing: -.04em; }
@@ -744,26 +744,238 @@ button { font: inherit; cursor: pointer; }
   .bonus-body .btn { width: 100%; }
 }
 
-/* ===== Seasonal layer ===== */
+/* =====================================================================
+   Seasonal layer (Christmas + New Year). Everything here is gold & black.
+   Active only while <body> has the .xmas class (see SeasonContext).
+   ===================================================================== */
+
+/* --- Banner + countdown --- */
 .xmas-banner {
-  position: relative; z-index: 120; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px;
-  padding: 10px 16px; text-align: center; font-size: 14px; color: #fff;
-  background: linear-gradient(90deg, #b3202a, #0f6b3a 50%, #b3202a);
+  position: relative; z-index: 120; display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
+  gap: 8px 14px; padding: 10px 16px; text-align: center; font-size: 14px; color: #f3ead2;
+  background:
+    linear-gradient(100deg, transparent 30%, rgba(245,215,122,.16) 50%, transparent 70%) 0 0 / 250% 100%,
+    linear-gradient(90deg, #0a0a0a, #17130a 50%, #0a0a0a);
+  border-bottom: 1px solid rgba(212,175,55,.4);
+  animation: banner-sheen 6s linear infinite;
 }
-.xmas-banner strong { color: #ffe08a; }
-.xmas-banner-link { padding: 3px 12px; border-radius: 999px; background: rgba(255,255,255,.18); font-weight: 700; font-size: 13px; transition: background .25s ease; }
-.xmas-banner-link:hover { background: rgba(255,255,255,.3); }
+@keyframes banner-sheen { from { background-position: 125% 0, 0 0; } to { background-position: -125% 0, 0 0; } }
+.xmas-banner strong { color: var(--gold); }
+.xmas-banner-link {
+  padding: 3px 14px; border-radius: 999px; background: var(--gold); color: #111;
+  font-weight: 700; font-size: 13px; transition: background .25s ease, transform .25s ease;
+}
+.xmas-banner-link:hover, .xmas-banner-link:focus-visible { background: #f5d77a; transform: translateY(-1px); }
+.season-countdown { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; }
+.season-countdown-label { color: var(--text-muted); margin-inline-end: 2px; }
+.season-countdown b {
+  min-width: 34px; padding: 1px 6px; border: 1px solid rgba(212,175,55,.45); border-radius: 4px;
+  color: var(--gold); font-weight: 700; font-variant-numeric: tabular-nums;
+}
+
+/* --- Fairy lights under the banner --- */
+.fairy-lights { position: relative; z-index: 1; height: 40px; margin-bottom: -30px; pointer-events: none; }
+.fairy-lights svg { position: absolute; inset: 0; width: 100%; height: 40px; }
+.fairy-lights path { fill: none; stroke: #3b3222; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.bulb {
+  --c: var(--gold);
+  position: absolute; top: 17px; width: 9px; height: 13px; transform: translateX(-50%);
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  background: var(--c); box-shadow: 0 0 10px 2px var(--c);
+  animation: bulb-twinkle 1.8s ease-in-out var(--delay, 0s) infinite alternate;
+}
+.bulb::before {
+  content: ''; position: absolute; top: -3px; left: 50%; width: 5px; height: 4px;
+  transform: translateX(-50%); border-radius: 1px; background: #5a4a26;
+}
+.bulb-1 { --c: #fff4d6; }
+.bulb-2 { --c: #f5d77a; }
+.fairy-lights.still .bulb { animation: none; }
+@keyframes bulb-twinkle {
+  from { opacity: 1; box-shadow: 0 0 12px 3px var(--c); }
+  to { opacity: .35; box-shadow: 0 0 2px 0 var(--c); }
+}
+
+/* --- Snow: three depth layers, white and gold flakes --- */
 .snow { position: fixed; inset: 0; z-index: 90; pointer-events: none; overflow: hidden; }
 .snowflake {
   position: absolute; top: -12px; border-radius: 50%; background: #fff;
-  box-shadow: 0 0 6px rgba(255,255,255,.7); animation-name: snowfall; animation-timing-function: linear; animation-iteration-count: infinite;
+  box-shadow: 0 0 6px rgba(255,255,255,.7);
+  animation-name: snowfall; animation-timing-function: linear; animation-iteration-count: infinite;
+  will-change: transform;
 }
+.snowflake.gold { background: #e6c35c; box-shadow: 0 0 8px rgba(212,175,55,.85); }
+.snow-far { filter: blur(1.2px); }
+.snow-near { filter: blur(.5px); }
 @keyframes snowfall {
   from { transform: translate3d(0, -10px, 0); }
   to { transform: translate3d(var(--drift, 0), 105vh, 0); }
 }
-.xmas .bonus-card { border-color: rgba(239,83,80,.55); background: radial-gradient(circle at 12% 20%, rgba(239,83,80,.2), transparent 45%), radial-gradient(circle at 90% 90%, rgba(38,166,154,.18), transparent 45%), var(--bg-elevated); }
-.xmas .bonus-amount { background: linear-gradient(90deg, #ef5350, #ffe08a, #26a69a); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.xmas .bonus-ribbon { background: #ef5350; color: #fff; }
-.xmas .section-title::after { content: ' ❄'; font-size: .6em; opacity: .55; }
-@media (prefers-reduced-motion: reduce) { .snow { display: none; } }
+
+/* --- Fireworks (New Year): behind the content, above the chart --- */
+.fireworks { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; opacity: .9; }
+
+/* --- Effects on/off button --- */
+.effects-toggle {
+  position: fixed; inset-inline-end: 20px; bottom: 20px; z-index: 95;
+  display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%;
+  background: rgba(10,10,10,.85); color: var(--gold); border: 1px solid rgba(212,175,55,.5);
+  box-shadow: 0 8px 24px rgba(0,0,0,.4);
+  transition: border-color .25s ease, box-shadow .25s ease, color .25s ease, transform .25s ease;
+}
+.effects-toggle:hover, .effects-toggle:focus-visible {
+  border-color: var(--gold); box-shadow: 0 0 0 3px rgba(212,175,55,.2), 0 8px 24px rgba(0,0,0,.4);
+  transform: translateY(-2px); outline: none;
+}
+.effects-toggle.off { color: var(--text-muted); border-color: var(--border); }
+
+/* --- Gift box over the bonus card --- */
+.gift-wrap { position: relative; max-width: 780px; margin: 0 auto 36px; }
+.gift-wrap .bonus-card { margin: 0; }
+.gift-content { position: relative; transition: filter .6s ease, transform .6s ease; }
+.gift-wrapped .gift-content { filter: blur(7px) brightness(.45); transform: scale(.97); }
+.gift-box {
+  position: absolute; inset: 0; z-index: 3;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  border: 1px solid rgba(212,175,55,.45); border-radius: 20px; color: var(--text);
+  background: radial-gradient(circle at 50% 40%, rgba(212,175,55,.16), transparent 60%), rgba(10,10,10,.45);
+  transition: opacity .45s ease .4s, border-color .25s ease;
+}
+.gift-box:hover { border-color: var(--gold); }
+.gift-box:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+.gift-art { position: relative; width: 120px; height: 104px; animation: gift-wiggle 3.2s ease-in-out infinite; }
+.gift-box:hover .gift-art { animation-play-state: paused; transform: scale(1.05); }
+.gift-body {
+  position: absolute; left: 8px; right: 8px; bottom: 0; height: 66px; border: 2px solid var(--gold); border-radius: 4px;
+  background: linear-gradient(90deg, transparent 43%, var(--gold) 43%, var(--gold) 57%, transparent 57%), #0d0d0d;
+  transition: transform .4s ease .25s, opacity .4s ease .25s;
+}
+.gift-lid {
+  position: absolute; z-index: 1; left: 0; right: 0; top: 18px; height: 22px; border: 2px solid var(--gold); border-radius: 4px;
+  background: linear-gradient(90deg, transparent 43%, #f5d77a 43%, #f5d77a 57%, transparent 57%), #151515;
+  transition: transform .6s cubic-bezier(.3,1.4,.5,1), opacity .4s ease .25s;
+}
+.gift-bow { position: absolute; left: 50%; top: 0; }
+.gift-bow::before, .gift-bow::after {
+  content: ''; position: absolute; bottom: 0; width: 26px; height: 16px;
+  border: 3px solid #f5d77a; border-radius: 50%;
+}
+.gift-bow::before { right: 0; transform: rotate(-24deg); transform-origin: right bottom; }
+.gift-bow::after { left: 0; transform: rotate(24deg); transform-origin: left bottom; }
+.gift-art::after {
+  content: ''; position: absolute; left: 50%; top: 50%; width: 20px; height: 20px; border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0); opacity: 0;
+  box-shadow: 0 0 0 2px var(--gold), 0 0 40px 10px rgba(245,215,122,.6);
+}
+.gift-text { display: flex; flex-direction: column; align-items: center; gap: 2px; transition: opacity .3s ease; }
+.gift-text strong { font-size: 22px; color: var(--gold); }
+.gift-text small { font-size: 12px; color: var(--text-muted); letter-spacing: .16em; text-transform: uppercase; }
+@keyframes gift-wiggle {
+  0%, 70%, 100% { transform: rotate(0); }
+  75% { transform: rotate(-6deg); }
+  80% { transform: rotate(5deg); }
+  85% { transform: rotate(-4deg); }
+  90% { transform: rotate(2deg); }
+}
+/* Unwrapping */
+.gift-opening .gift-art { animation: none; }
+.gift-opening .gift-lid { transform: translateY(-80px) rotate(-24deg); opacity: 0; }
+.gift-opening .gift-body { transform: scale(.8); opacity: 0; }
+.gift-opening .gift-art::after { animation: gift-burst .7s ease-out forwards; }
+.gift-opening .gift-text { opacity: 0; }
+.gift-opening .gift-box { opacity: 0; background: transparent; border-color: transparent; }
+@keyframes gift-burst {
+  0% { transform: translate(-50%, -50%) scale(0); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(9); opacity: 0; }
+}
+
+/* --- Snow caps on top of cards --- */
+.xmas :is(.stat-card, .ttmm-box, .contact-form-card) { position: relative; }
+.xmas :is(.stat-card, .ttmm-box, .contact-form-card, .gift-content)::before {
+  content: ''; position: absolute; z-index: 2; top: -6px; left: 12px; right: 12px; height: 16px;
+  pointer-events: none; border-radius: 10px 12px 4px 6px;
+  background:
+    radial-gradient(circle at 50% 0, #eef2f8 5px, transparent 5.5px) 7px 6px / 31px 10px repeat-x,
+    radial-gradient(circle at 50% 0, #f4f7fb 7px, transparent 7.5px) 0 5px / 47px 14px repeat-x,
+    radial-gradient(ellipse at 50% 100%, #ffffff 60%, transparent 62%) 0 0 / 38px 9px repeat-x,
+    linear-gradient(#ffffff, #e6ebf3) 0 4px / 100% 5px no-repeat;
+  filter: drop-shadow(0 2px 2px rgba(0,0,0,.35));
+}
+
+/* --- Gold bonus card and section titles during the season --- */
+.xmas .bonus-card {
+  border-color: rgba(212,175,55,.55);
+  background:
+    radial-gradient(circle at 12% 20%, rgba(212,175,55,.2), transparent 45%),
+    radial-gradient(circle at 90% 90%, rgba(255,244,214,.07), transparent 45%),
+    var(--bg-elevated);
+}
+.xmas .bonus-amount {
+  background: linear-gradient(90deg, #b8892b, #f5d77a 50%, #d4af37);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.xmas .bonus-ribbon { background: var(--gold); color: #111; }
+.xmas .section-title::after { content: ' \2744\FE0E'; font-size: .55em; color: var(--gold); opacity: .7; }
+
+.xmas-banner-short { display: none; }
+@media (max-width: 600px) {
+  .xmas-banner { font-size: 13px; padding: 8px 12px; gap: 6px 10px; }
+  .xmas-banner-long, .season-countdown-label { display: none; }
+  .xmas-banner-short { display: inline; }
+  .effects-toggle { inset-inline-end: 14px; bottom: 14px; width: 42px; height: 42px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .snow, .fireworks { display: none; }
+  .gift-content { transition: none; }
+}
+
+/* --- Gold ring that follows the mouse (desktop only) --- */
+.cursor-follower {
+  position: fixed; top: 0; left: 0; z-index: 400; pointer-events: none;
+  opacity: 0; transition: opacity .3s ease;
+  will-change: transform;
+}
+.cursor-follower.is-visible { opacity: 1; }
+/* The inner span is centred on the mouse and does the size changes,
+   so they never fight with the position set from JavaScript. */
+.cursor-follower span {
+  position: absolute; left: -14px; top: -14px; width: 28px; height: 28px; border-radius: 50%;
+  border: 1.5px solid var(--gold); background: rgba(212,175,55,.06);
+  box-shadow: 0 0 12px rgba(212,175,55,.35);
+  transition: transform .25s cubic-bezier(.2,.8,.2,1), background-color .25s ease, border-color .25s ease, opacity .25s ease;
+}
+.cursor-follower.is-hover span { transform: scale(1.6); background: rgba(212,175,55,.14); border-color: #f5d77a; }
+.cursor-follower.is-text span { transform: scale(.45); opacity: .6; }
+.cursor-follower.is-down span { transform: scale(.75); }
+.cursor-follower.is-hover.is-down span { transform: scale(1.3); }
+
+/* =====================================================================
+   Arabic (right-to-left). <html> gets lang="ar" dir="rtl" from LanguageContext.
+   Most layout flips by itself (flex, grid, text-align: start/end, inset-inline).
+   These rules fix what does not.
+   ===================================================================== */
+html[lang="ar"] body {
+  font-family: "Cairo", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+}
+/* Arabic letters are joined: extra letter spacing breaks the words apart. */
+html[lang="ar"] *, html[lang="ar"] *::before, html[lang="ar"] *::after { letter-spacing: 0 !important; }
+html[lang="ar"] .gift-text small, html[lang="ar"] .bonus-ribbon { text-transform: none; }
+/* Arabic needs more line height (dots and tails above/below the letters). */
+html[lang="ar"] .hero h1 { line-height: 1.3; font-weight: 800; }
+html[lang="ar"] .section-title { line-height: 1.35; }
+html[lang="ar"] .word { padding-block: .06em; }
+
+/* Arrows and chevrons point the other way; the current-video bar fills from the right. */
+html[dir="rtl"] .progress-step.current { background: linear-gradient(270deg, var(--gold) 50%, var(--border) 50%); }
+html[dir="rtl"] .wl-arrow svg { transform: scaleX(-1); }
+html[dir="rtl"] .social-link:is(:hover, :focus-visible, :active) .arrow { transform: translateX(-4px); }
+
+/* Mobile menu slides in from the left. */
+@media (max-width: 900px) {
+  html[dir="rtl"] .nav {
+    right: auto; left: 0;
+    border-left: 0; border-right: 1px solid var(--border);
+    transform: translateX(-100%);
+  }
+  html[dir="rtl"] .nav.open { transform: translateX(0); box-shadow: 20px 0 40px rgba(0,0,0,.5); }
+}
