@@ -956,6 +956,26 @@ button { font: inherit; cursor: pointer; }
   .gift-content { transition: none; }
 }
 
+/* --- Gold ring that follows the mouse (desktop only) --- */
+.cursor-follower {
+  position: fixed; top: 0; left: 0; z-index: 400; pointer-events: none;
+  opacity: 0; transition: opacity .3s ease;
+  will-change: transform;
+}
+.cursor-follower.is-visible { opacity: 1; }
+/* The inner span is centred on the mouse and does the size changes,
+   so they never fight with the position set from JavaScript. */
+.cursor-follower span {
+  position: absolute; left: -14px; top: -14px; width: 28px; height: 28px; border-radius: 50%;
+  border: 1.5px solid var(--gold); background: rgba(212,175,55,.06);
+  box-shadow: 0 0 12px rgba(212,175,55,.35);
+  transition: transform .25s cubic-bezier(.2,.8,.2,1), background-color .25s ease, border-color .25s ease, opacity .25s ease;
+}
+.cursor-follower.is-hover span { transform: scale(1.6); background: rgba(212,175,55,.14); border-color: #f5d77a; }
+.cursor-follower.is-text span { transform: scale(.45); opacity: .6; }
+.cursor-follower.is-down span { transform: scale(.75); }
+.cursor-follower.is-hover.is-down span { transform: scale(1.3); }
+
 /* =====================================================================
    Arabic (right-to-left). <html> gets lang="ar" dir="rtl" from LanguageContext.
    Most layout flips by itself (flex, grid, text-align: start/end, inset-inline).
