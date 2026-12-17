@@ -37,8 +37,10 @@ export const SITE = {
     enabled: true,
     christmas: { from: '12-01', to: '12-30' },
     newYear: { from: '12-31', to: '12-31' },
-    // PLACEHOLDER: when the holiday bonus offer ends (local time). The banner counts down to it.
-    offerEndsAt: '2026-12-31T23:59:59'
+    // When the holiday bonus offer ends (local time). The banner counts down to it.
+    // Leave it empty ('') to count down to Dec 31, 23:59:59 of the current year, every year.
+    // A date that has already passed is ignored the same way.
+    offerEndsAt: ''
   },
 
   footer: {

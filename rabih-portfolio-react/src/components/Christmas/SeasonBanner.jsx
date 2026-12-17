@@ -7,6 +7,13 @@ import { newYearNumber } from '../../lib/season';
 
 const pad = (n) => String(n).padStart(2, '0');
 
+// The date set in site.js if it is still ahead, otherwise the last second of this year.
+function offerEnd(now) {
+  const custom = SITE.season.offerEndsAt ? new Date(SITE.season.offerEndsAt) : null;
+  if (custom && !Number.isNaN(custom.getTime()) && custom > now) return custom;
+  return new Date(now.getFullYear(), 11, 31, 23, 59, 59);
+}
+
 function Countdown({ left, label, showDays = true }) {
   return (
     <span className="season-countdown" role="timer" aria-label={label}>
@@ -30,7 +37,7 @@ export default function SeasonBanner({ season }) {
 
   // On Dec 31 count down to midnight; otherwise count down to the end of the offer.
   const toMidnight = useCountdown(isNewYearsEve ? new Date(year, 0, 1) : null);
-  const toOfferEnd = useCountdown(SITE.season.offerEndsAt);
+  const toOfferEnd = useCountdown(offerEnd(now));
 
   const goToOffer = (e) => {
     e.preventDefault();
