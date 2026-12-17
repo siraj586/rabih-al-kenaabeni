@@ -1,8 +1,7 @@
 export const SITE = {
   name: 'Rabih Al Kenaabeni',
-  tagline: 'Learn to read the market and manage risk with Rabih Al Kenaabeni.',
-  riskWarning: 'Risk warning: trading is high risk and you may lose all your capital. This content is not investment advice.',
-  warningUltima: 'Note: regulators have issued warnings about this company. Check its license before depositing any money.',
+  // All sentences shown on the site live in src/i18n/translations.js (English + Arabic).
+  // This file keeps links, prices, amounts and dates.
 
   // ---------------------------------------------------------------
   // LINKS: replace each '#' with the real URL when you get it.
@@ -18,15 +17,10 @@ export const SITE = {
     ultimaRegister: '#'
   },
 
-  ttmm: { originalPrice: '$100', price: '$49', period: '/ month' },
+  ttmm: { originalPrice: '$100', price: '$49' },
 
-  // PLACEHOLDER bonus text, check the real terms with Ultima Markets before publishing.
-  bonus: {
-    amount: '100%',
-    title: 'Welcome bonus',
-    text: 'Register under Rabih\'s name and get a 100% bonus on your deposit.',
-    terms: 'Terms and conditions apply. Check the official bonus terms (minimum deposit, withdrawal conditions) with Ultima Markets before depositing.'
-  },
+  // PLACEHOLDER bonus amount: check the real terms with Ultima Markets before publishing.
+  bonus: { amount: '100%' },
 
   // Seasonal layer. Dates are 'MM-DD' so it comes back every year by itself.
   //  - christmas: snow, fairy lights, candle tree, gift box, banner
@@ -44,29 +38,28 @@ export const SITE = {
   },
 
   footer: {
-    dev: { title: 'Designed and developed by Siraj Masoud', text: 'Web developer. Want a website like this? Get in touch.' },
-    contact: { title: 'Contact the developer', phone: '+961 __ ___ ___', email: 'sirajmasoud95@gmail.com' },
-    work: { title: 'My work', handle: '@siraj.codes', site: 'sirajmasoudportfolio.netlify.app' }
+    contact: { phone: '+961 __ ___ ___', email: 'sirajmasoud95@gmail.com' },
+    work: { handle: '@siraj.codes', site: 'sirajmasoudportfolio.netlify.app' }
   }
 };
 
-// Social list used by the Contact section.
+// Social list used by the Contact section. Labels: 'social.<key>' in translations.js
 export const SOCIAL = [
-  { key: 'telegram', label: 'Telegram', href: SITE.links.telegram },
-  { key: 'whatsapp', label: 'WhatsApp', href: SITE.links.whatsapp },
-  { key: 'tiktok', label: 'TikTok', href: SITE.links.tiktok },
-  { key: 'instagram', label: 'Instagram', href: SITE.links.instagram },
-  { key: 'facebook', label: 'Facebook', href: SITE.links.facebook }
+  { key: 'telegram', href: SITE.links.telegram },
+  { key: 'whatsapp', href: SITE.links.whatsapp },
+  { key: 'tiktok', href: SITE.links.tiktok },
+  { key: 'instagram', href: SITE.links.instagram },
+  { key: 'facebook', href: SITE.links.facebook }
 ];
 
-// Chips under the hero video. `to` scrolls to a section, `href` opens a link.
+// Chips under the hero video. Labels: 'chip.<key>' in translations.js. `to` scrolls to a section, `href` opens a link.
 export const HERO_CHIPS = [
-  { key: 'ultima', label: 'Ultima Markets', to: '#ultima' },
-  { key: 'ttmm', label: 'TTMM Indicator', to: '#ttmm' },
-  { key: 'telegram', label: 'Telegram community', href: SITE.links.telegram },
-  { key: 'whatsapp', label: 'WhatsApp community', href: SITE.links.whatsapp },
-  { key: 'tiktok', label: 'TikTok Live', href: SITE.links.tiktok },
-  { key: 'instagram', label: 'Instagram', href: SITE.links.instagram }
+  { key: 'ultima', to: '#ultima' },
+  { key: 'ttmm', to: '#ttmm' },
+  { key: 'telegram', href: SITE.links.telegram },
+  { key: 'whatsapp', href: SITE.links.whatsapp },
+  { key: 'tiktok', href: SITE.links.tiktok },
+  { key: 'instagram', href: SITE.links.instagram }
 ];
 
 export const ULTIMA_URL = import.meta.env.VITE_ULTIMA_URL || 'https://www.ultimamarkets.com';

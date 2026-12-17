@@ -4,6 +4,7 @@ import { useCountdown } from '../../hooks/useCountdown';
 import { useLenisRef } from '../../contexts/LenisContext';
 import { scrollToHash } from '../../lib/scroll';
 import { newYearNumber } from '../../lib/season';
+import { useLanguage } from '../../contexts/LanguageContext';
 
 const pad = (n) => String(n).padStart(2, '0');
 
@@ -15,13 +16,14 @@ function offerEnd(now) {
 }
 
 function Countdown({ left, label, showDays = true }) {
+  const { t } = useLanguage();
   return (
     <span className="season-countdown" role="timer" aria-label={label}>
       <span className="season-countdown-label">{label}</span>
-      {showDays && left.days > 0 && <b>{left.days}d</b>}
-      <b>{pad(left.hours)}h</b>
-      <b>{pad(left.minutes)}m</b>
-      <b>{pad(left.seconds)}s</b>
+      {showDays && left.days > 0 && <b>{left.days}{t('season.d')}</b>}
+      <b>{pad(left.hours)}{t('season.h')}</b>
+      <b>{pad(left.minutes)}{t('season.m')}</b>
+      <b>{pad(left.seconds)}{t('season.s')}</b>
     </span>
   );
 }
@@ -30,6 +32,7 @@ export default function SeasonBanner({ season }) {
   const location = useLocation();
   const navigate = useNavigate();
   const lenisRef = useLenisRef();
+  const { t } = useLanguage();
 
   const now = new Date();
   const year = newYearNumber(now);
@@ -45,26 +48,26 @@ export default function SeasonBanner({ season }) {
     else navigate('/#ultima');
   };
 
-  const greeting = season === 'christmas' ? 'Merry Christmas!' : `Happy New Year ${year}!`;
+  const greeting = season === 'christmas' ? t('season.merry') : t('season.happyNewYear', { year });
 
   return (
     <div className="xmas-banner" role="note">
       <span className="xmas-banner-text">
         <span aria-hidden="true">{season === 'christmas' ? '🎄' : '🥂'}</span>{' '}
-        {toMidnight ? `${year} is almost here.` : greeting}{' '}
-        <span className="xmas-banner-long">Register under Rabih&apos;s name and get a</span>
-        <span className="xmas-banner-short">Get a</span>{' '}
-        <strong>{SITE.bonus.amount} bonus</strong>.
+        {toMidnight ? t('season.almostHere', { year }) : greeting}{' '}
+        <span className="xmas-banner-long">{t('season.registerLong')}</span>
+        <span className="xmas-banner-short">{t('season.registerShort')}</span>{' '}
+        <strong>{t('season.bonus', { amount: SITE.bonus.amount })}</strong>.
       </span>
 
       {toMidnight ? (
-        <Countdown left={toMidnight} label={`${year} starts in`} showDays={false} />
+        <Countdown left={toMidnight} label={t('season.yearStarts', { year })} showDays={false} />
       ) : (
-        toOfferEnd && <Countdown left={toOfferEnd} label="Offer ends in" />
+        toOfferEnd && <Countdown left={toOfferEnd} label={t('season.offerEnds')} />
       )}
 
       <a href="/#ultima" className="xmas-banner-link" onClick={goToOffer}>
-        See the offer
+        {t('season.seeOffer')}
       </a>
     </div>
   );

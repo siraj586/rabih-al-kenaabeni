@@ -7,13 +7,15 @@ import HeroChart from './components/HeroChart/HeroChart';
 import Home from './pages/Home';
 import Christmas from './components/Christmas/Christmas';
 import SeasonBackdrop from './components/Christmas/SeasonBackdrop';
+import { useLanguage } from './contexts/LanguageContext';
 
 const Videos = lazy(() => import('./pages/Videos'));
 
 function PageFallback() {
+  const { t } = useLanguage();
   return (
     <div style={{ minHeight: '60vh', display: 'grid', placeItems: 'center', color: 'var(--text-muted)' }}>
-      Loading…
+      {t('common.loading')}
     </div>
   );
 }

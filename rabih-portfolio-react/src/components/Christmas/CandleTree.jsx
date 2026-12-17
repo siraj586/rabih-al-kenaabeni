@@ -3,6 +3,7 @@ import { useGSAP } from '@gsap/react';
 import { gsap, ensureGsap } from '../../lib/gsapSetup';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 import { newYearNumber } from '../../lib/season';
+import { useLanguage } from '../../contexts/LanguageContext';
 
 ensureGsap();
 
@@ -49,7 +50,8 @@ export default function CandleTree({ season }) {
   const scope = useRef(null);
   const prefersReduced = usePrefersReducedMotion();
   const { candles, lights } = useMemo(buildTree, []);
-  const caption = season === 'newyear' ? `Happy New Year ${newYearNumber()}` : 'Merry Christmas';
+  const { t } = useLanguage();
+  const caption = season === 'newyear' ? t('season.treeNewYear', { year: newYearNumber() }) : t('season.treeMerry');
 
   useGSAP(() => {
     if (prefersReduced) return;
@@ -67,7 +69,7 @@ export default function CandleTree({ season }) {
   }, { scope, dependencies: [prefersReduced] });
 
   return (
-    <figure className="candle-tree" ref={scope} aria-label={`${caption}: a Christmas tree made of candlesticks`}>
+    <figure className="candle-tree" ref={scope} aria-label={t('season.treeAria', { caption })}>
       <svg viewBox="0 0 300 400" aria-hidden="true" focusable="false">
         <defs>
           <radialGradient id="tree-glow" cx="50%" cy="50%" r="50%">

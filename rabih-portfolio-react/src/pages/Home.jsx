@@ -5,11 +5,13 @@ import Results from '../components/Results/Results';
 import TTMM from '../components/TTMM/TTMM';
 import Ultima from '../components/Ultima/Ultima';
 import Contact from '../components/Contact/Contact';
+import { useLanguage } from '../contexts/LanguageContext';
 
 export default function Home() {
+  const { t } = useLanguage();
   useEffect(() => {
-    document.title = 'Rabih Al Kenaabeni — Trading Education';
-  }, []);
+    document.title = t('meta.title');
+  }, [t]);
 
   return (
     <>

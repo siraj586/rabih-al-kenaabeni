@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useSeason } from '../../contexts/SeasonContext';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
+import { useLanguage } from '../../contexts/LanguageContext';
 
 const STORAGE_KEY = 'season-gift-opened';
 const OPEN_MS = 900;
@@ -18,6 +19,7 @@ function alreadyOpened() {
 export default function GiftBox({ children }) {
   const { season } = useSeason();
   const prefersReduced = usePrefersReducedMotion();
+  const { t } = useLanguage();
   const [state, setState] = useState(() => (season && !alreadyOpened() ? 'wrapped' : 'open'));
   const contentRef = useRef(null);
   const timer = useRef(0);
@@ -63,7 +65,7 @@ export default function GiftBox({ children }) {
           className="gift-box"
           onClick={unwrap}
           disabled={state === 'opening'}
-          aria-label="Open your gift to reveal the holiday bonus"
+          aria-label={t('gift.aria')}
         >
           <span className="gift-art" aria-hidden="true">
             <span className="gift-lid">
@@ -72,8 +74,8 @@ export default function GiftBox({ children }) {
             <span className="gift-body" />
           </span>
           <span className="gift-text">
-            <strong>A gift for you</strong>
-            <small>Tap to open</small>
+            <strong>{t('gift.title')}</strong>
+            <small>{t('gift.hint')}</small>
           </span>
         </button>
       )}

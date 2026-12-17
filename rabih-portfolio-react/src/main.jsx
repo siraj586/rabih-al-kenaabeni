@@ -4,15 +4,18 @@ import { BrowserRouter } from 'react-router-dom';
 import App from './App';
 import { LenisProvider } from './contexts/LenisContext';
 import { SeasonProvider } from './contexts/SeasonContext';
+import { LanguageProvider } from './contexts/LanguageContext';
 import './styles/global.css';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <BrowserRouter>
       <LenisProvider>
-        <SeasonProvider>
-          <App />
-        </SeasonProvider>
+        <LanguageProvider>
+          <SeasonProvider>
+            <App />
+          </SeasonProvider>
+        </LanguageProvider>
       </LenisProvider>
     </BrowserRouter>
   </React.StrictMode>

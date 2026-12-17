@@ -1,10 +1,14 @@
 import { useSeason } from '../../contexts/SeasonContext';
+import { useLanguage } from '../../contexts/LanguageContext';
 
 // Floating button to switch snow / fireworks / twinkling off and on. The choice is remembered.
 export default function EffectsToggle() {
   const { season, effectsOn, toggleEffects } = useSeason();
-  const what = season === 'newyear' ? 'snow and fireworks' : 'snow';
-  const label = effectsOn ? `Turn off ${what}` : `Turn on ${what}`;
+  const { t } = useLanguage();
+  const fireworks = season === 'newyear';
+  const label = effectsOn
+    ? t(fireworks ? 'season.fxOff' : 'season.snowOff')
+    : t(fireworks ? 'season.fxOn' : 'season.snowOn');
 
   return (
     <button
