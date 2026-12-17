@@ -28,8 +28,17 @@ export const SITE = {
     terms: 'Terms and conditions apply. Check the official bonus terms (minimum deposit, withdrawal conditions) with Ultima Markets before depositing.'
   },
 
-  // Seasonal layer (snow + banner). Switches itself off after `until`.
-  christmas: { enabled: true, until: '2027-01-06' },
+  // Seasonal layer. Dates are 'MM-DD' so it comes back every year by itself.
+  //  - christmas: snow, fairy lights, candle tree, gift box, banner
+  //  - newYear:   same decorations, plus gold fireworks and a midnight countdown
+  // Preview any season locally with ?season=christmas | newyear | off
+  season: {
+    enabled: true,
+    christmas: { from: '12-01', to: '12-30' },
+    newYear: { from: '12-31', to: '01-06' },
+    // PLACEHOLDER: when the holiday bonus offer ends (local time). The banner counts down to it.
+    offerEndsAt: '2027-01-06T23:59:59'
+  },
 
   footer: {
     dev: { title: 'Designed and developed by Siraj Masoud', text: 'Web developer. Want a website like this? Get in touch.' },

@@ -4,6 +4,7 @@ import { gsap, ensureGsap } from '../../lib/gsapSetup';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 import { SITE } from '../../data/site';
 import { linkProps } from '../../lib/links';
+import GiftBox from '../Christmas/GiftBox';
 
 ensureGsap();
 
@@ -66,16 +67,18 @@ export default function Ultima() {
           <span>Ultima Markets</span>
         </div>
 
-        <div className="bonus-card">
-          <span className="bonus-ribbon">Special offer</span>
-          <div className="bonus-amount">{SITE.bonus.amount}</div>
-          <div className="bonus-body">
-            <h3>{SITE.bonus.title}</h3>
-            <p>{SITE.bonus.text}</p>
-            <a className="btn btn-primary" {...linkProps(SITE.links.ultimaRegister)}>Register and claim the bonus</a>
-            <small>{SITE.bonus.terms}</small>
+        <GiftBox>
+          <div className="bonus-card">
+            <span className="bonus-ribbon">Special offer</span>
+            <div className="bonus-amount">{SITE.bonus.amount}</div>
+            <div className="bonus-body">
+              <h3>{SITE.bonus.title}</h3>
+              <p>{SITE.bonus.text}</p>
+              <a className="btn btn-primary" {...linkProps(SITE.links.ultimaRegister)}>Register and claim the bonus</a>
+              <small>{SITE.bonus.terms}</small>
+            </div>
           </div>
-        </div>
+        </GiftBox>
 
         <p className="warning">{SITE.warningUltima}</p>
       </div>

@@ -6,6 +6,7 @@ import ScrollToTop from './components/ScrollToTop';
 import HeroChart from './components/HeroChart/HeroChart';
 import Home from './pages/Home';
 import Christmas from './components/Christmas/Christmas';
+import SeasonBackdrop from './components/Christmas/SeasonBackdrop';
 
 const Videos = lazy(() => import('./pages/Videos'));
 
@@ -23,6 +24,7 @@ export default function App() {
       <div className="site-chart-background">
         <HeroChart />
       </div>
+      <SeasonBackdrop />
       <div className="site-content">
         <ScrollToTop />
         <Christmas />

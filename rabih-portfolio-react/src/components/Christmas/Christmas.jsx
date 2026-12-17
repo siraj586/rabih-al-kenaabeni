@@ -1,64 +1,27 @@
-import { useEffect, useMemo } from 'react';
-import { isChristmasActive } from '../../lib/season';
+import { useSeason } from '../../contexts/SeasonContext';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
-import { SITE } from '../../data/site';
+import SeasonBanner from './SeasonBanner';
+import FairyLights from './FairyLights';
+import Snow from './Snow';
+import EffectsToggle from './EffectsToggle';
 
-const FLAKES = 36;
-
+// Seasonal layer that sits above the navbar: banner, fairy lights, snow, on/off switch.
+// Fireworks live in <SeasonBackdrop /> (behind the content), the tree in the hero,
+// and the gift box in the Ultima section.
 export default function Christmas() {
-  const active = isChristmasActive();
+  const { season, effectsOn } = useSeason();
   const prefersReduced = usePrefersReducedMotion();
 
-  useEffect(() => {
-    if (!active) return undefined;
-    document.body.classList.add('xmas');
-    return () => document.body.classList.remove('xmas');
-  }, [active]);
+  if (!season) return null;
 
-  const flakes = useMemo(
-    () => Array.from({ length: FLAKES }, (_, i) => ({
-      id: i,
-      left: Math.random() * 100,
-      size: 4 + Math.random() * 6,
-      duration: 9 + Math.random() * 10,
-      delay: -Math.random() * 18,
-      drift: (Math.random() - 0.5) * 80,
-      opacity: 0.35 + Math.random() * 0.5
-    })),
-    []
-  );
-
-  if (!active) return null;
+  const animate = effectsOn && !prefersReduced;
 
   return (
     <>
-      <div className="xmas-banner" role="note">
-        <span>
-          Merry Christmas! Register under Rabih&apos;s name and get a <strong>{SITE.bonus.amount} bonus</strong>.
-        </span>
-        <a href="/#ultima" className="xmas-banner-link">See the offer</a>
-        <span aria-hidden="true">🎁</span>
-      </div>
-
-      {!prefersReduced && (
-        <div className="snow" aria-hidden="true">
-          {flakes.map((f) => (
-            <span
-              key={f.id}
-              className="snowflake"
-              style={{
-                left: `${f.left}%`,
-                width: f.size,
-                height: f.size,
-                opacity: f.opacity,
-                animationDuration: `${f.duration}s`,
-                animationDelay: `${f.delay}s`,
-                '--drift': `${f.drift}px`
-              }}
-            />
-          ))}
-        </div>
-      )}
+      <SeasonBanner season={season} />
+      <FairyLights twinkle={animate} />
+      {animate && <Snow />}
+      {!prefersReduced && <EffectsToggle />}
     </>
   );
 }

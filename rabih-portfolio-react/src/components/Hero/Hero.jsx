@@ -8,6 +8,8 @@ import { useLenisRef } from '../../contexts/LenisContext';
 import { scrollToHash } from '../../lib/scroll';
 import { linkProps } from '../../lib/links';
 import SocialIcon from '../SocialIcon';
+import CandleTree from '../Christmas/CandleTree';
+import { useSeason } from '../../contexts/SeasonContext';
 
 ensureGsap();
 
@@ -24,6 +26,7 @@ export default function Hero() {
   const prefersReduced = usePrefersReducedMotion();
   const isMobile = useMediaQuery('(max-width: 767px)');
   const lenisRef = useLenisRef();
+  const { season } = useSeason();
 
   const goTo = (e, hash) => {
     e.preventDefault();
@@ -73,7 +76,7 @@ export default function Hero() {
   }, { scope, dependencies: [prefersReduced, isMobile] });
 
   return (
-    <section id="hero" className="hero" ref={scope}>
+    <section id="hero" className={`hero${season ? ' hero-has-tree' : ''}`} ref={scope}>
       <div className="container hero-content">
         <h1>
           {WORDS.map((w, i) => (
@@ -111,6 +114,7 @@ export default function Hero() {
         </ul>
         <p>{SITE.tagline}</p>
       </div>
+      {season && <CandleTree season={season} />}
     </section>
   );
 }
