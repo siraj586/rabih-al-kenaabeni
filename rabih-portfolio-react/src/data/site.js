@@ -23,7 +23,7 @@ export const SITE = {
   bonus: { amount: '100%' },
 
   // Seasonal layer. Dates are 'MM-DD' so it comes back every year by itself.
-  //  - christmas: snow, fairy lights, candle tree, gift box, banner
+  //  - christmas: snow, fairy lights, gift box, banner
   //  - newYear:   Dec 31 only: same decorations, plus gold fireworks and a midnight countdown
   // Everything switches off on Jan 1 and comes back on Dec 1.
   // Preview any season locally with ?season=christmas | newyear | off

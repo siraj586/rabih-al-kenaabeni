@@ -185,9 +185,6 @@ export const TRANSLATIONS = {
   'season.snowOn': { en: 'Turn on snow', ar: 'تشغيل الثلج' },
   'season.fxOff': { en: 'Turn off snow and fireworks', ar: 'إيقاف الثلج والألعاب النارية' },
   'season.fxOn': { en: 'Turn on snow and fireworks', ar: 'تشغيل الثلج والألعاب النارية' },
-  'season.treeMerry': { en: 'Merry Christmas', ar: 'ميلاد مجيد' },
-  'season.treeNewYear': { en: 'Happy New Year {year}', ar: 'سنة سعيدة {year}' },
-  'season.treeAria': { en: '{caption}: a Christmas tree made of candlesticks', ar: '{caption}: شجرة ميلاد مصنوعة من الشموع' },
   'gift.title': { en: 'A gift for you', ar: 'هدية لك' },
   'gift.hint': { en: 'Tap to open', ar: 'اضغط لفتحها' },
   'gift.aria': { en: 'Open your gift to reveal the holiday bonus', ar: 'افتح هديتك لتكشف بونص الأعياد' }

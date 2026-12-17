@@ -8,8 +8,6 @@ import { useLenisRef } from '../../contexts/LenisContext';
 import { scrollToHash } from '../../lib/scroll';
 import { linkProps } from '../../lib/links';
 import SocialIcon from '../SocialIcon';
-import CandleTree from '../Christmas/CandleTree';
-import { useSeason } from '../../contexts/SeasonContext';
 import { useLanguage } from '../../contexts/LanguageContext';
 
 ensureGsap();
@@ -19,7 +17,6 @@ export default function Hero() {
   const prefersReduced = usePrefersReducedMotion();
   const isMobile = useMediaQuery('(max-width: 767px)');
   const lenisRef = useLenisRef();
-  const { season } = useSeason();
   const { lang, t } = useLanguage();
   const lines = [t('hero.line1'), t('hero.line2')];
 
@@ -71,7 +68,7 @@ export default function Hero() {
   }, { scope, dependencies: [prefersReduced, isMobile, lang] }); // replays in the new language
 
   return (
-    <section id="hero" className={`hero${season ? ' hero-has-tree' : ''}`} ref={scope}>
+    <section id="hero" className="hero" ref={scope}>
       <div className="container hero-content">
         <h1>
           {lines.map((words, li) => (
@@ -114,7 +111,6 @@ export default function Hero() {
         </ul>
         <p>{t('hero.tagline')}</p>
       </div>
-      {season && <CandleTree season={season} />}
     </section>
   );
 }
