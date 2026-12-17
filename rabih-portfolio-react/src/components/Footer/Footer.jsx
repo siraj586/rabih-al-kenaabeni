@@ -3,12 +3,14 @@ import { useGSAP } from '@gsap/react';
 import { gsap, ensureGsap } from '../../lib/gsapSetup';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 import { SITE } from '../../data/site';
+import { useLanguage } from '../../contexts/LanguageContext';
 
 ensureGsap();
 
 export default function Footer() {
   const scope = useRef(null);
   const prefersReduced = usePrefersReducedMotion();
+  const { t } = useLanguage();
 
   useGSAP(() => {
     if (prefersReduced) return;
@@ -31,7 +33,7 @@ export default function Footer() {
     });
   }, { scope, dependencies: [prefersReduced] });
 
-  const { dev, contact, work } = SITE.footer;
+  const { contact, work } = SITE.footer;
 
   return (
     <>
@@ -39,29 +41,29 @@ export default function Footer() {
         className="container"
         style={{ paddingBottom: 24, color: 'var(--text-muted)', fontSize: 12 }}
       >
-        {SITE.riskWarning}
+        {t('common.riskWarning')}
       </div>
 
       <footer className="footer" ref={scope}>
         <div className="container">
           <div className="footer-grid">
             <div className="footer-col">
-              <h4>{dev.title}</h4>
-              <p>{dev.text}</p>
+              <h4>{t('footer.devTitle')}</h4>
+              <p>{t('footer.devText')}</p>
             </div>
             <div className="footer-col">
-              <h4>{contact.title}</h4>
-              <p>{contact.phone}</p>
-              <p>{contact.email}</p>
+              <h4>{t('footer.contactTitle')}</h4>
+              <p><bdi dir="ltr">{contact.phone}</bdi></p>
+              <p><bdi dir="ltr">{contact.email}</bdi></p>
             </div>
             <div className="footer-col">
-              <h4>{work.title}</h4>
-              <p>{work.handle}</p>
-              <p>{work.site}</p>
+              <h4>{t('footer.workTitle')}</h4>
+              <p><bdi dir="ltr">{work.handle}</bdi></p>
+              <p><bdi dir="ltr">{work.site}</bdi></p>
             </div>
           </div>
           <div className="footer-bottom">
-            © 2026 {SITE.name}. All rights reserved.
+            {t('footer.rights', { year: new Date().getFullYear(), name: SITE.name })}
           </div>
         </div>
       </footer>

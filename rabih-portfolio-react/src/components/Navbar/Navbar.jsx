@@ -3,12 +3,14 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { useLenisRef } from '../../contexts/LenisContext';
 import { scrollToHash } from '../../lib/scroll';
 import { SITE } from '../../data/site';
+import { useLanguage } from '../../contexts/LanguageContext';
 
 const SECTION_LINKS = [
-  { label: 'Home', hash: '#hero' },
-  { label: 'Services', hash: '#services' },
-  { label: 'Ultima Markets', hash: '#ultima' },
-  { label: 'Contact us', hash: '#contact' }
+  { key: 'nav.home', hash: '#hero' },
+  { key: 'nav.watch', hash: '#watch' },
+  { key: 'nav.results', hash: '#results' },
+  { key: 'nav.ultima', hash: '#ultima' },
+  { key: 'nav.contact', hash: '#contact' }
 ];
 
 export default function Navbar() {
@@ -16,6 +18,7 @@ export default function Navbar() {
   const lenisRef = useLenisRef();
   const location = useLocation();
   const navigate = useNavigate();
+  const { lang, t, toggleLang } = useLanguage();
 
   const closeMenu = useCallback(() => setOpen(false), []);
 
@@ -69,7 +72,7 @@ export default function Navbar() {
           <nav
             className={`nav${open ? ' open' : ''}`}
             id="main-nav"
-            aria-label="Primary"
+            aria-label={t('nav.aria')}
           >
             {SECTION_LINKS.map((link) => (
               <a
@@ -77,19 +80,25 @@ export default function Navbar() {
                 href={`/${link.hash}`}
                 onClick={(e) => handleAnchorClick(e, link.hash)}
               >
-                {link.label}
+                {t(link.key)}
               </a>
             ))}
           </nav>
 
           <div className="header-actions">
-            <button className="lang-btn" type="button" aria-label="Switch language">
-              عربي
+            <button
+              className="lang-btn"
+              type="button"
+              onClick={toggleLang}
+              aria-label={t('lang.switch')}
+              lang={lang === 'ar' ? 'en' : 'ar'}
+            >
+              {t('lang.button')}
             </button>
             <button
               className="mobile-menu-toggle"
               type="button"
-              aria-label="Toggle menu"
+              aria-label={t('nav.menu')}
               aria-expanded={open}
               aria-controls="main-nav"
               onClick={() => setOpen((v) => !v)}

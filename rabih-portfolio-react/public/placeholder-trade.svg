@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <rect width="800" height="500" fill="#101214"/>
+  <rect x="0" y="0" width="800" height="64" fill="#171a1d"/>
+  <text x="28" y="40" fill="#e6e6e6" font-family="Arial, sans-serif" font-size="22" font-weight="700">XAUUSD</text>
+  <text x="130" y="40" fill="#26a69a" font-family="Arial, sans-serif" font-size="18" font-weight="700">BUY</text>
+  <text x="772" y="40" fill="#26a69a" font-family="Arial, sans-serif" font-size="26" font-weight="800" text-anchor="end">+$1,240.00</text>
+  <g stroke="#2a2f33" stroke-width="1">
+    <line x1="28" y1="140" x2="772" y2="140"/>
+    <line x1="28" y1="220" x2="772" y2="220"/>
+    <line x1="28" y1="300" x2="772" y2="300"/>
+    <line x1="28" y1="380" x2="772" y2="380"/>
+  </g>
+  <g stroke-width="2">
+    <line x1="80" y1="330" x2="80" y2="400" stroke="#ef5350"/><rect x="72" y="345" width="16" height="40" fill="#ef5350"/>
+    <line x1="130" y1="320" x2="130" y2="390" stroke="#ef5350"/><rect x="122" y="335" width="16" height="35" fill="#ef5350"/>
+    <line x1="180" y1="310" x2="180" y2="375" stroke="#26a69a"/><rect x="172" y="325" width="16" height="35" fill="#26a69a"/>
+    <line x1="230" y1="290" x2="230" y2="360" stroke="#26a69a"/><rect x="222" y="305" width="16" height="40" fill="#26a69a"/>
+    <line x1="280" y1="300" x2="280" y2="350" stroke="#ef5350"/><rect x="272" y="312" width="16" height="25" fill="#ef5350"/>
+    <line x1="330" y1="270" x2="330" y2="335" stroke="#26a69a"/><rect x="322" y="282" width="16" height="38" fill="#26a69a"/>
+    <line x1="380" y1="250" x2="380" y2="320" stroke="#26a69a"/><rect x="372" y="262" width="16" height="40" fill="#26a69a"/>
+    <line x1="430" y1="240" x2="430" y2="295" stroke="#ef5350"/><rect x="422" y="252" width="16" height="28" fill="#ef5350"/>
+    <line x1="480" y1="215" x2="480" y2="285" stroke="#26a69a"/><rect x="472" y="228" width="16" height="42" fill="#26a69a"/>
+    <line x1="530" y1="190" x2="530" y2="260" stroke="#26a69a"/><rect x="522" y="202" width="16" height="42" fill="#26a69a"/>
+    <line x1="580" y1="170" x2="580" y2="235" stroke="#26a69a"/><rect x="572" y="182" width="16" height="38" fill="#26a69a"/>
+    <line x1="630" y1="150" x2="630" y2="215" stroke="#26a69a"/><rect x="622" y="162" width="16" height="38" fill="#26a69a"/>
+    <line x1="680" y1="135" x2="680" y2="195" stroke="#26a69a"/><rect x="672" y="146" width="16" height="36" fill="#26a69a"/>
+  </g>
+  <line x1="28" y1="345" x2="772" y2="345" stroke="#d4af37" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <line x1="28" y1="150" x2="772" y2="150" stroke="#26a69a" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <text x="772" y="338" fill="#d4af37" font-family="Arial, sans-serif" font-size="14" text-anchor="end">Entry</text>
+  <text x="772" y="143" fill="#26a69a" font-family="Arial, sans-serif" font-size="14" text-anchor="end">Take profit</text>
+  <rect x="0" y="448" width="800" height="52" fill="#d4af37"/>
+  <text x="400" y="481" fill="#111" font-family="Arial, sans-serif" font-size="18" font-weight="800" text-anchor="middle">SAMPLE IMAGE - REPLACE WITH A REAL TRADE SCREENSHOT</text>
+</svg>

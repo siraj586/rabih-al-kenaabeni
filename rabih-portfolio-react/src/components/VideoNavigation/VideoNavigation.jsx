@@ -1,6 +1,9 @@
+import { useLanguage } from '../../contexts/LanguageContext';
+
 export default function VideoNavigation({
   onPrev, onNext, canGoPrev, canGoNext, nextLabel
 }) {
+  const { dir, t } = useLanguage();
   return (
     <div className="video-nav">
       <button
@@ -8,9 +11,9 @@ export default function VideoNavigation({
         className="btn btn-outline"
         onClick={onPrev}
         disabled={!canGoPrev}
-        aria-label="Previous video"
+        aria-label={t('videos.prevAria')}
       >
-        ← Previous
+        {dir === 'rtl' ? '→' : '←'} {t('videos.prev')}
       </button>
       <button
         type="button"

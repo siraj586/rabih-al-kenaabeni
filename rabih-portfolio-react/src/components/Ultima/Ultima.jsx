@@ -3,12 +3,16 @@ import { useGSAP } from '@gsap/react';
 import { gsap, ensureGsap } from '../../lib/gsapSetup';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 import { SITE } from '../../data/site';
+import { linkProps } from '../../lib/links';
+import GiftBox from '../Christmas/GiftBox';
+import { useLanguage } from '../../contexts/LanguageContext';
 
 ensureGsap();
 
 export default function Ultima() {
   const scope = useRef(null);
   const prefersReduced = usePrefersReducedMotion();
+  const { t } = useLanguage();
 
   useGSAP(() => {
     if (prefersReduced) return;
@@ -26,10 +30,10 @@ export default function Ultima() {
       }
     );
 
-    gsap.from(section.querySelectorAll('.ultima-actions .btn'), {
-      y: 20, opacity: 0, duration: 0.7, stagger: 0.15, ease: 'power2.out',
+    gsap.from(section.querySelector('.bonus-card'), {
+      y: 30, opacity: 0, scale: 0.97, duration: 0.8, ease: 'power3.out',
       scrollTrigger: {
-        trigger: section, start: 'top 75%',
+        trigger: section.querySelector('.bonus-card'), start: 'top 85%',
         toggleActions: 'play none none reverse'
       }
     });
@@ -46,7 +50,7 @@ export default function Ultima() {
   return (
     <section id="ultima" className="section ultima-section" ref={scope}>
       <div className="container ultima">
-        <h2 className="section-title">The company I work with</h2>
+        <h2 className="section-title">{t('ultima.title')}</h2>
 
         <div className="ultima-logo">
           <div className="bars" aria-hidden="true">
@@ -57,15 +61,20 @@ export default function Ultima() {
           <span>Ultima Markets</span>
         </div>
 
-        <div className="ultima-actions">
-          <a href="#" className="btn btn-primary" onClick={(e) => e.preventDefault()}>How to create and verify my account</a>
-        </div>
+        <GiftBox>
+          <div className="bonus-card">
+            <span className="bonus-ribbon">{t('bonus.ribbon')}</span>
+            <div className="bonus-amount">{SITE.bonus.amount}</div>
+            <div className="bonus-body">
+              <h3>{t('bonus.title')}</h3>
+              <p>{t('bonus.text', { amount: SITE.bonus.amount })}</p>
+              <a className="btn btn-primary" {...linkProps(SITE.links.ultimaRegister)}>{t('bonus.cta')}</a>
+              <small>{t('bonus.terms')}</small>
+            </div>
+          </div>
+        </GiftBox>
 
-        <div style={{ marginBottom: 24 }}>
-          <a href="#" className="btn btn-outline" onClick={(e) => e.preventDefault()}>Visit the official website ↗</a>
-        </div>
-
-        <p className="warning">{SITE.warningUltima}</p>
+        <p className="warning">{t('ultima.warning')}</p>
       </div>
     </section>
   );

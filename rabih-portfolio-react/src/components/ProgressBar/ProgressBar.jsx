@@ -1,6 +1,9 @@
+import { useLanguage } from '../../contexts/LanguageContext';
+
 export default function ProgressBar({ current, total }) {
+  const { t } = useLanguage();
   return (
-    <div className="progress-bar-wrap" aria-label="Video progress">
+    <div className="progress-bar-wrap" aria-label={t('videos.progress')}>
       <div className="progress-steps" role="presentation">
         {Array.from({ length: total }).map((_, i) => {
           const step = i + 1;

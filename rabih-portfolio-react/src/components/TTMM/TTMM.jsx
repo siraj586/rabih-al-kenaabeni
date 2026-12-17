@@ -3,11 +3,17 @@ import { useGSAP } from '@gsap/react';
 import { gsap, ensureGsap } from '../../lib/gsapSetup';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 
+import { SITE } from '../../data/site';
+import { linkProps } from '../../lib/links';
+import SocialIcon from '../SocialIcon';
+import { useLanguage } from '../../contexts/LanguageContext';
+
 ensureGsap();
 
 export default function TTMM() {
   const scope = useRef(null);
   const prefersReduced = usePrefersReducedMotion();
+  const { t } = useLanguage();
 
   useGSAP(() => {
     if (prefersReduced) return;
@@ -35,20 +41,31 @@ export default function TTMM() {
   }, { scope, dependencies: [prefersReduced] });
 
   return (
-    <section className="section ttmm-section" ref={scope}>
+    <section id="ttmm" className="section ttmm-section" ref={scope}>
       <div className="container ttmm-grid">
         <div className="ttmm-text">
-          <h2 className="section-title">TTMM indicator and community</h2>
+          <h2 className="section-title">{t('ttmm.title')}</h2>
           <p className="section-subtitle" style={{ marginBottom: 24 }}>
-            Our own indicator, with TTMM communities for discussion and learning.
-            Indicator access is paid. It is a support tool and does not guarantee any profit.
+            {t('ttmm.subtitle')}
           </p>
-          <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
-            <a href="#" className="btn btn-primary" onClick={(e) => e.preventDefault()}>Get the indicator</a>
-            <a href="#" className="btn btn-outline" onClick={(e) => e.preventDefault()}>Join the community</a>
+          <div className="ttmm-actions">
+            <a className="btn btn-primary" {...linkProps(SITE.links.ttmmBuy)}>{t('ttmm.buy')}</a>
+          </div>
+          <p className="ttmm-community-label">{t('ttmm.support')}</p>
+          <div className="ttmm-actions">
+            <a className="btn btn-outline btn-icon ttmm-support-btn" {...linkProps(SITE.links.telegram)}>
+              <SocialIcon name="telegram" /> {t('ttmm.telegram')}
+            </a>
           </div>
         </div>
-        <div className="ttmm-box">TTMM</div>
+        <div className="ttmm-box">
+          <span>TTMM</span>
+          <span className="ttmm-price">
+            <del>{SITE.ttmm.originalPrice}</del>
+            <strong>{SITE.ttmm.price} <small>{t('ttmm.period')}</small></strong>
+          </span>
+          <span className="ttmm-discount">{t('ttmm.discount')}</span>
+        </div>
       </div>
     </section>
   );
