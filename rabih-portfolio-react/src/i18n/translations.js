@@ -134,28 +134,7 @@ export const TRANSLATIONS = {
 
   // Contact
   'contact.title': { en: 'Contact us', ar: 'تواصل معنا' },
-  'contact.subtitle': { en: 'Follow us or send us an email', ar: 'تابعنا أو أرسل لنا رسالة' },
-  'contact.name': { en: 'Name', ar: 'الاسم' },
-  'contact.email': { en: 'Email', ar: 'البريد الإلكتروني' },
-  'contact.message': { en: 'Your message', ar: 'رسالتك' },
-  'contact.messageAria': { en: 'Message', ar: 'الرسالة' },
-  'contact.send': { en: 'Send', ar: 'إرسال' },
-  'contact.sending': { en: 'Sending…', ar: 'جارٍ الإرسال…' },
-  'contact.errName': { en: 'Please enter your name.', ar: 'يرجى إدخال اسمك.' },
-  'contact.errEmail': { en: 'Please enter a valid email address.', ar: 'يرجى إدخال بريد إلكتروني صحيح.' },
-  'contact.errMessage': {
-    en: 'Please enter a message (at least 10 characters).',
-    ar: 'يرجى كتابة رسالة (10 أحرف على الأقل).'
-  },
-  'contact.notConfigured': {
-    en: 'The contact form is not set up yet. Please reach us on social media for now.',
-    ar: 'نموذج التواصل غير مفعّل بعد. يرجى التواصل معنا عبر وسائل التواصل حالياً.'
-  },
-  'contact.success': { en: 'Thanks! Your message has been sent.', ar: 'شكراً! تم إرسال رسالتك.' },
-  'contact.failed': {
-    en: 'Something went wrong. Please try again in a moment.',
-    ar: 'حدث خطأ ما. يرجى المحاولة مرة أخرى بعد قليل.'
-  },
+  'contact.subtitle': { en: 'Follow us and get in touch on social media', ar: 'تابعنا وتواصل معنا عبر وسائل التواصل' },
   'social.telegram': { en: 'Telegram', ar: 'تيليجرام' },
   'social.whatsapp': { en: 'WhatsApp', ar: 'واتساب' },
   'social.tiktok': { en: 'TikTok', ar: 'تيك توك' },
