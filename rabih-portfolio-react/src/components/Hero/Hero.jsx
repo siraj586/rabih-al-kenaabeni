@@ -75,7 +75,8 @@ export default function Hero() {
             <span key={li}>
               {words.map((word, wi) => (
                 <span key={wi}>
-                  <span className="word">
+                  {/* the last word of each line is gold: "smart", "Rabih" */}
+                  <span className={wi === words.length - 1 ? 'word word-gold' : 'word'}>
                     <span className="word-inner">{word}</span>
                   </span>
                   {wi < words.length - 1 ? ' ' : null}

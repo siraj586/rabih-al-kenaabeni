@@ -92,6 +92,16 @@ button { font: inherit; cursor: pointer; }
 .hero p { font-size: 18px; color: var(--text-muted); max-width: 520px; margin-bottom: 32px; }
 .word { display: inline-block; overflow: hidden; vertical-align: top; }
 .word-inner { display: inline-block; will-change: transform; }
+/* Same gold gradient as the TTMM logo */
+.word-gold .word-inner {
+  color: var(--gold);
+  background: linear-gradient(180deg, #f8e7a8 0%, #e3bb57 40%, #b8862b 75%, #f0cf75 100%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+  /* The gradient only paints inside the box: give letters that dip below it (like Arabic ع) room, without moving the layout. */
+  padding-bottom: .25em; margin-bottom: -.25em;
+}
+.word-gold { padding-bottom: .25em; margin-bottom: -.25em; }
 .hero-video-placeholder {
   position: relative;
   width: min(600px, 100%);
