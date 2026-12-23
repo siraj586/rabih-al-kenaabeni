@@ -35,21 +35,49 @@ function generateCandles({ count, width, gap, startX }) {
   return candles;
 }
 
+// Phones are tall and narrow, so the wide chart above would be cropped to a few
+// candles in the middle. This one climbs from the bottom left to the top right
+// and always crosses the whole screen.
+const TALL = { count: 13, width: 16, gap: 14, startX: 7, bottomY: 800, topY: 110 };
+
+function generateTallCandles({ count, width, gap, startX, bottomY, topY }) {
+  const step = (bottomY - topY) / count;
+  const candles = [];
+  let yOpen = bottomY;
+
+  for (let i = 0; i < count; i++) {
+    const trend = bottomY - (i + 1) * step;
+    const yClose = trend + (Math.random() - 0.5) * step * 2.4;
+    const bodyTop = Math.min(yOpen, yClose);
+    const bodyHeight = Math.max(8, Math.abs(yClose - yOpen));
+
+    candles.push({
+      id: i,
+      x: startX + i * (width + gap),
+      yHigh: bodyTop - 10 - Math.random() * 30,
+      yLow: bodyTop + bodyHeight + 10 + Math.random() * 30,
+      bodyTop,
+      bodyHeight,
+      color: yClose <= yOpen ? '#d4af37' : '#0a0a0a',
+      width
+    });
+    yOpen = yClose;
+  }
+  return candles;
+}
+
+const WIDE = { count: 50, width: 14, gap: 9, startX: 20 };
+
 export default function HeroChart() {
   const scope = useRef(null);
-  const isMobile = useMediaQuery('(max-width: 767px)');
+  const isTall = useMediaQuery('(orientation: portrait)');
   const isTouch = useMediaQuery('(pointer: coarse)');
   const prefersReduced = usePrefersReducedMotion();
 
-  const config = useMemo(
-    () =>
-      isMobile
-        ? { count: 26, width: 22, gap: 16, startX: 40 }
-        : { count: 50, width: 14, gap: 9, startX: 20 },
-    [isMobile]
+  const candles = useMemo(
+    () => (isTall ? generateTallCandles(TALL) : generateCandles(WIDE)),
+    [isTall]
   );
-
-  const candles = useMemo(() => generateCandles(config), [config]);
 
   useGSAP(() => {
     if (!scope.current) return;
@@ -76,14 +104,14 @@ export default function HeroChart() {
       opacity: 0,
       y: 30,
       duration: 0.8,
-      stagger: { each: isMobile ? 0.04 : 0.025, from: 'start' }
+      stagger: { each: isTall ? 0.04 : 0.025, from: 'start' }
     }, 0);
 
     tl.from(bodyEls, {
       scaleY: 0,
       transformOrigin: '50% 100%',
       duration: 0.6,
-      stagger: { each: isMobile ? 0.04 : 0.025, from: 'start' }
+      stagger: { each: isTall ? 0.04 : 0.025, from: 'start' }
     }, 0.1);
 
     tl.to(lastEight, {
@@ -109,14 +137,16 @@ export default function HeroChart() {
       });
     }
 
-  }, { scope, dependencies: [candles, isMobile, isTouch, prefersReduced] });
+  }, { scope, dependencies: [candles, isTall, isTouch, prefersReduced] });
 
   return (
     <div ref={scope} className="hero-chart" aria-hidden="true">
       <svg
-        viewBox="0 0 1200 600"
+        viewBox={isTall ? '0 0 390 844' : '0 0 1200 600'}
         preserveAspectRatio="xMidYMid slice"
-        style={{ width: '100%', height: '125%', transform: 'translateY(-10%)' }}
+        style={isTall
+          ? { width: '100%', height: '100%' }
+          : { width: '100%', height: '125%', transform: 'translateY(-10%)' }}
       >
         {candles.map((c) => (
           <g key={c.id} className="candle">
