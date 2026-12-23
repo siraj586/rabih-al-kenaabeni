@@ -38,32 +38,36 @@ function generateCandles({ count, width, gap, startX }) {
 // Phones are tall and narrow, so the wide chart above would be cropped to a few
 // candles in the middle. This one climbs from the bottom left to the top right
 // and always crosses the whole screen.
-const TALL = { count: 13, width: 16, gap: 14, startX: 7, bottomY: 800, topY: 110 };
+// 1 = gold candle (price up), 0 = black candle (price down). The order is fixed so
+// both colours always show; only the sizes are random.
+const TALL_PATTERN = [1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 0, 1];
+const TALL = { width: 13, gap: 10, startX: 5, bottomY: 800, topY: 110 };
 
-function generateTallCandles({ count, width, gap, startX, bottomY, topY }) {
-  const step = (bottomY - topY) / count;
-  const candles = [];
+function generateTallCandles({ width, gap, startX, bottomY, topY }) {
+  const random = (min, max) => min + Math.random() * (max - min);
+  const sizes = TALL_PATTERN.map((up) => (up ? random(0.6, 1.4) : random(22, 44)));
+  const sum = (isUp) => sizes.reduce((total, size, i) => (TALL_PATTERN[i] === isUp ? total + size : total), 0);
+  // Gold candles share the climb, plus whatever the black ones take back.
+  const goldScale = (bottomY - topY + sum(0)) / sum(1);
   let yOpen = bottomY;
 
-  for (let i = 0; i < count; i++) {
-    const trend = bottomY - (i + 1) * step;
-    const yClose = trend + (Math.random() - 0.5) * step * 2.4;
+  return TALL_PATTERN.map((up, i) => {
+    const yClose = up ? yOpen - sizes[i] * goldScale : yOpen + sizes[i];
     const bodyTop = Math.min(yOpen, yClose);
-    const bodyHeight = Math.max(8, Math.abs(yClose - yOpen));
+    const bodyHeight = Math.abs(yClose - yOpen);
+    yOpen = yClose;
 
-    candles.push({
+    return {
       id: i,
       x: startX + i * (width + gap),
-      yHigh: bodyTop - 10 - Math.random() * 30,
-      yLow: bodyTop + bodyHeight + 10 + Math.random() * 30,
+      yHigh: bodyTop - random(8, 30),
+      yLow: bodyTop + bodyHeight + random(8, 30),
       bodyTop,
       bodyHeight,
-      color: yClose <= yOpen ? '#d4af37' : '#0a0a0a',
+      color: up ? '#d4af37' : '#0a0a0a',
       width
-    });
-    yOpen = yClose;
-  }
-  return candles;
+    };
+  });
 }
 
 const WIDE = { count: 50, width: 14, gap: 9, startX: 20 };
