@@ -185,29 +185,7 @@ button { font: inherit; cursor: pointer; }
 }
 .warning { color: var(--text-muted); font-size: 13px; max-width: 600px; margin: 0 auto; }
 
-.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
-.contact-form-card {
-  background: linear-gradient(135deg, #1a0f0a, #111111);
-  border: 1px solid rgba(212,175,55,.2); border-radius: 16px; padding: 32px;
-  will-change: transform, opacity;
-}
-.contact-form-card input,
-.contact-form-card textarea {
-  width: 100%; background: rgba(255,255,255,.03);
-  border: 1px solid var(--border); border-radius: 6px;
-  padding: 14px; color: var(--text); margin-bottom: 16px;
-  font: inherit; font-size: 16px;
-  transition: border-color .25s ease, box-shadow .25s ease;
-}
-.contact-form-card input:focus,
-.contact-form-card textarea:focus {
-  outline: none; border-color: var(--gold);
-  box-shadow: 0 0 0 3px rgba(212,175,55,.15);
-}
-.form-status { font-size: 13px; margin-bottom: 12px; }
-.form-status.error { color: #ff6b6b; }
-.form-status.success { color: var(--ultima-green); }
-.social-list { display: flex; flex-direction: column; gap: 10px; }
+.social-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
 .social-link {
   position: relative; isolation: isolate; overflow: hidden;
   display: grid; grid-template-columns: 40px minmax(0, 1fr) 18px; align-items: center; gap: 14px;
@@ -319,7 +297,7 @@ button { font: inherit; cursor: pointer; }
 }
 
 @media (max-width: 900px) {
-  .ttmm-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+  .ttmm-grid { grid-template-columns: 1fr; gap: 40px; }
   .section { padding: 80px 0; }
   .section-title { font-size: 34px; }
   .mobile-menu-toggle { display: inline-flex; }
@@ -344,7 +322,6 @@ button { font: inherit; cursor: pointer; }
   .hero p { font-size: 16px; }
   .hero-content { padding: 28px 18px 80px; }
   .btn { min-height: 48px; padding: 14px 22px; font-size: 15px; }
-  .contact-form-card { padding: 24px; }
   .ttmm-box { padding: 40px 20px; }
   .ultima-actions { flex-direction: column; align-items: stretch; }
   .ultima-actions .btn, .ultima-section .btn { width: 100%; }
@@ -893,8 +870,8 @@ button { font: inherit; cursor: pointer; }
 }
 
 /* --- Snow caps on top of cards --- */
-.xmas :is(.stat-card, .ttmm-box, .contact-form-card) { position: relative; }
-.xmas :is(.stat-card, .ttmm-box, .contact-form-card, .gift-content)::before {
+.xmas :is(.stat-card, .ttmm-box) { position: relative; }
+.xmas :is(.stat-card, .ttmm-box, .gift-content)::before {
   content: ''; position: absolute; z-index: 2; top: -6px; left: 12px; right: 12px; height: 16px;
   pointer-events: none; border-radius: 10px 12px 4px 6px;
   background:
