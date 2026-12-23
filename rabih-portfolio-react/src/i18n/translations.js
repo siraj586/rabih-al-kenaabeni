@@ -102,7 +102,7 @@ export const TRANSLATIONS = {
   'results.past': { en: 'Past results do not guarantee future results.', ar: 'نتائج الماضي لا تضمن نتائج المستقبل.' },
 
   // TTMM
-  'ttmm.title': { en: 'TTMM indicator and community', ar: 'مؤشر TTMM والمجتمع' },
+  'ttmm.title': { en: 'TTMM indicator', ar: 'مؤشر TTMM' },
   'ttmm.subtitle': {
     en: 'Our own indicator, with TTMM communities for discussion and learning. Indicator access is paid. It is a support tool and does not guarantee any profit.',
     ar: 'مؤشرنا الخاص، مع مجتمعات TTMM للنقاش والتعلّم. الاشتراك في المؤشر مدفوع، وهو أداة مساعدة ولا يضمن أي ربح.'
