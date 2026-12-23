@@ -108,8 +108,6 @@ export const TRANSLATIONS = {
     ar: 'مؤشرنا الخاص، مع مجتمعات TTMM للنقاش والتعلّم. الاشتراك في المؤشر مدفوع، وهو أداة مساعدة ولا يضمن أي ربح.'
   },
   'ttmm.buy': { en: 'Get the indicator', ar: 'احصل على المؤشر' },
-  'ttmm.support': { en: 'TTMM indicator support', ar: 'دعم مؤشر TTMM' },
-  'ttmm.telegram': { en: 'Telegram Support', ar: 'الدعم على تيليجرام' },
   'ttmm.period': { en: '/ month', ar: '/ شهرياً' },
   'ttmm.discount': { en: 'Discounted price', ar: 'سعر مخفّض' },
 

@@ -544,32 +544,6 @@ button { font: inherit; cursor: pointer; }
   opacity: 1;
   transform: scale(1.2);
 }
-.ttmm-support-btn:has(.social-icon-telegram) {
-  --social-fill: radial-gradient(circle, rgba(12,103,156,.38), rgb(14, 121, 183) 54%, transparent 100%);
-  --social-border: rgba(212,175,55,.34);
-  --social-glow: rgba(12,103,156,.24);
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  transition: color 700ms ease, border-color 700ms ease, box-shadow 700ms ease, transform 700ms ease;
-}
-.ttmm-support-btn:has(.social-icon-telegram)::before {
-  clip-path: none;
-  opacity: 0;
-  transform: scale(.72);
-  transition: opacity 700ms ease, transform 700ms cubic-bezier(.2,.7,.2,1);
-}
-.ttmm-support-btn:has(.social-icon-telegram):is(:hover, :focus-visible, :active) {
-  color: #fff;
-  border-color: var(--social-border);
-  box-shadow: 0 8px 22px var(--social-glow);
-  transform: translateY(-2px);
-}
-.ttmm-support-btn:has(.social-icon-telegram):is(:hover, :focus-visible, :active)::before {
-  opacity: 1;
-  transform: scale(1.2);
-}
-
 /* ===== Buttons with icons ===== */
 .btn-icon { gap: 10px; }
 @media (min-width: 901px) { .nav { gap: 22px; } }
@@ -704,14 +678,12 @@ button { font: inherit; cursor: pointer; }
 
 /* ===== TTMM ===== */
 .ttmm-actions { display: flex; gap: 14px; flex-wrap: wrap; }
-.ttmm-community-label { margin: 28px 0 12px; font-size: 14px; color: var(--text-muted); }
 .ttmm-price { display: flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 700; color: var(--gold); }
 .ttmm-price del { color: var(--text-muted); font-size: 18px; font-weight: 500; }
 .ttmm-price strong { font-size: 28px; }
 .ttmm-price small { font-size: 14px; font-weight: 500; color: var(--text-muted); }
 .ttmm-discount { color: var(--text-muted); font-size: 13px; font-weight: 600; }
 @media (max-width: 600px) { .ttmm-actions .btn { width: 100%; } }
-.ttmm-actions .ttmm-support-btn { width: auto; min-height: 42px; padding: 10px 18px; font-size: 14px; }
 
 /* ===== Ultima bonus card ===== */
 .bonus-card {
