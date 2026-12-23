@@ -317,6 +317,10 @@ html[dir="rtl"] .community-row:is(:hover, :focus-visible) .arrow { transform: tr
   .community-panel { grid-template-columns: 1fr; }
   .community-list { border-inline-start: 0; border-top: 1px solid var(--border); }
   .section { padding: 80px 0; }
+  /* As tall as its content: a full-screen hero leaves a big empty gap on phones. */
+  .hero { min-height: 0; }
+  .hero-content { padding-bottom: 64px; }
+  .hero-content > p { margin-bottom: 0; }
   .section-title { font-size: 34px; }
   .mobile-menu-toggle { display: inline-flex; }
   .nav {
@@ -337,7 +341,7 @@ html[dir="rtl"] .community-row:is(:hover, :focus-visible) .arrow { transform: tr
   .section-title { font-size: 28px; }
   .hero h1 { font-size: 42px; }
   .hero p { font-size: 16px; }
-  .hero-content { padding: 28px 18px 80px; }
+  .hero-content { padding: 28px 18px 48px; }
   .btn { min-height: 48px; padding: 14px 22px; font-size: 15px; }
   .ttmm-box { padding: 40px 20px; }
   .community-main { padding: 36px 24px; }
