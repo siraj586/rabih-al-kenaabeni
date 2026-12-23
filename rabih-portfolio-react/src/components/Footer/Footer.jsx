@@ -3,6 +3,7 @@ import { useGSAP } from '@gsap/react';
 import { gsap, ensureGsap } from '../../lib/gsapSetup';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 import { SITE } from '../../data/site';
+import { linkProps } from '../../lib/links';
 import { useLanguage } from '../../contexts/LanguageContext';
 
 ensureGsap();
@@ -33,8 +34,6 @@ export default function Footer() {
     });
   }, { scope, dependencies: [prefersReduced] });
 
-  const { contact, work } = SITE.footer;
-
   return (
     <>
       <div
@@ -49,17 +48,10 @@ export default function Footer() {
           <div className="footer-grid">
             <div className="footer-col">
               <h4>{t('footer.devTitle')}</h4>
-              <p>{t('footer.devText')}</p>
-            </div>
-            <div className="footer-col">
-              <h4>{t('footer.contactTitle')}</h4>
-              <p><bdi dir="ltr">{contact.phone}</bdi></p>
-              <p><bdi dir="ltr">{contact.email}</bdi></p>
-            </div>
-            <div className="footer-col">
-              <h4>{t('footer.workTitle')}</h4>
-              <p><bdi dir="ltr">{work.handle}</bdi></p>
-              <p><bdi dir="ltr">{work.site}</bdi></p>
+              <p>
+                {t('footer.devText')}{' '}
+                <a className="footer-link" {...linkProps(SITE.footer.devInstagram)}>{t('footer.devCta')}</a>
+              </p>
             </div>
           </div>
           <div className="footer-bottom">

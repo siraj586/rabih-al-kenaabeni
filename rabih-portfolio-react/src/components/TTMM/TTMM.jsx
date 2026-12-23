@@ -5,7 +5,6 @@ import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 
 import { SITE } from '../../data/site';
 import { linkProps } from '../../lib/links';
-import SocialIcon from '../SocialIcon';
 import { useLanguage } from '../../contexts/LanguageContext';
 
 ensureGsap();
@@ -50,12 +49,6 @@ export default function TTMM() {
           </p>
           <div className="ttmm-actions">
             <a className="btn btn-primary" {...linkProps(SITE.links.ttmmBuy)}>{t('ttmm.buy')}</a>
-          </div>
-          <p className="ttmm-community-label">{t('ttmm.support')}</p>
-          <div className="ttmm-actions">
-            <a className="btn btn-outline btn-icon ttmm-support-btn" {...linkProps(SITE.links.telegram)}>
-              <SocialIcon name="telegram" /> {t('ttmm.telegram')}
-            </a>
           </div>
         </div>
         <div className="ttmm-box">

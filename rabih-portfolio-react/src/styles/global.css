@@ -6,7 +6,7 @@
   --text-muted: #a0a0a0;
   --gold: #d4af37;
   --border: rgba(255, 255, 255, 0.12);
-  --ultima-green: #8bc34a;
+  --ultima-green: #c9fc50; /* Ultima Markets brand lime, taken from their icon */
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -177,17 +177,12 @@ button { font: inherit; cursor: pointer; }
   transition: transform .4s ease; will-change: transform, opacity;
 }
 .ultima-logo:hover { transform: translateY(-3px); }
-.ultima-logo .bars { display: flex; gap: 4px; align-items: flex-end; }
-.ultima-logo .bar {
-  width: 10px; background: var(--ultima-green); border-radius: 2px;
-  transition: height .4s ease;
+.ultima-icon {
+  width: 56px; height: 56px; border-radius: 14px; /* rounded like an app icon */
+  box-shadow: 0 6px 18px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.06);
+  transition: box-shadow .4s ease;
 }
-.ultima-logo .bar:nth-child(1) { height: 24px; }
-.ultima-logo .bar:nth-child(2) { height: 36px; }
-.ultima-logo .bar:nth-child(3) { height: 48px; }
-.ultima-logo:hover .bar:nth-child(1) { height: 30px; }
-.ultima-logo:hover .bar:nth-child(2) { height: 44px; }
-.ultima-logo:hover .bar:nth-child(3) { height: 56px; }
+.ultima-logo:hover .ultima-icon { box-shadow: 0 10px 26px rgba(201,252,80,.18), 0 0 0 1px rgba(201,252,80,.25); }
 .ultima-logo span { font-size: 28px; font-weight: 700; color: var(--ultima-green); }
 .ultima-actions {
   display: flex; gap: 16px; justify-content: center;
@@ -215,9 +210,14 @@ button { font: inherit; cursor: pointer; }
 .social-link:hover .arrow { transform: translateX(4px); }
 
 .footer { padding: 60px 0 30px; border-top: 1px solid var(--border); }
-.footer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-bottom: 40px; }
+.footer-grid { display: grid; gap: 32px; margin-bottom: 40px; }
 .footer-col h4 { font-size: 14px; margin-bottom: 12px; color: var(--text); }
 .footer-col p, .footer-col a { color: var(--text-muted); font-size: 14px; }
+.footer-col a.footer-link {
+  color: var(--gold); text-decoration: underline; text-underline-offset: 3px;
+  text-decoration-color: rgba(212,175,55,.45); transition: text-decoration-color .25s ease;
+}
+.footer-col a.footer-link:hover, .footer-col a.footer-link:focus-visible { text-decoration-color: var(--gold); }
 .footer-bottom {
   border-top: 1px solid var(--border); padding-top: 24px;
   font-size: 12px; color: var(--text-muted);
@@ -322,7 +322,6 @@ button { font: inherit; cursor: pointer; }
   }
   .nav.open { transform: translateX(0); box-shadow: -20px 0 40px rgba(0,0,0,.5); }
   .nav a { padding: 8px 0; border-bottom: 1px solid var(--border); }
-  .footer-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
   .container { padding: 0 18px; }
@@ -544,32 +543,6 @@ button { font: inherit; cursor: pointer; }
   opacity: 1;
   transform: scale(1.2);
 }
-.ttmm-support-btn:has(.social-icon-telegram) {
-  --social-fill: radial-gradient(circle, rgba(12,103,156,.38), rgb(14, 121, 183) 54%, transparent 100%);
-  --social-border: rgba(212,175,55,.34);
-  --social-glow: rgba(12,103,156,.24);
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  transition: color 700ms ease, border-color 700ms ease, box-shadow 700ms ease, transform 700ms ease;
-}
-.ttmm-support-btn:has(.social-icon-telegram)::before {
-  clip-path: none;
-  opacity: 0;
-  transform: scale(.72);
-  transition: opacity 700ms ease, transform 700ms cubic-bezier(.2,.7,.2,1);
-}
-.ttmm-support-btn:has(.social-icon-telegram):is(:hover, :focus-visible, :active) {
-  color: #fff;
-  border-color: var(--social-border);
-  box-shadow: 0 8px 22px var(--social-glow);
-  transform: translateY(-2px);
-}
-.ttmm-support-btn:has(.social-icon-telegram):is(:hover, :focus-visible, :active)::before {
-  opacity: 1;
-  transform: scale(1.2);
-}
-
 /* ===== Buttons with icons ===== */
 .btn-icon { gap: 10px; }
 @media (min-width: 901px) { .nav { gap: 22px; } }
@@ -704,21 +677,19 @@ button { font: inherit; cursor: pointer; }
 
 /* ===== TTMM ===== */
 .ttmm-actions { display: flex; gap: 14px; flex-wrap: wrap; }
-.ttmm-community-label { margin: 28px 0 12px; font-size: 14px; color: var(--text-muted); }
 .ttmm-price { display: flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 700; color: var(--gold); }
 .ttmm-price del { color: var(--text-muted); font-size: 18px; font-weight: 500; }
 .ttmm-price strong { font-size: 28px; }
 .ttmm-price small { font-size: 14px; font-weight: 500; color: var(--text-muted); }
 .ttmm-discount { color: var(--text-muted); font-size: 13px; font-weight: 600; }
 @media (max-width: 600px) { .ttmm-actions .btn { width: 100%; } }
-.ttmm-actions .ttmm-support-btn { width: auto; min-height: 42px; padding: 10px 18px; font-size: 14px; }
 
 /* ===== Ultima bonus card ===== */
 .bonus-card {
   position: relative; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 32px;
   max-width: 780px; margin: 0 auto 36px; padding: 40px 36px; text-align: start;
-  border: 1px solid rgba(139,195,74,.45); border-radius: 20px; overflow: hidden;
-  background: radial-gradient(circle at 12% 20%, rgba(139,195,74,.18), transparent 45%), var(--bg-elevated);
+  border: 1px solid rgba(201,252,80,.45); border-radius: 20px; overflow: hidden;
+  background: radial-gradient(circle at 12% 20%, rgba(201,252,80,.18), transparent 45%), var(--bg-elevated);
   box-shadow: 0 24px 60px rgba(0,0,0,.3);
 }
 .bonus-ribbon {

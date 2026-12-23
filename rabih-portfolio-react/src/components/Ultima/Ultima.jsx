@@ -5,6 +5,7 @@ import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 import { SITE } from '../../data/site';
 import { linkProps } from '../../lib/links';
 import GiftBox from '../Christmas/GiftBox';
+import ultimaIcon from '../../assets/ultima-markets.webp';
 import { useLanguage } from '../../contexts/LanguageContext';
 
 ensureGsap();
@@ -53,11 +54,8 @@ export default function Ultima() {
         <h2 className="section-title">{t('ultima.title')}</h2>
 
         <div className="ultima-logo">
-          <div className="bars" aria-hidden="true">
-            <div className="bar" />
-            <div className="bar" />
-            <div className="bar" />
-          </div>
+          {/* Ultima Markets app icon, from the TTMM landing page. alt is empty: the name is written next to it. */}
+          <img className="ultima-icon" src={ultimaIcon} alt="" width="56" height="56" loading="lazy" decoding="async" />
           <span>Ultima Markets</span>
         </div>
 

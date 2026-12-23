@@ -102,14 +102,12 @@ export const TRANSLATIONS = {
   'results.past': { en: 'Past results do not guarantee future results.', ar: 'نتائج الماضي لا تضمن نتائج المستقبل.' },
 
   // TTMM
-  'ttmm.title': { en: 'TTMM indicator and community', ar: 'مؤشر TTMM والمجتمع' },
+  'ttmm.title': { en: 'TTMM indicator', ar: 'مؤشر TTMM' },
   'ttmm.subtitle': {
     en: 'Our own indicator, with TTMM communities for discussion and learning. Indicator access is paid. It is a support tool and does not guarantee any profit.',
     ar: 'مؤشرنا الخاص، مع مجتمعات TTMM للنقاش والتعلّم. الاشتراك في المؤشر مدفوع، وهو أداة مساعدة ولا يضمن أي ربح.'
   },
   'ttmm.buy': { en: 'Get the indicator', ar: 'احصل على المؤشر' },
-  'ttmm.support': { en: 'TTMM indicator support', ar: 'دعم مؤشر TTMM' },
-  'ttmm.telegram': { en: 'Telegram Support', ar: 'الدعم على تيليجرام' },
   'ttmm.period': { en: '/ month', ar: '/ شهرياً' },
   'ttmm.discount': { en: 'Discounted price', ar: 'سعر مخفّض' },
 
@@ -143,12 +141,8 @@ export const TRANSLATIONS = {
 
   // Footer
   'footer.devTitle': { en: 'Designed and developed by Siraj Masoud', ar: 'تصميم وتطوير سراج مسعود' },
-  'footer.devText': {
-    en: 'Web developer. Want a website like this? Get in touch.',
-    ar: 'مطوّر مواقع. تريد موقعاً مثل هذا؟ تواصل معي.'
-  },
-  'footer.contactTitle': { en: 'Contact the developer', ar: 'تواصل مع المطوّر' },
-  'footer.workTitle': { en: 'My work', ar: 'أعمالي' },
+  'footer.devText': { en: 'Web developer. Want a website like this?', ar: 'مطوّر مواقع. تريد موقعاً مثل هذا؟' },
+  'footer.devCta': { en: 'Get in touch.', ar: 'تواصل معي.' },
   'footer.rights': { en: '© {year} {name}. All rights reserved.', ar: '© {year} {name}. جميع الحقوق محفوظة.' },
 
   // Seasonal layer
