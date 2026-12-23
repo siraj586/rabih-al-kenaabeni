@@ -37,9 +37,9 @@ export const SITE = {
     offerEndsAt: ''
   },
 
+  // Developer credit: "Get in touch." opens this Instagram profile.
   footer: {
-    contact: { phone: '+961 __ ___ ___', email: 'sirajmasoud95@gmail.com' },
-    work: { handle: '@siraj.codes', site: 'sirajmasoudportfolio.netlify.app' }
+    devInstagram: 'https://www.instagram.com/siraj.codes/'
   }
 };
 

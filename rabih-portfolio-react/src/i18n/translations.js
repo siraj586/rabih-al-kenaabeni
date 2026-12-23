@@ -141,12 +141,8 @@ export const TRANSLATIONS = {
 
   // Footer
   'footer.devTitle': { en: 'Designed and developed by Siraj Masoud', ar: 'تصميم وتطوير سراج مسعود' },
-  'footer.devText': {
-    en: 'Web developer. Want a website like this? Get in touch.',
-    ar: 'مطوّر مواقع. تريد موقعاً مثل هذا؟ تواصل معي.'
-  },
-  'footer.contactTitle': { en: 'Contact the developer', ar: 'تواصل مع المطوّر' },
-  'footer.workTitle': { en: 'My work', ar: 'أعمالي' },
+  'footer.devText': { en: 'Web developer. Want a website like this?', ar: 'مطوّر مواقع. تريد موقعاً مثل هذا؟' },
+  'footer.devCta': { en: 'Get in touch.', ar: 'تواصل معي.' },
   'footer.rights': { en: '© {year} {name}. All rights reserved.', ar: '© {year} {name}. جميع الحقوق محفوظة.' },
 
   // Seasonal layer
