@@ -1,10 +1,14 @@
-// Labels: 'stats.<id>' in translations.js.
-// PLACEHOLDER numbers: replace with the real ones once the client sends them.
+// 2026 numbers, taken from the TTMM landing page ("2026 Numbers" section).
+// Labels: 'stats.<id>' in translations.js. `note: true` shows the small line
+// under the label ('stats.<id>.note').
+export const STATS_YEAR = 2026;
 export const STATS = [
-  { id: 'traders', value: 1200, prefix: '', suffix: '+' },
-  { id: 'deposits', value: 2.5, decimals: 1, prefix: '$', suffix: 'M+' },
-  { id: 'community', value: 5000, prefix: '', suffix: '+' },
-  { id: 'years', value: 3, prefix: '', suffix: '+' }
+  { id: 'totalDeposits', value: 420217.29, decimals: 2, prefix: '$', suffix: '' },
+  { id: 'netDeposits', value: 180848.92, decimals: 2, prefix: '$', suffix: '' },
+  { id: 'volume', value: 68285.14, decimals: 2, prefix: '', suffix: '', note: true },
+  { id: 'clients', value: 557, prefix: '', suffix: '' },
+  { id: 'activeTraders', value: 295, prefix: '', suffix: '' },
+  { id: 'ibPartners', value: 35, prefix: '', suffix: '', note: true }
 ];
 
 // PLACEHOLDER images: the same sample image repeated. Put real screenshots in

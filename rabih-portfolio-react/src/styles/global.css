@@ -655,15 +655,18 @@ button { font: inherit; cursor: pointer; }
 /* ===== Results ===== */
 .results-section .section-title,
 .results-section .section-subtitle { text-align: center; }
-.stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin: 48px 0 64px; }
+.stats-heading { margin-top: 48px; text-align: center; font-size: 22px; color: var(--gold); }
+.stats-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin: 24px 0 64px; }
 .stat-card {
   text-align: center; padding: 32px 16px; border: 1px solid var(--border); border-radius: 16px;
-  background: linear-gradient(180deg, rgba(212,175,55,.06), transparent);
+  /* Dark base so the chart background does not show through the numbers. */
+  background: linear-gradient(180deg, rgba(212,175,55,.06), transparent), rgba(10,10,10,.9);
   transition: border-color .3s ease, transform .3s ease;
 }
 .stat-card:hover { border-color: rgba(212,175,55,.45); transform: translateY(-4px); }
-.stat-value { font-size: clamp(30px, 4.6vw, 48px); font-weight: 800; color: var(--gold); line-height: 1.1; }
+.stat-value { font-size: clamp(20px, 3.6vw, 42px); font-weight: 800; color: var(--gold); line-height: 1.1; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .stat-label { margin-top: 8px; color: var(--text-muted); font-size: 14px; }
+.stat-note { margin-top: 2px; color: var(--text-muted); font-size: 12px; opacity: .7; }
 .results-subtitle { text-align: center; font-size: 22px; margin-bottom: 24px; }
 .trade-grid {
   display: grid;

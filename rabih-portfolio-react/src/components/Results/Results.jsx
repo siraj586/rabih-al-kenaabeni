@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useGSAP } from '@gsap/react';
 import { gsap, ensureGsap } from '../../lib/gsapSetup';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
-import { STATS, TRADE_IMAGES } from '../../data/results';
+import { STATS, STATS_YEAR, TRADE_IMAGES } from '../../data/results';
 import { useLanguage } from '../../contexts/LanguageContext';
 
 ensureGsap();
@@ -68,6 +68,7 @@ export default function Results() {
         <h2 className="section-title">{t('results.title')}</h2>
         <p className="section-subtitle">{t('results.subtitle')}</p>
 
+        <h3 className="stats-heading">{t('stats.heading', { year: STATS_YEAR })}</h3>
         <div className="stats-grid">
           {STATS.map((s) => (
             <div className="stat-card" key={s.id}>
@@ -77,6 +78,7 @@ export default function Results() {
                 {s.suffix}
               </div>
               <div className="stat-label">{t(`stats.${s.id}`)}</div>
+              {s.note && <div className="stat-note">{t(`stats.${s.id}.note`)}</div>}
             </div>
           ))}
         </div>
