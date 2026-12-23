@@ -1,26 +1,15 @@
-import { SITE, SECTION_LINKS } from '../../data/site';
+import { SITE } from '../../data/site';
 import { linkProps } from '../../lib/links';
-import { useSectionNav } from '../../hooks/useSectionNav';
 import { useLanguage } from '../../contexts/LanguageContext';
 import wordmark from '../../assets/ttmm-wordmark.svg';
 
 export default function Footer() {
   const { t } = useLanguage();
-  const goToSection = useSectionNav();
 
   return (
     <footer className="footer">
       <div className="container">
-        <div className="footer-top">
-          <img className="footer-logo" src={wordmark} alt="TTMM, Trade To Make Money" width="681" height="80" />
-          <nav className="footer-nav" aria-label={t('footer.navAria')}>
-            {SECTION_LINKS.map((link) => (
-              <a key={link.hash} href={`/${link.hash}`} onClick={(e) => goToSection(e, link.hash)}>
-                {t(link.key)}
-              </a>
-            ))}
-          </nav>
-        </div>
+        <img className="footer-logo" src={wordmark} alt="TTMM, Trade To Make Money" width="681" height="80" />
 
         <p className="footer-risk">{t('common.riskWarning')}</p>
 
