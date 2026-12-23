@@ -1,64 +1,37 @@
-import { useRef } from 'react';
-import { useGSAP } from '@gsap/react';
-import { gsap, ensureGsap } from '../../lib/gsapSetup';
-import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
-import { SITE } from '../../data/site';
+import { SITE, SECTION_LINKS } from '../../data/site';
 import { linkProps } from '../../lib/links';
+import { useSectionNav } from '../../hooks/useSectionNav';
 import { useLanguage } from '../../contexts/LanguageContext';
-
-ensureGsap();
+import wordmark from '../../assets/ttmm-wordmark.svg';
 
 export default function Footer() {
-  const scope = useRef(null);
-  const prefersReduced = usePrefersReducedMotion();
   const { t } = useLanguage();
-
-  useGSAP(() => {
-    if (prefersReduced) return;
-    const footer = scope.current;
-
-    gsap.from(footer, {
-      y: 30, opacity: 0, duration: 0.8, ease: 'power2.out',
-      scrollTrigger: {
-        trigger: footer, start: 'top 90%',
-        toggleActions: 'play none none reverse'
-      }
-    });
-
-    gsap.from(footer.querySelectorAll('.footer-col'), {
-      y: 20, opacity: 0, duration: 0.6, stagger: 0.1, ease: 'power2.out',
-      scrollTrigger: {
-        trigger: footer, start: 'top 90%',
-        toggleActions: 'play none none reverse'
-      }
-    });
-  }, { scope, dependencies: [prefersReduced] });
+  const goToSection = useSectionNav();
 
   return (
-    <>
-      <div
-        className="container"
-        style={{ paddingBottom: 24, color: 'var(--text-muted)', fontSize: 12 }}
-      >
-        {t('common.riskWarning')}
-      </div>
-
-      <footer className="footer" ref={scope}>
-        <div className="container">
-          <div className="footer-grid">
-            <div className="footer-col">
-              <h4>{t('footer.devTitle')}</h4>
-              <p>
-                {t('footer.devText')}{' '}
-                <a className="footer-link" {...linkProps(SITE.footer.devInstagram)}>{t('footer.devCta')}</a>
-              </p>
-            </div>
-          </div>
-          <div className="footer-bottom">
-            {t('footer.rights', { year: new Date().getFullYear(), name: SITE.name })}
-          </div>
+    <footer className="footer">
+      <div className="container">
+        <div className="footer-top">
+          <img className="footer-logo" src={wordmark} alt="TTMM, Trade To Make Money" width="681" height="80" />
+          <nav className="footer-nav" aria-label={t('footer.navAria')}>
+            {SECTION_LINKS.map((link) => (
+              <a key={link.hash} href={`/${link.hash}`} onClick={(e) => goToSection(e, link.hash)}>
+                {t(link.key)}
+              </a>
+            ))}
+          </nav>
         </div>
-      </footer>
-    </>
+
+        <p className="footer-risk">{t('common.riskWarning')}</p>
+
+        <div className="footer-bottom">
+          <span>{t('footer.rights', { year: new Date().getFullYear(), name: SITE.name })}</span>
+          <span>
+            {t('footer.devCredit')}{' '}
+            <a className="footer-link" {...linkProps(SITE.footer.devInstagram)}>{t('footer.devName')}</a>
+          </span>
+        </div>
+      </div>
+    </footer>
   );
 }

@@ -2,14 +2,14 @@ import { useRef } from 'react';
 import { useGSAP } from '@gsap/react';
 import { gsap, ensureGsap } from '../../lib/gsapSetup';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
-import { SOCIAL } from '../../data/site';
+import { SITE, SOCIAL } from '../../data/site';
 import { linkProps } from '../../lib/links';
 import SocialIcon from '../SocialIcon';
 import { useLanguage } from '../../contexts/LanguageContext';
 
 ensureGsap();
 
-// Contact = Rabih's social accounts (the email form was removed on purpose).
+// One panel: the free Telegram community is the main action, the other accounts are a list.
 export default function Contact() {
   const scope = useRef(null);
   const prefersReduced = usePrefersReducedMotion();
@@ -17,8 +17,8 @@ export default function Contact() {
 
   useGSAP(() => {
     if (prefersReduced) return;
-    gsap.from(scope.current.querySelectorAll('.social-link'), {
-      y: 20, opacity: 0, duration: 0.6, stagger: 0.1, ease: 'power2.out',
+    gsap.from(scope.current.querySelector('.community-panel'), {
+      y: 32, opacity: 0, duration: 0.8, ease: 'power3.out',
       scrollTrigger: {
         trigger: scope.current, start: 'top 75%',
         toggleActions: 'play none none reverse'
@@ -29,21 +29,25 @@ export default function Contact() {
   return (
     <section id="contact" className="section contact-section" ref={scope}>
       <div className="container">
-        <h2 className="section-title">{t('contact.title')}</h2>
-        <p className="section-subtitle" style={{ marginBottom: 40 }}>
-          {t('contact.subtitle')}
-        </p>
-
-        <div className="social-list">
-          {SOCIAL.map((s) => (
-            <a key={s.key} className="social-link" {...linkProps(s.href)}>
-              <span className="social-icon-box" aria-hidden="true">
-                <SocialIcon name={s.key} />
-              </span>
-              <span className="social-name">{t(`social.${s.key}`)}</span>
-              <span className="arrow" aria-hidden="true">{dir === 'rtl' ? '←' : '→'}</span>
+        <div className="community-panel">
+          <div className="community-main">
+            <h2 className="section-title">{t('contact.title')}</h2>
+            <p className="section-subtitle">{t('contact.subtitle')}</p>
+            <a className="btn btn-primary community-btn" {...linkProps(SITE.links.telegram)}>
+              <SocialIcon name="telegram" size={20} /> {t('contact.telegramCta')}
             </a>
-          ))}
+          </div>
+          <ul className="community-list" aria-label={t('contact.others')}>
+            {SOCIAL.map((s) => (
+              <li key={s.key}>
+                <a className="community-row" {...linkProps(s.href)}>
+                  <SocialIcon name={s.key} size={22} />
+                  <span className="community-name">{t(`social.${s.key}`)}</span>
+                  <span className="arrow" aria-hidden="true">{dir === 'rtl' ? '←' : '→'}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

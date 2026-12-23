@@ -37,29 +37,35 @@ export const SITE = {
     offerEndsAt: ''
   },
 
-  // Developer credit: "Get in touch." opens this Instagram profile.
+  // Developer credit: the developer's name in the footer opens this Instagram profile.
   footer: {
     devInstagram: 'https://www.instagram.com/siraj.codes/'
   }
 };
 
-// Social list used by the Contact section. Labels: 'social.<key>' in translations.js
+// Page sections, used by the navbar and the footer. Labels are keys in translations.js
+export const SECTION_LINKS = [
+  { key: 'nav.home', hash: '#hero' },
+  { key: 'nav.watch', hash: '#watch' },
+  { key: 'nav.results', hash: '#results' },
+  { key: 'nav.ultima', hash: '#ultima' },
+  { key: 'nav.contact', hash: '#contact' }
+];
+
+// Accounts listed in the Contact section. Labels: 'social.<key>' in translations.js
+// Telegram is not here: it is the big gold button next to the list.
 export const SOCIAL = [
-  { key: 'telegram', href: SITE.links.telegram },
   { key: 'whatsapp', href: SITE.links.whatsapp },
-  { key: 'tiktok', href: SITE.links.tiktok },
   { key: 'instagram', href: SITE.links.instagram },
+  { key: 'tiktok', href: SITE.links.tiktok },
   { key: 'facebook', href: SITE.links.facebook }
 ];
 
-// Chips under the hero video. Labels: 'chip.<key>' in translations.js. `to` scrolls to a section, `href` opens a link.
+// Chips under the hero video. Labels: 'chip.<key>' in translations.js. `to` is the section to scroll to.
 export const HERO_CHIPS = [
   { key: 'ultima', to: '#ultima' },
   { key: 'ttmm', to: '#ttmm' },
-  { key: 'telegram', href: SITE.links.telegram },
-  { key: 'whatsapp', href: SITE.links.whatsapp },
-  { key: 'tiktok', href: SITE.links.tiktok },
-  { key: 'instagram', href: SITE.links.instagram }
+  { key: 'communities', to: '#contact', highlight: true }
 ];
 
 export const ULTIMA_URL = import.meta.env.VITE_ULTIMA_URL || 'https://www.ultimamarkets.com';

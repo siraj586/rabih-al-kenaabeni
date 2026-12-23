@@ -1,23 +1,15 @@
 import { useEffect, useState, useCallback } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import { useLenisRef } from '../../contexts/LenisContext';
-import { scrollToHash } from '../../lib/scroll';
-import { SITE } from '../../data/site';
+import { useSectionNav } from '../../hooks/useSectionNav';
+import { SITE, SECTION_LINKS } from '../../data/site';
 import { useLanguage } from '../../contexts/LanguageContext';
-
-const SECTION_LINKS = [
-  { key: 'nav.home', hash: '#hero' },
-  { key: 'nav.watch', hash: '#watch' },
-  { key: 'nav.results', hash: '#results' },
-  { key: 'nav.ultima', hash: '#ultima' },
-  { key: 'nav.contact', hash: '#contact' }
-];
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const lenisRef = useLenisRef();
   const location = useLocation();
-  const navigate = useNavigate();
+  const goToSection = useSectionNav();
   const { lang, t, toggleLang } = useLanguage();
 
   const closeMenu = useCallback(() => setOpen(false), []);
@@ -48,19 +40,11 @@ export default function Navbar() {
   }, [open]);
 
   const handleAnchorClick = (e, hash) => {
-    e.preventDefault();
     closeMenu();
-
-    if (location.pathname === '/') {
-      const lenis = lenisRef.current;
-      const ok = scrollToHash(hash, lenis);
-      if (ok) {
-        window.history.replaceState(null, '', hash);
-      }
-      return;
-    }
-
-    navigate('/' + hash);
+    // The open menu locks scrolling: unlock it now, or the scroll below is ignored.
+    document.body.style.overflow = '';
+    lenisRef.current?.start();
+    goToSection(e, hash);
   };
 
   return (

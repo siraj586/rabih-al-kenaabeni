@@ -36,10 +36,7 @@ export const TRANSLATIONS = {
   'hero.platforms': { en: "Rabih's platforms", ar: 'منصات ربيع' },
   'chip.ultima': { en: 'Ultima Markets', ar: 'Ultima Markets' },
   'chip.ttmm': { en: 'TTMM Indicator', ar: 'مؤشر TTMM' },
-  'chip.telegram': { en: 'Telegram community', ar: 'مجتمع تيليجرام' },
-  'chip.whatsapp': { en: 'WhatsApp community', ar: 'مجتمع واتساب' },
-  'chip.tiktok': { en: 'TikTok Live', ar: 'بث مباشر على تيك توك' },
-  'chip.instagram': { en: 'Instagram', ar: 'إنستغرام' },
+  'chip.communities': { en: 'Our communities', ar: 'مجتمعاتنا' },
 
   // Watch & Learn
   'watch.title': { en: 'Watch & Learn', ar: 'شاهد وتعلّم' },
@@ -131,18 +128,22 @@ export const TRANSLATIONS = {
   },
 
   // Contact
-  'contact.title': { en: 'Contact us', ar: 'تواصل معنا' },
-  'contact.subtitle': { en: 'Follow us and get in touch on social media', ar: 'تابعنا وتواصل معنا عبر وسائل التواصل' },
-  'social.telegram': { en: 'Telegram', ar: 'تيليجرام' },
+  'contact.title': { en: 'Join the free Telegram community', ar: 'انضم إلى مجتمع تيليجرام المجاني' },
+  'contact.subtitle': {
+    en: 'Follow the market with Rabih and ask your questions directly in the group.',
+    ar: 'تابع السوق مع ربيع واطرح أسئلتك مباشرة في المجموعة.'
+  },
+  'contact.telegramCta': { en: 'Join on Telegram', ar: 'انضم على تيليجرام' },
+  'contact.others': { en: 'Other social accounts', ar: 'حسابات التواصل الأخرى' },
   'social.whatsapp': { en: 'WhatsApp', ar: 'واتساب' },
   'social.tiktok': { en: 'TikTok', ar: 'تيك توك' },
   'social.instagram': { en: 'Instagram', ar: 'إنستغرام' },
   'social.facebook': { en: 'Facebook', ar: 'فيسبوك' },
 
   // Footer
-  'footer.devTitle': { en: 'Designed and developed by Siraj Masoud', ar: 'تصميم وتطوير سراج مسعود' },
-  'footer.devText': { en: 'Web developer. Want a website like this?', ar: 'مطوّر مواقع. تريد موقعاً مثل هذا؟' },
-  'footer.devCta': { en: 'Get in touch.', ar: 'تواصل معي.' },
+  'footer.navAria': { en: 'Footer', ar: 'روابط أسفل الصفحة' },
+  'footer.devCredit': { en: 'Designed and developed by', ar: 'تصميم وتطوير' },
+  'footer.devName': { en: 'Siraj Masoud', ar: 'سراج مسعود' },
   'footer.rights': { en: '© {year} {name}. All rights reserved.', ar: '© {year} {name}. جميع الحقوق محفوظة.' },
 
   // Seasonal layer
