@@ -4,9 +4,7 @@ import { gsap, ensureGsap } from '../../lib/gsapSetup';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { HERO_CHIPS } from '../../data/site';
-import { useLenisRef } from '../../contexts/LenisContext';
-import { scrollToHash } from '../../lib/scroll';
-import { linkProps } from '../../lib/links';
+import { useSectionNav } from '../../hooks/useSectionNav';
 import SocialIcon from '../SocialIcon';
 import { useLanguage } from '../../contexts/LanguageContext';
 
@@ -16,14 +14,9 @@ export default function Hero() {
   const scope = useRef(null);
   const prefersReduced = usePrefersReducedMotion();
   const isMobile = useMediaQuery('(max-width: 767px)');
-  const lenisRef = useLenisRef();
+  const goToSection = useSectionNav();
   const { lang, t } = useLanguage();
   const lines = [t('hero.line1'), t('hero.line2')];
-
-  const goTo = (e, hash) => {
-    e.preventDefault();
-    scrollToHash(hash, lenisRef.current);
-  };
 
   useGSAP(() => {
     if (prefersReduced) return;
@@ -96,17 +89,14 @@ export default function Hero() {
         <ul className="hero-chips" aria-label={t('hero.platforms')}>
           {HERO_CHIPS.map((c) => (
             <li key={c.key}>
-              {c.to ? (
-                <a href={`/${c.to}`} className="hero-chip" onClick={(e) => goTo(e, c.to)}>
-                  <SocialIcon name={c.key} size={16} />
-                  <span>{t(`chip.${c.key}`)}</span>
-                </a>
-              ) : (
-                <a className="hero-chip" {...linkProps(c.href)}>
-                  <SocialIcon name={c.key} size={16} />
-                  <span>{t(`chip.${c.key}`)}</span>
-                </a>
-              )}
+              <a
+                href={`/${c.to}`}
+                className={c.highlight ? 'hero-chip hero-chip-gold' : 'hero-chip'}
+                onClick={(e) => goToSection(e, c.to)}
+              >
+                <SocialIcon name={c.key} size={16} />
+                <span>{t(`chip.${c.key}`)}</span>
+              </a>
             </li>
           ))}
         </ul>

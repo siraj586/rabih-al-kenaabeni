@@ -29,6 +29,16 @@ export default function SocialIcon({ name, size = 18 }) {
       </svg>
     );
   }
+  if (name === 'communities') {
+    return (
+      <svg className={`social-icon social-icon-${name}`} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+        <circle cx="9" cy="8" r="3.5" />
+        <path d="M2.5 20a6.5 6.5 0 0 1 13 0" />
+        <path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.4a6.5 6.5 0 0 1 3.5 5.6" />
+      </svg>
+    );
+  }
   if (name === 'ultima') {
     return (
       <svg className={`social-icon social-icon-${name}`} width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
