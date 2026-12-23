@@ -43,7 +43,7 @@ export const SITE = {
   }
 };
 
-// Page sections, used by the navbar and the footer. Labels are keys in translations.js
+// Page sections shown in the navbar. Labels are keys in translations.js
 export const SECTION_LINKS = [
   { key: 'nav.home', hash: '#hero' },
   { key: 'nav.watch', hash: '#watch' },

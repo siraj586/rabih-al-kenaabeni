@@ -141,7 +141,6 @@ export const TRANSLATIONS = {
   'social.facebook': { en: 'Facebook', ar: 'فيسبوك' },
 
   // Footer
-  'footer.navAria': { en: 'Footer', ar: 'روابط أسفل الصفحة' },
   'footer.devCredit': { en: 'Designed and developed by', ar: 'تصميم وتطوير' },
   'footer.devName': { en: 'Siraj Masoud', ar: 'سراج مسعود' },
   'footer.rights': { en: '© {year} {name}. All rights reserved.', ar: '© {year} {name}. جميع الحقوق محفوظة.' },
