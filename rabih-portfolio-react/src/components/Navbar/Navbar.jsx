@@ -19,14 +19,15 @@ export default function Navbar() {
   }, [location.pathname, location.hash]);
 
   useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : '';
+    // On <html>, not <body>: locking <body> would break the sticky header.
+    document.documentElement.style.overflow = open ? 'hidden' : '';
     const lenis = lenisRef.current;
     if (lenis) {
       if (open) lenis.stop();
       else lenis.start();
     }
     return () => {
-      document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
     };
   }, [open, lenisRef]);
 
@@ -42,7 +43,7 @@ export default function Navbar() {
   const handleAnchorClick = (e, hash) => {
     closeMenu();
     // The open menu locks scrolling: unlock it now, or the scroll below is ignored.
-    document.body.style.overflow = '';
+    document.documentElement.style.overflow = '';
     lenisRef.current?.start();
     goToSection(e, hash);
   };
