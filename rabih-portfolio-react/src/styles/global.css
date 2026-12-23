@@ -46,7 +46,12 @@ button { font: inherit; cursor: pointer; }
 .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
 .btn:disabled { opacity: .4; cursor: not-allowed; transform: none; }
 
-.header { position: relative; z-index: 100; padding: 20px 0; }
+.header {
+  position: sticky; top: 0; z-index: 100; padding: 14px 0;
+  background: var(--bg); border-bottom: 1px solid rgba(255,255,255,.06);
+}
+/* The open mobile menu lives inside the header: keep it above the fairy lights. */
+.header:has(.nav.open) { z-index: 102; }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .logo { font-weight: 700; font-size: 18px; white-space: nowrap; }
 .header-actions { display: flex; align-items: center; gap: 12px; position: relative; z-index: 101; }
@@ -328,7 +333,7 @@ html[dir="rtl"] .community-row:is(:hover, :focus-visible) .arrow { transform: tr
 }
 @media (max-width: 600px) {
   .container { padding: 0 18px; }
-  .section { padding: 64px 0; }
+  .section { padding: 64px 0; scroll-margin-top: 24px; } /* room for the sticky navbar */
   .section-title { font-size: 28px; }
   .hero h1 { font-size: 42px; }
   .hero p { font-size: 16px; }
@@ -556,7 +561,7 @@ html[dir="rtl"] .community-row:is(:hover, :focus-visible) .arrow { transform: tr
 }
 
 /* --- Fairy lights under the banner --- */
-.fairy-lights { position: relative; z-index: 1; height: 40px; margin-bottom: -30px; pointer-events: none; }
+.fairy-lights { position: relative; z-index: 101; height: 40px; margin-bottom: -30px; pointer-events: none; }
 .fairy-lights svg { position: absolute; inset: 0; width: 100%; height: 40px; }
 .fairy-lights path { fill: none; stroke: #3b3222; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 .bulb {
