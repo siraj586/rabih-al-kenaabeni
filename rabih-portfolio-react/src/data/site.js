@@ -23,11 +23,11 @@ export const SITE = {
   ttmm: { originalPrice: '$100', price: '$50' },
 
   // Indicator video in the TTMM section, one per language. Files go in /public/videos/,
-  // for example en: '/videos/ttmm-en.mp4'. While a language is empty, no player shows in it.
+  // 720p MP4 to stay light. Leave src empty to hide the player in that language.
   // Not affected by videosEnabled above.
   ttmmVideo: {
-    en: { src: '', poster: '' },
-    ar: { src: '', poster: '' }
+    en: { src: '/videos/ttmm-en.mp4', poster: '/videos/ttmm-en.webp' },
+    ar: { src: '/videos/ttmm-ar.mp4', poster: '/videos/ttmm-ar.webp' }
   },
 
   // PLACEHOLDER bonus amount: check the real terms with Ultima Markets before publishing.

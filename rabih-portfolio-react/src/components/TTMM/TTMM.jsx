@@ -69,6 +69,8 @@ export default function TTMM() {
             className="ttmm-video"
             src={video.src}
             poster={video.poster || undefined}
+            width="1280"
+            height="720"
             controls
             playsInline
             preload="none"
