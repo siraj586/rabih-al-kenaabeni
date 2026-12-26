@@ -1,6 +1,6 @@
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 
-// A string of gold & white bulbs hanging across the top of the page.
+// A string of gold & white bulbs hanging under the navbar.
 export default function FairyLights({ twinkle }) {
   const isMobile = useMediaQuery('(max-width: 767px)');
   const count = isMobile ? 9 : 18;

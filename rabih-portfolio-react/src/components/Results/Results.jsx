@@ -7,6 +7,8 @@ import { useLanguage } from '../../contexts/LanguageContext';
 
 ensureGsap();
 
+const hasTrades = TRADE_IMAGES.length > 0;
+
 const fmt = (n, d = 0) => n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 
 export default function Results() {
@@ -43,6 +45,7 @@ export default function Results() {
       scrollTrigger: { trigger: root.querySelector('.stats-grid'), start: 'top 85%', once: true }
     });
 
+    if (!hasTrades) return;
     gsap.from(root.querySelectorAll('.trade-item'), {
       y: 60, opacity: 0, duration: 0.9, stagger: 0.12, ease: 'power3.out',
       scrollTrigger: { trigger: root.querySelector('.trade-grid'), start: 'top 85%', once: true }
@@ -66,7 +69,7 @@ export default function Results() {
     <section id="results" className="section results-section" ref={scope}>
       <div className="container">
         <h2 className="section-title">{t('results.title')}</h2>
-        <p className="section-subtitle">{t('results.subtitle')}</p>
+        <p className="section-subtitle">{t(hasTrades ? 'results.subtitle' : 'results.subtitleNumbers')}</p>
 
         <h3 className="stats-heading">{t('stats.heading', { year: STATS_YEAR })}</h3>
         <div className="stats-grid">
@@ -83,22 +86,26 @@ export default function Results() {
           ))}
         </div>
 
-        <h3 className="results-subtitle">{t('results.trades')}</h3>
-        <div className="trade-grid">
-          {TRADE_IMAGES.map((img, i) => (
-            <div className={`trade-item trade-${img.size}`} key={img.id}>
-              <button
-                type="button"
-                className="trade-thumb"
-                style={{ '--float-delay': `${-i * 1.3}s`, '--float-time': `${5 + (i % 3)}s` }}
-                onClick={() => setActive(img)}
-                aria-label={t('results.open', { alt: altFor(img) })}
-              >
-                <img src={img.src} alt={altFor(img)} loading="lazy" />
-              </button>
+        {hasTrades && (
+          <>
+            <h3 className="results-subtitle">{t('results.trades')}</h3>
+            <div className="trade-grid">
+              {TRADE_IMAGES.map((img, i) => (
+                <div className={`trade-item trade-${img.size}`} key={img.id}>
+                  <button
+                    type="button"
+                    className="trade-thumb"
+                    style={{ '--float-delay': `${-i * 1.3}s`, '--float-time': `${5 + (i % 3)}s` }}
+                    onClick={() => setActive(img)}
+                    aria-label={t('results.open', { alt: altFor(img) })}
+                  >
+                    <img src={img.src} alt={altFor(img)} loading="lazy" />
+                  </button>
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
+          </>
+        )}
 
         <p className="results-warning">{t('common.riskWarning')} {t('results.past')}</p>
       </div>

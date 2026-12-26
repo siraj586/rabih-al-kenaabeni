@@ -15,6 +15,7 @@ export const TRANSLATIONS = {
   // Navbar
   'nav.aria': { en: 'Primary', ar: 'القائمة الرئيسية' },
   'nav.home': { en: 'Home', ar: 'الرئيسية' },
+  'nav.about': { en: 'About', ar: 'عن ربيع' },
   'nav.watch': { en: 'Watch & Learn', ar: 'شاهد وتعلّم' },
   'nav.results': { en: 'Results', ar: 'النتائج' },
   'nav.ultima': { en: 'Ultima Markets', ar: 'Ultima Markets' },
@@ -37,6 +38,22 @@ export const TRANSLATIONS = {
   'chip.ultima': { en: 'Ultima Markets', ar: 'Ultima Markets' },
   'chip.ttmm': { en: 'TTMM Indicator', ar: 'مؤشر TTMM' },
   'chip.communities': { en: 'Our communities', ar: 'مجتمعاتنا' },
+
+  // About (Rabih speaks in the first person)
+  'about.role': { en: 'Founder & CEO of TTMM', ar: 'المؤسس والرئيس التنفيذي لـ TTMM' },
+  'about.nationality': { en: 'Nationality: Lebanese', ar: 'الجنسية: لبناني' },
+  'about.text1': {
+    en: 'I founded TTMM with a vision that goes beyond trading.',
+    ar: 'أسّستُ TTMM برؤية تتجاوز التداول.'
+  },
+  'about.text2': {
+    en: 'My goal is to build a strong presence in the financial industry by bringing ambitious people together and developing meaningful partnerships across the MENA region and beyond.',
+    ar: 'هدفي هو بناء حضور قوي في القطاع المالي، من خلال جمع الأشخاص الطموحين وتطوير شراكات هادفة في منطقة الشرق الأوسط وشمال أفريقيا وخارجها.'
+  },
+  'about.text3': {
+    en: 'For me, TTMM is the beginning of a much bigger journey.',
+    ar: 'بالنسبة لي، TTMM هي بداية رحلة أكبر بكثير.'
+  },
 
   // Watch & Learn
   'watch.title': { en: 'Watch & Learn', ar: 'شاهد وتعلّم' },
@@ -83,6 +100,8 @@ export const TRANSLATIONS = {
     en: 'Numbers from our community and real trades taken with the team.',
     ar: 'أرقام من مجتمعنا وصفقات حقيقية مع الفريق.'
   },
+  // Shown instead while there are no trade screenshots (see data/results.js).
+  'results.subtitleNumbers': { en: 'Numbers from our community.', ar: 'أرقام من مجتمعنا.' },
   'stats.heading': { en: '{year} Numbers', ar: 'أرقام {year}' },
   'stats.totalDeposits': { en: 'Total Deposits', ar: 'إجمالي الإيداعات' },
   'stats.netDeposits': { en: 'Net Deposits', ar: 'صافي الإيداعات' },
@@ -106,10 +125,11 @@ export const TRANSLATIONS = {
   },
   'ttmm.buy': { en: 'Get the indicator', ar: 'احصل على المؤشر' },
   'ttmm.period': { en: '/ month', ar: '/ شهرياً' },
+  'ttmm.video': { en: 'TTMM indicator video', ar: 'فيديو مؤشر TTMM' },
   'ttmm.discount': { en: 'Discounted price', ar: 'سعر مخفّض' },
 
   // Ultima + bonus
-  'ultima.title': { en: 'The company I work with', ar: 'الشركة التي أعمل معها' },
+  'ultima.title': { en: 'Broker partner', ar: 'شريك الوساطة' },
   'ultima.warning': {
     en: 'Note: regulators have issued warnings about this company. Check its license before depositing any money.',
     ar: 'ملاحظة: أصدرت جهات رقابية تحذيرات بشأن هذه الشركة. تحقّق من ترخيصها قبل إيداع أي مبلغ.'
@@ -130,12 +150,11 @@ export const TRANSLATIONS = {
   // Contact
   'contact.title': { en: 'Join the free Telegram community', ar: 'انضم إلى مجتمع تيليجرام المجاني' },
   'contact.subtitle': {
-    en: 'Follow the market with Rabih and ask your questions directly in the group.',
-    ar: 'تابع السوق مع ربيع واطرح أسئلتك مباشرة في المجموعة.'
+    en: "Follow Rabih's market analysis, trades and live streams on his Telegram channel.",
+    ar: 'تابع تحليلات ربيع للسوق وصفقاته وبثوثه المباشرة على قناته في تيليجرام.'
   },
   'contact.telegramCta': { en: 'Join on Telegram', ar: 'انضم على تيليجرام' },
   'contact.others': { en: 'Other social accounts', ar: 'حسابات التواصل الأخرى' },
-  'social.whatsapp': { en: 'WhatsApp', ar: 'واتساب' },
   'social.tiktok': { en: 'TikTok', ar: 'تيك توك' },
   'social.instagram': { en: 'Instagram', ar: 'إنستغرام' },
   'social.facebook': { en: 'Facebook', ar: 'فيسبوك' },

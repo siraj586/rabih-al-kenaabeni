@@ -11,15 +11,16 @@ export const STATS = [
   { id: 'ibPartners', value: 35, prefix: '', suffix: '', note: true }
 ];
 
-// PLACEHOLDER images: the same sample image repeated. Put real screenshots in
-// /public/results/ and change `src` per item (e.g. '/results/trade-1.jpg').
-const SAMPLE = '/placeholder-trade.svg';
+// Real trade screenshots. Put the files in /public/results/ and list them here, for example:
+//   const TRADE_FILES = ['/results/trade-1.jpg', '/results/trade-2.jpg'];
+// While the list is empty, the "Trades from the community" part stays hidden.
+const TRADE_FILES = [];
 
 // size: 'lg' | 'md' | 'sm' controls how big each image shows in the grid.
 const SIZES = ['lg', 'sm', 'md', 'md', 'lg', 'sm'];
 
-export const TRADE_IMAGES = SIZES.map((size, i) => ({
+export const TRADE_IMAGES = TRADE_FILES.map((src, i) => ({
   id: i + 1,
-  src: SAMPLE,
-  size
+  src,
+  size: SIZES[i % SIZES.length]
 }));
