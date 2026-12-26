@@ -15,6 +15,7 @@ export const TRANSLATIONS = {
   // Navbar
   'nav.aria': { en: 'Primary', ar: 'القائمة الرئيسية' },
   'nav.home': { en: 'Home', ar: 'الرئيسية' },
+  'nav.about': { en: 'About', ar: 'عن ربيع' },
   'nav.watch': { en: 'Watch & Learn', ar: 'شاهد وتعلّم' },
   'nav.results': { en: 'Results', ar: 'النتائج' },
   'nav.ultima': { en: 'Ultima Markets', ar: 'Ultima Markets' },
@@ -37,6 +38,22 @@ export const TRANSLATIONS = {
   'chip.ultima': { en: 'Ultima Markets', ar: 'Ultima Markets' },
   'chip.ttmm': { en: 'TTMM Indicator', ar: 'مؤشر TTMM' },
   'chip.communities': { en: 'Our communities', ar: 'مجتمعاتنا' },
+
+  // About (Rabih speaks in the first person)
+  'about.role': { en: 'Founder & CEO of TTMM', ar: 'المؤسس والرئيس التنفيذي لـ TTMM' },
+  'about.nationality': { en: 'Nationality: Lebanese', ar: 'الجنسية: لبناني' },
+  'about.text1': {
+    en: 'I founded TTMM with a vision that goes beyond trading.',
+    ar: 'أسّستُ TTMM برؤية تتجاوز التداول.'
+  },
+  'about.text2': {
+    en: 'My goal is to build a strong presence in the financial industry by bringing ambitious people together and developing meaningful partnerships across the MENA region and beyond.',
+    ar: 'هدفي هو بناء حضور قوي في القطاع المالي، من خلال جمع الأشخاص الطموحين وتطوير شراكات هادفة في منطقة الشرق الأوسط وشمال أفريقيا وخارجها.'
+  },
+  'about.text3': {
+    en: 'For me, TTMM is the beginning of a much bigger journey.',
+    ar: 'بالنسبة لي، TTMM هي بداية رحلة أكبر بكثير.'
+  },
 
   // Watch & Learn
   'watch.title': { en: 'Watch & Learn', ar: 'شاهد وتعلّم' },

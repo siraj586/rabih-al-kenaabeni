@@ -50,6 +50,7 @@ export const SITE = {
 // Page sections shown in the navbar. Labels are keys in translations.js
 export const SECTION_LINKS = [
   { key: 'nav.home', hash: '#hero' },
+  { key: 'nav.about', hash: '#about' },
   ...(SITE.videosEnabled ? [{ key: 'nav.watch', hash: '#watch' }] : []),
   { key: 'nav.results', hash: '#results' },
   { key: 'nav.ultima', hash: '#ultima' },
