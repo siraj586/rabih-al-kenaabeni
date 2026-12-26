@@ -161,11 +161,14 @@ button { font: inherit; cursor: pointer; }
   letter-spacing: .02em;
 }
 
-.ttmm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+/* One column: title, description, video, then the offer (price + button). */
+.ttmm-stack { display: flex; flex-direction: column; align-items: center; gap: 32px; }
+.ttmm-text { max-width: 720px; text-align: center; }
 .ttmm-box {
-  display: flex; flex-direction: column; align-items: center; gap: 12px;
-  border: 1px dashed var(--border); border-radius: 16px; padding: 60px 40px;
-  text-align: center; font-size: clamp(32px, 6vw, 48px); font-weight: 800;
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  width: 100%; max-width: 960px; padding: 28px 32px;
+  border: 1px solid rgba(212,175,55,.3); border-radius: 16px;
+  background: #0e0e0e; /* solid, so the chart does not show through the price */
   transition: border-color .3s ease, box-shadow .3s ease, transform .3s ease;
   will-change: transform, opacity;
 }
@@ -311,7 +314,6 @@ html[dir="rtl"] .community-row:is(:hover, :focus-visible) .arrow { transform: tr
 }
 
 @media (max-width: 900px) {
-  .ttmm-grid { grid-template-columns: 1fr; gap: 40px; }
   .community-panel { grid-template-columns: 1fr; }
   .community-main { border-radius: 19px 19px 0 0; }
   .community-list { border-inline-start: 0; border-top: 1px solid var(--border); border-radius: 0 0 19px 19px; }
@@ -342,7 +344,9 @@ html[dir="rtl"] .community-row:is(:hover, :focus-visible) .arrow { transform: tr
   .hero p { font-size: 16px; }
   .hero-content { padding: 28px 18px 48px; }
   .btn { min-height: 48px; padding: 14px 22px; font-size: 15px; }
-  .ttmm-box { padding: 40px 20px; }
+  .ttmm-box { flex-direction: column; gap: 18px; padding: 28px 20px; text-align: center; }
+  .ttmm-box .btn { width: 100%; }
+  .ttmm-price { justify-content: center; }
   .community-main { padding: 36px 24px; }
   .community-btn { width: 100%; }
   .community-row { padding: 18px 24px; }
@@ -538,7 +542,6 @@ html[dir="rtl"] .community-row:is(:hover, :focus-visible) .arrow { transform: tr
 }
 
 /* ===== TTMM ===== */
-.ttmm-actions { display: flex; gap: 14px; flex-wrap: wrap; }
 .ttmm-price { display: flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 700; color: var(--gold); }
 .ttmm-price del { color: var(--text-muted); font-size: 18px; font-weight: 500; }
 .ttmm-price strong { font-size: 28px; }
@@ -546,10 +549,9 @@ html[dir="rtl"] .community-row:is(:hover, :focus-visible) .arrow { transform: tr
 .ttmm-discount { color: var(--text-muted); font-size: 13px; font-weight: 600; }
 /* max-height keeps a vertical video from being taller than the screen */
 .ttmm-video {
-  display: block; width: auto; height: auto; max-width: 100%; max-height: 80vh; margin: 56px auto 0;
+  display: block; width: auto; height: auto; max-width: min(960px, 100%); max-height: 80vh;
   border: 1px solid rgba(212,175,55,.3); border-radius: 16px; background: #000;
 }
-@media (max-width: 600px) { .ttmm-actions .btn { width: 100%; } }
 
 /* ===== Ultima bonus card ===== */
 .bonus-card {

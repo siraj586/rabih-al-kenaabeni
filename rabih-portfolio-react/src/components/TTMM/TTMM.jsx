@@ -33,7 +33,7 @@ export default function TTMM() {
       {
         y: 0, opacity: 1, scale: 1, duration: 0.8, ease: 'power3.out',
         scrollTrigger: {
-          trigger: section, start: 'top 75%',
+          trigger: section.querySelector('.ttmm-box'), start: 'top 90%',
           toggleActions: 'play none none reverse'
         }
       }
@@ -42,28 +42,14 @@ export default function TTMM() {
 
   return (
     <section id="ttmm" className="section ttmm-section" ref={scope}>
-      <div className="container ttmm-grid">
+      <div className="container ttmm-stack">
         <div className="ttmm-text">
           <h2 className="section-title">{t('ttmm.title')}</h2>
-          <p className="section-subtitle" style={{ marginBottom: 24 }}>
-            {t('ttmm.subtitle')}
-          </p>
-          <div className="ttmm-actions">
-            <a className="btn btn-primary" {...linkProps(SITE.links.ttmmBuy)}>{t('ttmm.buy')}</a>
-          </div>
+          <p className="section-subtitle">{t('ttmm.subtitle')}</p>
         </div>
-        <div className="ttmm-box">
-          <span>TTMM</span>
-          <span className="ttmm-price">
-            <del>{SITE.ttmm.originalPrice}</del>
-            <strong>{SITE.ttmm.price} <small>{t('ttmm.period')}</small></strong>
-          </span>
-          <span className="ttmm-discount">{t('ttmm.discount')}</span>
-        </div>
-      </div>
-      {video.src && (
-        <div className="container">
-          {/* key: a new language gets a fresh player, so the old video stops */}
+
+        {video.src && (
+          // key: a new language gets a fresh player, so the old video stops
           <video
             key={lang}
             className="ttmm-video"
@@ -76,8 +62,19 @@ export default function TTMM() {
             preload="none"
             aria-label={t('ttmm.video')}
           />
+        )}
+
+        <div className="ttmm-box">
+          <div className="ttmm-offer">
+            <span className="ttmm-price">
+              <del>{SITE.ttmm.originalPrice}</del>
+              <strong>{SITE.ttmm.price} <small>{t('ttmm.period')}</small></strong>
+            </span>
+            <span className="ttmm-discount">{t('ttmm.discount')}</span>
+          </div>
+          <a className="btn btn-primary" {...linkProps(SITE.links.ttmmBuy)}>{t('ttmm.buy')}</a>
         </div>
-      )}
+      </div>
     </section>
   );
 }
