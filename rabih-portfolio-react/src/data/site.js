@@ -9,12 +9,12 @@ export const SITE = {
   // ---------------------------------------------------------------
   links: {
     telegram: 'https://t.me/+APH4ASLpGz1hNDM0',
-    whatsapp: '#',
+    whatsapp: 'https://api.whatsapp.com/send?phone=971562737248',
     tiktok: 'https://www.tiktok.com/@rabih_alkinaabani',
-    instagram: '#',
+    instagram: 'https://www.instagram.com/rabih.alkinaabani',
     facebook: '#',
     ttmmBuy: 'https://t.me/Rabih_TTMM',
-    ultimaRegister: '#'
+    ultimaRegister: 'https://ultgo.com/la-com/ENGLISH/WXrKv0vl'
   },
 
   // Videos are not filmed yet. false hides the hero video, the Watch & Learn section,
