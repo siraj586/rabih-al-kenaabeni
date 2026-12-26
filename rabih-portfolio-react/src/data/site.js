@@ -52,8 +52,8 @@ export const SECTION_LINKS = [
   { key: 'nav.home', hash: '#hero' },
   { key: 'nav.about', hash: '#about' },
   ...(SITE.videosEnabled ? [{ key: 'nav.watch', hash: '#watch' }] : []),
-  { key: 'nav.results', hash: '#results' },
   { key: 'nav.ultima', hash: '#ultima' },
+  { key: 'nav.results', hash: '#results' },
   { key: 'nav.contact', hash: '#contact' }
 ];
 

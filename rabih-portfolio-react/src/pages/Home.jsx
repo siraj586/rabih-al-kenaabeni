@@ -20,9 +20,9 @@ export default function Home() {
       <Hero />
       <About />
       {SITE.videosEnabled && <FeaturedVideos />}
-      <Results />
       <TTMM />
       <Ultima />
+      <Results />
       <Contact />
     </>
   );
