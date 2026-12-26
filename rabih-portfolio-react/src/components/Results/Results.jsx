@@ -104,7 +104,8 @@ export default function Results() {
           </>
         )}
 
-        <p className="results-warning">{t('common.riskWarning')} {t('results.past')}</p>
+        {/* The full risk warning is in the footer. This line only belongs next to trade screenshots. */}
+        {hasTrades && <p className="results-warning">{t('results.past')}</p>}
       </div>
 
       {active && (
