@@ -130,8 +130,8 @@ export const TRANSLATIONS = {
   // Contact
   'contact.title': { en: 'Join the free Telegram community', ar: 'انضم إلى مجتمع تيليجرام المجاني' },
   'contact.subtitle': {
-    en: 'Follow the market with Rabih and ask your questions directly in the group.',
-    ar: 'تابع السوق مع ربيع واطرح أسئلتك مباشرة في المجموعة.'
+    en: "Follow Rabih's market analysis, trades and live streams on his Telegram channel.",
+    ar: 'تابع تحليلات ربيع للسوق وصفقاته وبثوثه المباشرة على قناته في تيليجرام.'
   },
   'contact.telegramCta': { en: 'Join on Telegram', ar: 'انضم على تيليجرام' },
   'contact.others': { en: 'Other social accounts', ar: 'حسابات التواصل الأخرى' },
