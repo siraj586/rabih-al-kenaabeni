@@ -21,7 +21,7 @@ export const SITE = {
   // its navbar link and the /videos page. Set it to true to bring them all back.
   videosEnabled: false,
 
-  ttmm: { originalPrice: '$100', price: '$49' },
+  ttmm: { originalPrice: '$100', price: '$50' },
 
   // PLACEHOLDER bonus amount: check the real terms with Ultima Markets before publishing.
   bonus: { amount: '100%' },
