@@ -154,7 +154,6 @@ export const TRANSLATIONS = {
   },
   'contact.telegramCta': { en: 'Join on Telegram', ar: 'انضم على تيليجرام' },
   'contact.others': { en: 'Other social accounts', ar: 'حسابات التواصل الأخرى' },
-  'social.whatsapp': { en: 'WhatsApp', ar: 'واتساب' },
   'social.tiktok': { en: 'TikTok', ar: 'تيك توك' },
   'social.instagram': { en: 'Instagram', ar: 'إنستغرام' },
   'social.facebook': { en: 'Facebook', ar: 'فيسبوك' },

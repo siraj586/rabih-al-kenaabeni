@@ -9,7 +9,6 @@ export const SITE = {
   // ---------------------------------------------------------------
   links: {
     telegram: 'https://t.me/+APH4ASLpGz1hNDM0',
-    whatsapp: 'https://api.whatsapp.com/send?phone=971562737248',
     tiktok: 'https://www.tiktok.com/@rabih_alkinaabani',
     instagram: 'https://www.instagram.com/rabih.alkinaabani',
     facebook: 'https://www.facebook.com/rabih.alknabeny',
@@ -60,7 +59,6 @@ export const SECTION_LINKS = [
 // Accounts listed in the Contact section. Labels: 'social.<key>' in translations.js
 // Telegram is not here: it is the big gold button next to the list.
 export const SOCIAL = [
-  { key: 'whatsapp', href: SITE.links.whatsapp },
   { key: 'instagram', href: SITE.links.instagram },
   { key: 'tiktok', href: SITE.links.tiktok },
   { key: 'facebook', href: SITE.links.facebook }
