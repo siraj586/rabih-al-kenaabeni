@@ -12,7 +12,7 @@ export const SITE = {
     whatsapp: 'https://api.whatsapp.com/send?phone=971562737248',
     tiktok: 'https://www.tiktok.com/@rabih_alkinaabani',
     instagram: 'https://www.instagram.com/rabih.alkinaabani',
-    facebook: '#',
+    facebook: 'https://www.facebook.com/rabih.alknabeny',
     ttmmBuy: 'https://t.me/Rabih_TTMM',
     ultimaRegister: 'https://ultgo.com/la-com/ENGLISH/WXrKv0vl'
   },
