@@ -126,7 +126,7 @@ export const TRANSLATIONS = {
   'ttmm.discount': { en: 'Discounted price', ar: 'سعر مخفّض' },
 
   // Ultima + bonus
-  'ultima.title': { en: 'The company I work with', ar: 'الشركة التي أعمل معها' },
+  'ultima.title': { en: 'Broker partner', ar: 'شريك الوساطة' },
   'ultima.warning': {
     en: 'Note: regulators have issued warnings about this company. Check its license before depositing any money.',
     ar: 'ملاحظة: أصدرت جهات رقابية تحذيرات بشأن هذه الشركة. تحقّق من ترخيصها قبل إيداع أي مبلغ.'
