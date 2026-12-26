@@ -50,8 +50,6 @@ button { font: inherit; cursor: pointer; }
   position: sticky; top: 0; z-index: 100; padding: 14px 0;
   background: var(--bg); border-bottom: 1px solid rgba(255,255,255,.06);
 }
-/* The open mobile menu lives inside the header: keep it above the fairy lights. */
-.header:has(.nav.open) { z-index: 102; }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .logo { font-weight: 700; font-size: 18px; white-space: nowrap; }
 .header-actions { display: flex; align-items: center; gap: 12px; position: relative; z-index: 101; }
@@ -197,18 +195,18 @@ button { font: inherit; cursor: pointer; }
 
 .contact-section { border-bottom: 0; }
 .community-panel {
-  display: grid; grid-template-columns: 1.05fr 1fr; overflow: hidden;
+  display: grid; grid-template-columns: 1.05fr 1fr; /* no overflow: hidden, it would cut the snow on top */
   border: 1px solid rgba(212,175,55,.22); border-radius: 20px; background: #0e0e0e;
 }
 .community-main {
   display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
-  padding: 52px 48px;
+  padding: 52px 48px; border-start-start-radius: 19px; border-end-start-radius: 19px;
   background: radial-gradient(circle at 0 0, rgba(212,175,55,.13), transparent 60%);
 }
 html[dir="rtl"] .community-main { background: radial-gradient(circle at 100% 0, rgba(212,175,55,.13), transparent 60%); }
 .community-main .section-subtitle { max-width: 42ch; margin-bottom: 28px; }
 .community-btn { gap: 10px; }
-.community-list { list-style: none; display: grid; grid-auto-rows: 1fr; border-inline-start: 1px solid var(--border); }
+.community-list { list-style: none; display: grid; grid-auto-rows: 1fr; border-inline-start: 1px solid var(--border); overflow: hidden; border-start-end-radius: 19px; border-end-end-radius: 19px; }
 .community-list li + li { border-top: 1px solid var(--border); }
 .community-row {
   display: flex; align-items: center; gap: 18px; height: 100%; padding: 22px 32px;
@@ -315,7 +313,8 @@ html[dir="rtl"] .community-row:is(:hover, :focus-visible) .arrow { transform: tr
 @media (max-width: 900px) {
   .ttmm-grid { grid-template-columns: 1fr; gap: 40px; }
   .community-panel { grid-template-columns: 1fr; }
-  .community-list { border-inline-start: 0; border-top: 1px solid var(--border); }
+  .community-main { border-radius: 19px 19px 0 0; }
+  .community-list { border-inline-start: 0; border-top: 1px solid var(--border); border-radius: 0 0 19px 19px; }
   .section { padding: 80px 0; }
   /* As tall as its content: a full-screen hero leaves a big empty gap on phones. */
   .hero { min-height: 0; }
@@ -385,7 +384,7 @@ html[dir="rtl"] .community-row:is(:hover, :focus-visible) .arrow { transform: tr
 
 /* ===== About ===== */
 .about-panel {
-  display: grid; grid-template-columns: 1.1fr 1fr; overflow: hidden;
+  display: grid; grid-template-columns: 1.1fr 1fr; /* no overflow: hidden, it would cut the snow on top */
   border: 1px solid rgba(212,175,55,.3); border-radius: 20px;
   /* Solid base so the chart background does not show through the text. */
   background: linear-gradient(135deg, rgba(212,175,55,.1), transparent 60%), #0e0e0e;
@@ -403,10 +402,10 @@ html[dir="rtl"] .community-row:is(:hover, :focus-visible) .arrow { transform: tr
 .about-nationality { color: var(--text-muted); font-size: 14px; margin-bottom: 24px; }
 .about-bio { color: #c9c9c9; font-size: 17px; line-height: 1.75; }
 .about-bio + .about-bio { margin-top: 14px; }
-.about-photo { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.about-photo { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; border-start-end-radius: 19px; border-end-end-radius: 19px; }
 @media (max-width: 900px) {
   .about-panel { grid-template-columns: 1fr; }
-  .about-photo { order: -1; height: auto; aspect-ratio: 1; }
+  .about-photo { order: -1; height: auto; aspect-ratio: 1; border-radius: 19px 19px 0 0; }
   .about-text { padding: 32px 24px; }
 }
 
@@ -597,8 +596,8 @@ html[dir="rtl"] .community-row:is(:hover, :focus-visible) .arrow { transform: tr
   color: var(--gold); font-weight: 700; font-variant-numeric: tabular-nums;
 }
 
-/* --- Fairy lights under the banner --- */
-.fairy-lights { position: relative; z-index: 101; height: 40px; margin-bottom: -30px; pointer-events: none; }
+/* --- Fairy lights: hang from the sticky navbar, so they stay on screen in every section --- */
+.fairy-lights { position: absolute; top: 100%; left: 0; right: 0; z-index: 1; height: 40px; pointer-events: none; }
 .fairy-lights svg { position: absolute; inset: 0; width: 100%; height: 40px; }
 .fairy-lights path { fill: none; stroke: #3b3222; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 .bulb {
@@ -621,7 +620,11 @@ html[dir="rtl"] .community-row:is(:hover, :focus-visible) .arrow { transform: tr
 }
 
 /* --- Snow: three depth layers, white and gold flakes --- */
-.snow { position: fixed; inset: 0; z-index: 90; pointer-events: none; overflow: hidden; }
+/* --flake: the snowflake shape. A mask lets one SVG be white or gold through background-color. */
+.snow {
+  --flake: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9.3 3.6L12 6.2l2.7-2.6M9.3 20.4L12 17.8l2.7 2.6M3 10.6l3.7-.9-1-3.700M21 13.4l-3.700.9 1 3.700M3 13.4l3.700.9-1 3.700M21 10.6l-3.7-.9 1-3.700'/%3E%3C/svg%3E");
+  position: fixed; inset: 0; z-index: 90; pointer-events: none; overflow: hidden;
+}
 .snowflake {
   position: absolute; top: -12px; border-radius: 50%; background: #fff;
   box-shadow: 0 0 6px rgba(255,255,255,.7);
@@ -630,7 +633,10 @@ html[dir="rtl"] .community-row:is(:hover, :focus-visible) .arrow { transform: tr
 }
 .snowflake.gold { background: #e6c35c; box-shadow: 0 0 8px rgba(212,175,55,.85); }
 .snow-far { filter: blur(1.2px); }
-.snow-near { filter: blur(.5px); }
+.snow-near, .snow-near.gold {
+  border-radius: 0; box-shadow: none;
+  -webkit-mask: var(--flake) center / contain no-repeat; mask: var(--flake) center / contain no-repeat;
+}
 @keyframes snowfall {
   from { transform: translate3d(0, -10px, 0); }
   to { transform: translate3d(var(--drift, 0), 105vh, 0); }
@@ -714,8 +720,8 @@ html[dir="rtl"] .community-row:is(:hover, :focus-visible) .arrow { transform: tr
 }
 
 /* --- Snow caps on top of cards --- */
-.xmas :is(.stat-card, .ttmm-box) { position: relative; }
-.xmas :is(.stat-card, .ttmm-box, .gift-content)::before {
+.xmas :is(.stat-card, .ttmm-box, .about-panel, .community-panel) { position: relative; }
+.xmas :is(.stat-card, .ttmm-box, .gift-content, .about-panel, .community-panel)::before {
   content: ''; position: absolute; z-index: 2; top: -6px; left: 12px; right: 12px; height: 16px;
   pointer-events: none; border-radius: 10px 12px 4px 6px;
   background:
@@ -746,6 +752,12 @@ html[dir="rtl"] .community-row:is(:hover, :focus-visible) .arrow { transform: tr
   .xmas-banner { font-size: 13px; padding: 8px 12px; gap: 6px 10px; }
   .xmas-banner-long, .season-countdown-label { display: none; }
   .xmas-banner-short { display: inline; }
+  /* Smaller lights, and room under them so they do not touch the titles. */
+  .fairy-lights { height: 28px; }
+  .fairy-lights svg { height: 28px; }
+  .bulb { top: 11px; width: 7px; height: 10px; }
+  .xmas .hero-content { padding-top: 48px; }
+  .xmas .section { scroll-margin-top: 44px; }
   .effects-toggle { inset-inline-end: 14px; bottom: 14px; width: 42px; height: 42px; }
 }
 @media (prefers-reduced-motion: reduce) {

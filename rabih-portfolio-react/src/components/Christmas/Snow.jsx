@@ -1,12 +1,13 @@
 import { useMemo } from 'react';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 
-// Three depth layers: far flakes are small, soft and slow; near ones are big and fast.
+// Three depth layers: far flakes are small, soft and slow; near ones are big, fast
+// and drawn as real snowflake shapes (a CSS mask, see .snow-near).
 // About a third of the flakes are gold to match the brand.
 const LAYERS = [
   { name: 'far', count: 20, size: [2, 4], duration: [18, 26], opacity: [0.25, 0.45], gold: 0.25 },
   { name: 'mid', count: 14, size: [4, 6], duration: [11, 16], opacity: [0.45, 0.7], gold: 0.3 },
-  { name: 'near', count: 7, size: [7, 10], duration: [7, 10], opacity: [0.55, 0.85], gold: 0.4 }
+  { name: 'near', count: 7, size: [14, 22], duration: [7, 10], opacity: [0.55, 0.85], gold: 0.4 }
 ];
 
 const rand = ([min, max]) => min + Math.random() * (max - min);
