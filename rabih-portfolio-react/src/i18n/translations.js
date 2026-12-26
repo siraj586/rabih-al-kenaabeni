@@ -125,6 +125,7 @@ export const TRANSLATIONS = {
   },
   'ttmm.buy': { en: 'Get the indicator', ar: 'احصل على المؤشر' },
   'ttmm.period': { en: '/ month', ar: '/ شهرياً' },
+  'ttmm.video': { en: 'TTMM indicator video', ar: 'فيديو مؤشر TTMM' },
   'ttmm.discount': { en: 'Discounted price', ar: 'سعر مخفّض' },
 
   // Ultima + bonus

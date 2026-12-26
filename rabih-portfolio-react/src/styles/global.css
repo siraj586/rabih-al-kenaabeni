@@ -544,6 +544,11 @@ html[dir="rtl"] .community-row:is(:hover, :focus-visible) .arrow { transform: tr
 .ttmm-price strong { font-size: 28px; }
 .ttmm-price small { font-size: 14px; font-weight: 500; color: var(--text-muted); }
 .ttmm-discount { color: var(--text-muted); font-size: 13px; font-weight: 600; }
+/* max-height keeps a vertical video from being taller than the screen */
+.ttmm-video {
+  display: block; width: auto; max-width: 100%; max-height: 80vh; margin: 56px auto 0;
+  border: 1px solid rgba(212,175,55,.3); border-radius: 16px; background: #000;
+}
 @media (max-width: 600px) { .ttmm-actions .btn { width: 100%; } }
 
 /* ===== Ultima bonus card ===== */

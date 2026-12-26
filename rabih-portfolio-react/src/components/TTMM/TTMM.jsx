@@ -12,7 +12,8 @@ ensureGsap();
 export default function TTMM() {
   const scope = useRef(null);
   const prefersReduced = usePrefersReducedMotion();
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
+  const video = SITE.ttmmVideo[lang];
 
   useGSAP(() => {
     if (prefersReduced) return;
@@ -60,6 +61,21 @@ export default function TTMM() {
           <span className="ttmm-discount">{t('ttmm.discount')}</span>
         </div>
       </div>
+      {video.src && (
+        <div className="container">
+          {/* key: a new language gets a fresh player, so the old video stops */}
+          <video
+            key={lang}
+            className="ttmm-video"
+            src={video.src}
+            poster={video.poster || undefined}
+            controls
+            playsInline
+            preload="none"
+            aria-label={t('ttmm.video')}
+          />
+        </div>
+      )}
     </section>
   );
 }
