@@ -2,14 +2,14 @@ import { useEffect, useRef, useState } from 'react';
 import { useGSAP } from '@gsap/react';
 import { gsap, ensureGsap } from '../../lib/gsapSetup';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
-import { STATS, STATS_YEAR, TRADE_IMAGES } from '../../data/results';
+import { STATS, TRADE_IMAGES } from '../../data/results';
 import { useLanguage } from '../../contexts/LanguageContext';
 
 ensureGsap();
 
 const hasTrades = TRADE_IMAGES.length > 0;
 
-const fmt = (n, d = 0) => n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+const fmt = (n) => n.toLocaleString('en-US', { maximumFractionDigits: 0 });
 
 export default function Results() {
   const scope = useRef(null);
@@ -23,19 +23,18 @@ export default function Results() {
     const nums = root.querySelectorAll('.stat-number');
 
     if (prefersReduced) {
-      nums.forEach((el) => { el.textContent = fmt(Number(el.dataset.value), Number(el.dataset.decimals)); });
+      nums.forEach((el) => { el.textContent = fmt(Number(el.dataset.value)); });
       return;
     }
 
     nums.forEach((el) => {
       const target = Number(el.dataset.value);
       const counter = { v: 0 };
-      const decimals = Number(el.dataset.decimals);
       gsap.to(counter, {
         v: target,
         duration: 3.5,
         ease: 'power2.out',
-        onUpdate: () => { el.textContent = fmt(counter.v, decimals); },
+        onUpdate: () => { el.textContent = fmt(counter.v); },
         scrollTrigger: { trigger: el, start: 'top 85%', once: true }
       });
     });
@@ -69,19 +68,17 @@ export default function Results() {
     <section id="results" className="section results-section" ref={scope}>
       <div className="container">
         <h2 className="section-title">{t('results.title')}</h2>
-        <p className="section-subtitle">{t(hasTrades ? 'results.subtitle' : 'results.subtitleNumbers')}</p>
+        {hasTrades && <p className="section-subtitle">{t('results.subtitle')}</p>}
 
-        <h3 className="stats-heading">{t('stats.heading', { year: STATS_YEAR })}</h3>
+        <h3 className="stats-heading">{t('stats.heading')}</h3>
         <div className="stats-grid">
           {STATS.map((s) => (
             <div className="stat-card" key={s.id}>
-              <div className="stat-value">
-                {s.prefix}
-                <span className="stat-number" data-value={s.value} data-decimals={s.decimals || 0}>0</span>
+              <div className="stat-value" dir="ltr">
+                <span className="stat-number" data-value={s.value}>0</span>
                 {s.suffix}
               </div>
               <div className="stat-label">{t(`stats.${s.id}`)}</div>
-              {s.note && <div className="stat-note">{t(`stats.${s.id}.note`)}</div>}
             </div>
           ))}
         </div>
