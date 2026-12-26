@@ -5,6 +5,7 @@ import Results from '../components/Results/Results';
 import TTMM from '../components/TTMM/TTMM';
 import Ultima from '../components/Ultima/Ultima';
 import Contact from '../components/Contact/Contact';
+import { SITE } from '../data/site';
 import { useLanguage } from '../contexts/LanguageContext';
 
 export default function Home() {
@@ -16,7 +17,7 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <FeaturedVideos />
+      {SITE.videosEnabled && <FeaturedVideos />}
       <Results />
       <TTMM />
       <Ultima />

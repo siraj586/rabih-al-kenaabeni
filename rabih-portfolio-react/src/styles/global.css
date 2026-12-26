@@ -377,6 +377,12 @@ html[dir="rtl"] .community-row:is(:hover, :focus-visible) .arrow { transform: tr
 
 @media (min-width: 901px) { .nav { gap: 22px; } }
 
+/* Without the video, a full-screen hero leaves half the screen empty: size it to its content. */
+@media (min-width: 901px) {
+  .hero-no-video { min-height: 0; }
+  .hero-no-video .hero-content { padding-top: 88px; padding-bottom: 56px; }
+}
+
 /* ===== Watch & Learn carousel ===== */
 .wl-carousel { max-width: 1160px; margin: 48px auto 0; padding: 0 24px; }
 .wl-viewport {

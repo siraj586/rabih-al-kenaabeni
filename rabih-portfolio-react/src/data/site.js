@@ -8,14 +8,18 @@ export const SITE = {
   // Every button/icon on the site reads from here, so one edit is enough.
   // ---------------------------------------------------------------
   links: {
-    telegram: '#',
+    telegram: 'https://t.me/+APH4ASLpGz1hNDM0',
     whatsapp: '#',
-    tiktok: '#',
+    tiktok: 'https://www.tiktok.com/@rabih_alkinaabani',
     instagram: '#',
     facebook: '#',
-    ttmmBuy: '#',
+    ttmmBuy: 'https://t.me/Rabih_TTMM',
     ultimaRegister: '#'
   },
+
+  // Videos are not filmed yet. false hides the hero video, the Watch & Learn section,
+  // its navbar link and the /videos page. Set it to true to bring them all back.
+  videosEnabled: false,
 
   ttmm: { originalPrice: '$100', price: '$49' },
 
@@ -46,7 +50,7 @@ export const SITE = {
 // Page sections shown in the navbar. Labels are keys in translations.js
 export const SECTION_LINKS = [
   { key: 'nav.home', hash: '#hero' },
-  { key: 'nav.watch', hash: '#watch' },
+  ...(SITE.videosEnabled ? [{ key: 'nav.watch', hash: '#watch' }] : []),
   { key: 'nav.results', hash: '#results' },
   { key: 'nav.ultima', hash: '#ultima' },
   { key: 'nav.contact', hash: '#contact' }
@@ -61,7 +65,7 @@ export const SOCIAL = [
   { key: 'facebook', href: SITE.links.facebook }
 ];
 
-// Chips under the hero video. Labels: 'chip.<key>' in translations.js. `to` is the section to scroll to.
+// Chips in the hero. Labels: 'chip.<key>' in translations.js. `to` is the section to scroll to.
 export const HERO_CHIPS = [
   { key: 'ultima', to: '#ultima' },
   { key: 'ttmm', to: '#ttmm' },

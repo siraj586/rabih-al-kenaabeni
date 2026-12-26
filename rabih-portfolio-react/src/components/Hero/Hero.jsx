@@ -3,7 +3,7 @@ import { useGSAP } from '@gsap/react';
 import { gsap, ensureGsap } from '../../lib/gsapSetup';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
-import { HERO_CHIPS } from '../../data/site';
+import { SITE, HERO_CHIPS } from '../../data/site';
 import { useSectionNav } from '../../hooks/useSectionNav';
 import SocialIcon from '../SocialIcon';
 import { useLanguage } from '../../contexts/LanguageContext';
@@ -41,13 +41,16 @@ export default function Hero() {
       ease: 'power2.out'
     });
 
-    gsap.from(videoPlaceholder, {
-      y: 24,
-      opacity: 0,
-      duration: 0.8,
-      delay: 0.5,
-      ease: 'power2.out'
-    });
+    // The placeholder is not on the page while SITE.videosEnabled is false.
+    if (videoPlaceholder) {
+      gsap.from(videoPlaceholder, {
+        y: 24,
+        opacity: 0,
+        duration: 0.8,
+        delay: 0.5,
+        ease: 'power2.out'
+      });
+    }
 
     gsap.from(scope.current.querySelectorAll('.hero-chip'), {
       y: 16,
@@ -58,10 +61,16 @@ export default function Hero() {
       ease: 'power2.out'
     });
 
-  }, { scope, dependencies: [prefersReduced, isMobile, lang] }); // replays in the new language
+  }, {
+    scope,
+    dependencies: [prefersReduced, isMobile, lang], // replays in the new language
+    // Undo the running animation first. Otherwise switching language mid-animation
+    // makes GSAP keep the half-visible state as the final one.
+    revertOnUpdate: true
+  });
 
   return (
-    <section id="hero" className="hero" ref={scope}>
+    <section id="hero" className={SITE.videosEnabled ? 'hero' : 'hero hero-no-video'} ref={scope}>
       <div className="container hero-content">
         <h1>
           {lines.map((words, li) => (
@@ -79,13 +88,15 @@ export default function Hero() {
             </span>
           ))}
         </h1>
-        <div className="hero-video-placeholder" role="img" aria-label={t('hero.videoSoon')}>
-          <div className="hero-video-grid" aria-hidden="true" />
-          <div className="hero-video-play" aria-hidden="true">
-            <span />
+        {SITE.videosEnabled && (
+          <div className="hero-video-placeholder" role="img" aria-label={t('hero.videoSoon')}>
+            <div className="hero-video-grid" aria-hidden="true" />
+            <div className="hero-video-play" aria-hidden="true">
+              <span />
+            </div>
+            <div className="hero-video-label">{t('hero.videoLabel')}</div>
           </div>
-          <div className="hero-video-label">{t('hero.videoLabel')}</div>
-        </div>
+        )}
         <ul className="hero-chips" aria-label={t('hero.platforms')}>
           {HERO_CHIPS.map((c) => (
             <li key={c.key}>
