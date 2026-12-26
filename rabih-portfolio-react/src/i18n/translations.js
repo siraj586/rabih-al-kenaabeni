@@ -100,6 +100,8 @@ export const TRANSLATIONS = {
     en: 'Numbers from our community and real trades taken with the team.',
     ar: 'أرقام من مجتمعنا وصفقات حقيقية مع الفريق.'
   },
+  // Shown instead while there are no trade screenshots (see data/results.js).
+  'results.subtitleNumbers': { en: 'Numbers from our community.', ar: 'أرقام من مجتمعنا.' },
   'stats.heading': { en: '{year} Numbers', ar: 'أرقام {year}' },
   'stats.totalDeposits': { en: 'Total Deposits', ar: 'إجمالي الإيداعات' },
   'stats.netDeposits': { en: 'Net Deposits', ar: 'صافي الإيداعات' },
