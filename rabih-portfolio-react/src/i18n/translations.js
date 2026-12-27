@@ -138,6 +138,7 @@ export const TRANSLATIONS = {
     ar: 'سجّل تحت اسم ربيع واحصل على بونص {amount} على إيداعك.'
   },
   'bonus.cta': { en: 'Register and claim the bonus', ar: 'سجّل واحصل على البونص' },
+  'bonus.code': { en: 'Referral code:', ar: 'كود الإحالة:' },
   'bonus.terms': {
     en: 'Terms and conditions apply. Check the official bonus terms (minimum deposit, withdrawal conditions) with Ultima Markets before depositing.',
     ar: 'تطبّق الشروط والأحكام. تحقّق من شروط البونص الرسمية (الحد الأدنى للإيداع وشروط السحب) مع Ultima Markets قبل الإيداع.'

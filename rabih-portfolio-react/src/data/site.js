@@ -31,7 +31,8 @@ export const SITE = {
   },
 
   // PLACEHOLDER bonus amount: check the real terms with Ultima Markets before publishing.
-  bonus: { amount: '100%' },
+  // code: Rabih's Ultima referral code, for people who sign up without the link.
+  bonus: { amount: '100%', code: 'WXrKv0vl' },
 
   // Seasonal layer. Dates are 'MM-DD' so it comes back every year by itself.
   //  - christmas: snow, fairy lights, gift box, banner
