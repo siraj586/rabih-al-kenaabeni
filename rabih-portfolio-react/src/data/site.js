@@ -13,7 +13,9 @@ export const SITE = {
     instagram: 'https://www.instagram.com/rabih.alkinaabani',
     facebook: 'https://www.facebook.com/rabih.alknabeny',
     ttmmBuy: 'https://t.me/Rabih_TTMM',
-    ultimaRegister: 'https://ultgo.com/la-com/ENGLISH/WXrKv0vl'
+    ultimaRegister: 'https://ultgo.com/la-com/ENGLISH/WXrKv0vl',
+    // Same affiliate account, for people who use the Ultima Markets app. Sign-up is by phone number.
+    ultimaApp: 'https://h5.umteches.com/h5/thirdparty/support/register?agentAccount=NzIzNTA3Mg=='
   },
 
   // Videos are not filmed yet. false hides the hero video, the Watch & Learn section,

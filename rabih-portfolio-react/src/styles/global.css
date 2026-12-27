@@ -567,6 +567,7 @@ html[dir="rtl"] .community-row:is(:hover, :focus-visible) .arrow { transform: tr
 .bonus-amount { font-size: clamp(64px, 10vw, 104px); font-weight: 900; line-height: 1; color: var(--ultima-green); letter-spacing: -.04em; }
 .bonus-body h3 { font-size: 24px; margin-bottom: 8px; }
 .bonus-body p { color: var(--text-muted); margin-bottom: 20px; }
+.bonus-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .bonus-body small { display: block; margin-top: 16px; color: var(--text-muted); font-size: 12px; line-height: 1.5; }
 @media (max-width: 700px) {
   .bonus-card { grid-template-columns: 1fr; gap: 12px; padding: 56px 22px 28px; text-align: center; }
