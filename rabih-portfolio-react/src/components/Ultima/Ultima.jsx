@@ -66,10 +66,8 @@ export default function Ultima() {
             <div className="bonus-body">
               <h3>{t('bonus.title')}</h3>
               <p>{t('bonus.text', { amount: SITE.bonus.amount })}</p>
-              <div className="bonus-actions">
-                <a className="btn btn-primary" {...linkProps(SITE.links.ultimaRegister)}>{t('bonus.cta')}</a>
-                <a className="btn btn-outline" {...linkProps(SITE.links.ultimaApp)}>{t('bonus.appCta')}</a>
-              </div>
+              <a className="btn btn-primary" {...linkProps(SITE.links.ultimaRegister)}>{t('bonus.cta')}</a>
+              <p className="bonus-code">{t('bonus.code')} <bdi>{SITE.bonus.code}</bdi></p>
               <small>{t('bonus.terms')}</small>
             </div>
           </div>

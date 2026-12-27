@@ -13,9 +13,7 @@ export const SITE = {
     instagram: 'https://www.instagram.com/rabih.alkinaabani',
     facebook: 'https://www.facebook.com/rabih.alknabeny',
     ttmmBuy: 'https://t.me/Rabih_TTMM',
-    ultimaRegister: 'https://ultgo.com/la-com/ENGLISH/WXrKv0vl',
-    // Same affiliate account, for people who use the Ultima Markets app. Sign-up is by phone number.
-    ultimaApp: 'https://h5.umteches.com/h5/thirdparty/support/register?agentAccount=NzIzNTA3Mg=='
+    ultimaRegister: 'https://ultgo.com/la-com/ENGLISH/WXrKv0vl'
   },
 
   // Videos are not filmed yet. false hides the hero video, the Watch & Learn section,
@@ -33,7 +31,8 @@ export const SITE = {
   },
 
   // PLACEHOLDER bonus amount: check the real terms with Ultima Markets before publishing.
-  bonus: { amount: '100%' },
+  // code: Rabih's Ultima referral code, for people who sign up without the link.
+  bonus: { amount: '100%', code: 'WXrKv0vl' },
 
   // Seasonal layer. Dates are 'MM-DD' so it comes back every year by itself.
   //  - christmas: snow, fairy lights, gift box, banner
