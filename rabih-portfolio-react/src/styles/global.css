@@ -226,8 +226,6 @@ html[dir="rtl"] .community-row:is(:hover, :focus-visible) .arrow { transform: tr
 .footer { padding: 24px 0; border-top: 1px solid var(--border); background: var(--bg); }
 .footer-risk { margin-top: 10px; text-align: center; font-size: 12px; color: var(--text-muted); }
 .footer-bottom { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 24px; font-size: 13px; color: var(--text-muted); }
-.footer-link { color: var(--gold); text-underline-offset: 3px; }
-.footer-link:is(:hover, :focus-visible) { text-decoration: underline; }
 
 .videos-page { padding: 80px 0; }
 .videos-header { text-align: center; margin-bottom: 40px; }

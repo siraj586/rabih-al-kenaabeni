@@ -47,11 +47,6 @@ export const SITE = {
     // Leave it empty ('') to count down to Dec 31, 23:59:59 of the current year, every year.
     // A date that has already passed is ignored the same way.
     offerEndsAt: ''
-  },
-
-  // Developer credit: the developer's name in the footer opens this Instagram profile.
-  footer: {
-    devInstagram: 'https://www.instagram.com/siraj.codes/'
   }
 };
 
