@@ -5,8 +5,6 @@ import Footer from './components/Footer/Footer';
 import ScrollToTop from './components/ScrollToTop';
 import HeroChart from './components/HeroChart/HeroChart';
 import Home from './pages/Home';
-import Christmas from './components/Christmas/Christmas';
-import SeasonBackdrop from './components/Christmas/SeasonBackdrop';
 import CursorFollower from './components/CursorFollower/CursorFollower';
 import { SITE } from './data/site';
 import { useLanguage } from './contexts/LanguageContext';
@@ -28,10 +26,8 @@ export default function App() {
       <div className="site-chart-background">
         <HeroChart />
       </div>
-      <SeasonBackdrop />
       <div className="site-content">
         <ScrollToTop />
-        <Christmas />
         <Navbar />
         <main>
           <Suspense fallback={<PageFallback />}>
