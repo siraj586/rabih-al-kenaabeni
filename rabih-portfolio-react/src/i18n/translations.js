@@ -159,25 +159,8 @@ export const TRANSLATIONS = {
   // Footer
   'footer.rights': { en: '© {year} {name}. All rights reserved.', ar: '© {year} {name}. جميع الحقوق محفوظة.' },
 
-  // Seasonal layer
-  'season.merry': { en: 'Merry Christmas!', ar: 'ميلاد مجيد!' },
-  'season.happyNewYear': { en: 'Happy New Year {year}!', ar: 'سنة سعيدة {year}!' },
-  'season.almostHere': { en: '{year} is almost here.', ar: '{year} على الأبواب.' },
-  'season.registerLong': { en: "Register under Rabih's name and get a", ar: 'سجّل تحت اسم ربيع واحصل على' },
-  'season.registerShort': { en: 'Get a', ar: 'احصل على' },
-  'season.bonus': { en: '{amount} bonus', ar: 'بونص {amount}' },
-  'season.offerEnds': { en: 'Offer ends in', ar: 'ينتهي العرض خلال' },
-  'season.yearStarts': { en: '{year} starts in', ar: 'تبدأ {year} خلال' },
-  'season.seeOffer': { en: 'See the offer', ar: 'شاهد العرض' },
-  'season.d': { en: 'd', ar: 'ي' },
-  'season.h': { en: 'h', ar: 'س' },
-  'season.m': { en: 'm', ar: 'د' },
-  'season.s': { en: 's', ar: 'ث' },
-  'season.snowOff': { en: 'Turn off snow', ar: 'إيقاف الثلج' },
-  'season.snowOn': { en: 'Turn on snow', ar: 'تشغيل الثلج' },
-  'season.fxOff': { en: 'Turn off snow and fireworks', ar: 'إيقاف الثلج والألعاب النارية' },
-  'season.fxOn': { en: 'Turn on snow and fireworks', ar: 'تشغيل الثلج والألعاب النارية' },
+  // Gift box over the bonus card
   'gift.title': { en: 'A gift for you', ar: 'هدية لك' },
   'gift.hint': { en: 'Tap to open', ar: 'اضغط لفتحها' },
-  'gift.aria': { en: 'Open your gift to reveal the holiday bonus', ar: 'افتح هديتك لتكشف بونص الأعياد' }
+  'gift.aria': { en: 'Open your gift to reveal the bonus', ar: 'افتح هديتك لتكشف البونص' }
 };

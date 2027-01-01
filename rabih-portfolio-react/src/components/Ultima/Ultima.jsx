@@ -4,7 +4,7 @@ import { gsap, ensureGsap } from '../../lib/gsapSetup';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 import { SITE } from '../../data/site';
 import { linkProps } from '../../lib/links';
-import GiftBox from '../Christmas/GiftBox';
+import GiftBox from '../GiftBox/GiftBox';
 import ultimaIcon from '../../assets/ultima-markets.webp';
 import { useLanguage } from '../../contexts/LanguageContext';
 

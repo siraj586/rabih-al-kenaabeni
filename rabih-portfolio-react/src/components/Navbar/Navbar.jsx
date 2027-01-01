@@ -3,7 +3,6 @@ import { useLocation } from 'react-router-dom';
 import { useLenisRef } from '../../contexts/LenisContext';
 import { useSectionNav } from '../../hooks/useSectionNav';
 import { SITE, SECTION_LINKS } from '../../data/site';
-import NavbarLights from '../Christmas/NavbarLights';
 import { useLanguage } from '../../contexts/LanguageContext';
 
 export default function Navbar() {
@@ -95,7 +94,6 @@ export default function Navbar() {
             </button>
           </div>
         </div>
-        <NavbarLights />
       </header>
 
       <div

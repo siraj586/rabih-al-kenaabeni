@@ -198,7 +198,7 @@ button { font: inherit; cursor: pointer; }
 
 .contact-section { border-bottom: 0; }
 .community-panel {
-  display: grid; grid-template-columns: 1.05fr 1fr; /* no overflow: hidden, it would cut the snow on top */
+  display: grid; grid-template-columns: 1.05fr 1fr;
   border: 1px solid rgba(212,175,55,.22); border-radius: 20px; background: #0e0e0e;
 }
 .community-main {
@@ -347,7 +347,7 @@ html[dir="rtl"] .community-row:is(:hover, :focus-visible) .arrow { transform: tr
   .community-main { padding: 36px 24px; }
   .community-btn { width: 100%; }
   .community-row { padding: 18px 24px; }
-  /* Room at the bottom so the Netlify badge and the snow button never cover the text. */
+  /* Room at the bottom so the Netlify badge never covers the text. */
   .footer { padding-bottom: 84px; }
   .footer-bottom { flex-direction: column; align-items: center; }
   .ultima-actions { flex-direction: column; align-items: stretch; }
@@ -386,7 +386,7 @@ html[dir="rtl"] .community-row:is(:hover, :focus-visible) .arrow { transform: tr
 
 /* ===== About ===== */
 .about-panel {
-  display: grid; grid-template-columns: 1.1fr 1fr; /* no overflow: hidden, it would cut the snow on top */
+  display: grid; grid-template-columns: 1.1fr 1fr;
   border: 1px solid rgba(212,175,55,.3); border-radius: 20px;
   /* Solid base so the chart background does not show through the text. */
   background: linear-gradient(135deg, rgba(212,175,55,.1), transparent 60%), #0e0e0e;
@@ -554,15 +554,22 @@ html[dir="rtl"] .community-row:is(:hover, :focus-visible) .arrow { transform: tr
 .bonus-card {
   position: relative; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 32px;
   max-width: 780px; margin: 0 auto 36px; padding: 40px 36px; text-align: start;
-  border: 1px solid rgba(201,252,80,.45); border-radius: 20px; overflow: hidden;
-  background: radial-gradient(circle at 12% 20%, rgba(201,252,80,.18), transparent 45%), var(--bg-elevated);
+  border: 1px solid rgba(212,175,55,.55); border-radius: 20px; overflow: hidden;
+  background:
+    radial-gradient(circle at 12% 20%, rgba(212,175,55,.2), transparent 45%),
+    radial-gradient(circle at 90% 90%, rgba(255,244,214,.07), transparent 45%),
+    var(--bg-elevated);
   box-shadow: 0 24px 60px rgba(0,0,0,.3);
 }
 .bonus-ribbon {
   position: absolute; top: 16px; inset-inline-end: 16px; padding: 4px 12px; border-radius: 999px;
-  background: var(--ultima-green); color: #111; font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
+  background: var(--gold); color: #111; font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
 }
-.bonus-amount { font-size: clamp(64px, 10vw, 104px); font-weight: 900; line-height: 1; color: var(--ultima-green); letter-spacing: -.04em; }
+.bonus-amount {
+  font-size: clamp(64px, 10vw, 104px); font-weight: 900; line-height: 1; letter-spacing: -.04em;
+  background: linear-gradient(90deg, #b8892b, #f5d77a 50%, #d4af37);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
 .bonus-body h3 { font-size: 24px; margin-bottom: 8px; }
 .bonus-body p { color: var(--text-muted); margin-bottom: 20px; }
 /* user-select: all selects the whole code at once, so it is easy to copy. */
@@ -573,98 +580,6 @@ html[dir="rtl"] .community-row:is(:hover, :focus-visible) .arrow { transform: tr
   .bonus-card { grid-template-columns: 1fr; gap: 12px; padding: 56px 22px 28px; text-align: center; }
   .bonus-body .btn { width: 100%; }
 }
-
-/* =====================================================================
-   Seasonal layer (Christmas + New Year). Everything here is gold & black.
-   Active only while <body> has the .xmas class (see SeasonContext).
-   ===================================================================== */
-
-/* --- Banner + countdown --- */
-.xmas-banner {
-  position: relative; z-index: 120; display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
-  gap: 8px 14px; padding: 10px 16px; text-align: center; font-size: 14px; color: #f3ead2;
-  background:
-    linear-gradient(100deg, transparent 30%, rgba(245,215,122,.16) 50%, transparent 70%) 0 0 / 250% 100%,
-    linear-gradient(90deg, #0a0a0a, #17130a 50%, #0a0a0a);
-  border-bottom: 1px solid rgba(212,175,55,.4);
-  animation: banner-sheen 6s linear infinite;
-}
-@keyframes banner-sheen { from { background-position: 125% 0, 0 0; } to { background-position: -125% 0, 0 0; } }
-.xmas-banner strong { color: var(--gold); }
-.xmas-banner-link {
-  padding: 3px 14px; border-radius: 999px; background: var(--gold); color: #111;
-  font-weight: 700; font-size: 13px; transition: background .25s ease, transform .25s ease;
-}
-.xmas-banner-link:hover, .xmas-banner-link:focus-visible { background: #f5d77a; transform: translateY(-1px); }
-.season-countdown { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; }
-.season-countdown-label { color: var(--text-muted); margin-inline-end: 2px; }
-.season-countdown b {
-  min-width: 34px; padding: 1px 6px; border: 1px solid rgba(212,175,55,.45); border-radius: 4px;
-  color: var(--gold); font-weight: 700; font-variant-numeric: tabular-nums;
-}
-
-/* --- Fairy lights: hang from the sticky navbar, so they stay on screen in every section --- */
-.fairy-lights { position: absolute; top: 100%; left: 0; right: 0; z-index: 1; height: 40px; pointer-events: none; }
-.fairy-lights svg { position: absolute; inset: 0; width: 100%; height: 40px; }
-.fairy-lights path { fill: none; stroke: #3b3222; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
-.bulb {
-  --c: var(--gold);
-  position: absolute; top: 17px; width: 9px; height: 13px; transform: translateX(-50%);
-  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
-  background: var(--c); box-shadow: 0 0 10px 2px var(--c);
-  animation: bulb-twinkle 1.8s ease-in-out var(--delay, 0s) infinite alternate;
-}
-.bulb::before {
-  content: ''; position: absolute; top: -3px; left: 50%; width: 5px; height: 4px;
-  transform: translateX(-50%); border-radius: 1px; background: #5a4a26;
-}
-.bulb-1 { --c: #fff4d6; }
-.bulb-2 { --c: #f5d77a; }
-.fairy-lights.still .bulb { animation: none; }
-@keyframes bulb-twinkle {
-  from { opacity: 1; box-shadow: 0 0 12px 3px var(--c); }
-  to { opacity: .35; box-shadow: 0 0 2px 0 var(--c); }
-}
-
-/* --- Snow: three depth layers, white and gold flakes --- */
-/* --flake: the snowflake shape. A mask lets one SVG be white or gold through background-color. */
-.snow {
-  --flake: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9.3 3.6L12 6.2l2.7-2.6M9.3 20.4L12 17.8l2.7 2.6M3 10.6l3.7-.9-1-3.700M21 13.4l-3.700.9 1 3.700M3 13.4l3.700.9-1 3.700M21 10.6l-3.7-.9 1-3.700'/%3E%3C/svg%3E");
-  position: fixed; inset: 0; z-index: 90; pointer-events: none; overflow: hidden;
-}
-.snowflake {
-  position: absolute; top: -12px; border-radius: 50%; background: #fff;
-  box-shadow: 0 0 6px rgba(255,255,255,.7);
-  animation-name: snowfall; animation-timing-function: linear; animation-iteration-count: infinite;
-  will-change: transform;
-}
-.snowflake.gold { background: #e6c35c; box-shadow: 0 0 8px rgba(212,175,55,.85); }
-.snow-far { filter: blur(1.2px); }
-.snow-near, .snow-near.gold {
-  border-radius: 0; box-shadow: none;
-  -webkit-mask: var(--flake) center / contain no-repeat; mask: var(--flake) center / contain no-repeat;
-}
-@keyframes snowfall {
-  from { transform: translate3d(0, -10px, 0); }
-  to { transform: translate3d(var(--drift, 0), 105vh, 0); }
-}
-
-/* --- Fireworks (New Year): behind the content, above the chart --- */
-.fireworks { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; opacity: .9; }
-
-/* --- Effects on/off button: on the left in both languages, because the Netlify badge is on the right --- */
-.effects-toggle {
-  position: fixed; left: 20px; bottom: 20px; z-index: 95;
-  display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%;
-  background: rgba(10,10,10,.85); color: var(--gold); border: 1px solid rgba(212,175,55,.5);
-  box-shadow: 0 8px 24px rgba(0,0,0,.4);
-  transition: border-color .25s ease, box-shadow .25s ease, color .25s ease, transform .25s ease;
-}
-.effects-toggle:hover, .effects-toggle:focus-visible {
-  border-color: var(--gold); box-shadow: 0 0 0 3px rgba(212,175,55,.2), 0 8px 24px rgba(0,0,0,.4);
-  transform: translateY(-2px); outline: none;
-}
-.effects-toggle.off { color: var(--text-muted); border-color: var(--border); }
 
 /* --- Gift box over the bonus card --- */
 .gift-wrap { position: relative; max-width: 780px; margin: 0 auto 36px; }
@@ -726,49 +641,7 @@ html[dir="rtl"] .community-row:is(:hover, :focus-visible) .arrow { transform: tr
   100% { transform: translate(-50%, -50%) scale(9); opacity: 0; }
 }
 
-/* --- Snow caps on top of cards --- */
-.xmas :is(.stat-card, .ttmm-box, .about-panel, .community-panel) { position: relative; }
-.xmas :is(.stat-card, .ttmm-box, .gift-content, .about-panel, .community-panel)::before {
-  content: ''; position: absolute; z-index: 2; top: -6px; left: 12px; right: 12px; height: 16px;
-  pointer-events: none; border-radius: 10px 12px 4px 6px;
-  background:
-    radial-gradient(circle at 50% 0, #eef2f8 5px, transparent 5.5px) 7px 6px / 31px 10px repeat-x,
-    radial-gradient(circle at 50% 0, #f4f7fb 7px, transparent 7.5px) 0 5px / 47px 14px repeat-x,
-    radial-gradient(ellipse at 50% 100%, #ffffff 60%, transparent 62%) 0 0 / 38px 9px repeat-x,
-    linear-gradient(#ffffff, #e6ebf3) 0 4px / 100% 5px no-repeat;
-  filter: drop-shadow(0 2px 2px rgba(0,0,0,.35));
-}
-
-/* --- Gold bonus card and section titles during the season --- */
-.xmas .bonus-card {
-  border-color: rgba(212,175,55,.55);
-  background:
-    radial-gradient(circle at 12% 20%, rgba(212,175,55,.2), transparent 45%),
-    radial-gradient(circle at 90% 90%, rgba(255,244,214,.07), transparent 45%),
-    var(--bg-elevated);
-}
-.xmas .bonus-amount {
-  background: linear-gradient(90deg, #b8892b, #f5d77a 50%, #d4af37);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-}
-.xmas .bonus-ribbon { background: var(--gold); color: #111; }
-.xmas .section-title::after { content: ' \2744\FE0E'; font-size: .55em; color: var(--gold); opacity: .7; }
-
-.xmas-banner-short { display: none; }
-@media (max-width: 600px) {
-  .xmas-banner { font-size: 13px; padding: 8px 12px; gap: 6px 10px; }
-  .xmas-banner-long, .season-countdown-label { display: none; }
-  .xmas-banner-short { display: inline; }
-  /* Smaller lights, and room under them so they do not touch the titles. */
-  .fairy-lights { height: 28px; }
-  .fairy-lights svg { height: 28px; }
-  .bulb { top: 11px; width: 7px; height: 10px; }
-  .xmas .hero-content { padding-top: 48px; }
-  .xmas .section { scroll-margin-top: 44px; }
-  .effects-toggle { left: 14px; bottom: 14px; width: 42px; height: 42px; }
-}
 @media (prefers-reduced-motion: reduce) {
-  .snow, .fireworks { display: none; }
   .gift-content { transition: none; }
 }
 

@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { useSeason } from '../../contexts/SeasonContext';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 import { useLanguage } from '../../contexts/LanguageContext';
 
-const STORAGE_KEY = 'season-gift-opened';
+const STORAGE_KEY = 'bonus-gift-opened';
 const OPEN_MS = 900;
 
 function alreadyOpened() {
@@ -14,13 +13,12 @@ function alreadyOpened() {
   }
 }
 
-// During the season, hides its children (the bonus card) inside a wrapped present.
+// Hides its children (the bonus card) inside a wrapped present.
 // One click unwraps it. Stays open for the rest of the visit.
 export default function GiftBox({ children }) {
-  const { season } = useSeason();
   const prefersReduced = usePrefersReducedMotion();
   const { t } = useLanguage();
-  const [state, setState] = useState(() => (season && !alreadyOpened() ? 'wrapped' : 'open'));
+  const [state, setState] = useState(() => (alreadyOpened() ? 'open' : 'wrapped'));
   const contentRef = useRef(null);
   const timer = useRef(0);
 
@@ -30,8 +28,6 @@ export default function GiftBox({ children }) {
   }, [state]);
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
-
-  if (!season) return children;
 
   const finish = () => {
     setState('open');
